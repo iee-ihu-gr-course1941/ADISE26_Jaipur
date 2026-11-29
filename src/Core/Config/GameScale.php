@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Jaipur\Game\Config;
+namespace Jaipur\Core\Config;
 
-use Jaipur\Game\Zones\Bank;
-use Jaipur\Game\Zones\Deck;
+use Jaipur\Core\Zones\Bank;
+use Jaipur\Core\Zones\Deck;
 
 /**
  * Change deck size
@@ -13,7 +13,7 @@ use Jaipur\Game\Zones\Deck;
  * @see Bank::$tokens get scaled appropriately
  */
 enum GameScale: int {
-    case Standard = 55;
     case Reduced = 42;
+    case Standard = 55;
     case Extended = 68;
 }

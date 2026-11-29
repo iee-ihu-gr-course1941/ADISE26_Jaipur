@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Jaipur\Game\Core;
+namespace Jaipur\Core\Components;
 
 enum TokenType: int {
     case Leather = Card::Leather->value;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Jaipur\Game\Config;
+namespace Jaipur\Core\Config;
 
 enum TokenPricing {
     case Standard;

@@ -2,22 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Jaipur\Game\Zones;
+namespace Jaipur\Core\Zones;
 
-use Jaipur\Game\Config\HandLimit;
-use Jaipur\Game\Core\Card;
-use Jaipur\Game\Core\Token;
+use Jaipur\Core\Config\HandLimit;
+use Jaipur\Core\Components\Card;
+use Jaipur\Core\Components\Token;
 use LogicException;
 
-class Player {
+class PlayerArea {
     public private(set) array $hand = []; // Non camel cards
     public private(set) array $herd = []; // Camel cards
     public private(set) array $tokens = [];
-    private readonly int $handLimit;
 
-    public function __construct(HandLimit $handLimit, Deck $deck) {
-        $this->handLimit = $handLimit->value;
-
+    public function __construct(private readonly HandLimit $handLimit, Deck $deck) {
         for ($i = 0; $i < $handLimit->initialDealSize(); $i += 1) {
             $card = $deck->drawCard();
             $this->addCard($card);
@@ -43,8 +40,8 @@ class Player {
             $this->herd[] = $card;
         }
 
-        else if (count($this->hand) === $this->handLimit) {
-            throw new LogicException("Cannot add $card->name. Hand is already full!");
+        else if (count($this->hand) === $this->handLimit->value) {
+            throw new LogicException("Cannot add $card->name. Hand is already full.");
         }
 
         else {

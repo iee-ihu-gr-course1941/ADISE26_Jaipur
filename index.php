@@ -2,24 +2,23 @@
 
 declare(strict_types=1);
 
-use Jaipur\Game\Core\TokenType;
-use Jaipur\Game\Round;
-use Jaipur\Game\Config\Config;
+use Jaipur\Core\Config\Config;
+use Jaipur\Core\Gameplay\Game;
+use Jaipur\Core\Gameplay\RoundResult;
 
 require __DIR__ . '/vendor/autoload.php';
 
 $config = new Config();
-$board = new Round($config);
+$game = new Game($config);
 
-$board->player1->addToken($board->bank->takeToken(TokenType::Diamond));
-$board->player1->addToken($board->bank->takeToken(TokenType::Bonus_4));
-$board->player2->addToken($board->bank->takeToken(TokenType::Bonus_4));
-$board->player2->addToken($board->bank->takeToken(TokenType::Cloth));
-$board->player2->addToken($board->bank->takeToken(TokenType::Cloth));
-$roundResult = $board->triggerRoundOverSequence();
+$gameStatus = $game->endRound(RoundResult::Player1Win);
+var_dump($gameStatus);
+echo "\n";
 
-var_export($roundResult);
-echo "\n\n";
-var_export($board->player1);
-echo "\n\n";
-var_export($board->player2);
+$gameStatus = $game->endRound(RoundResult::Player2Win);
+var_dump($gameStatus);
+echo "\n";
+
+$gameStatus = $game->endRound(RoundResult::Player1Win);
+var_dump($gameStatus);
+echo "\n";

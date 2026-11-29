@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Jaipur\Game\Zones;
+namespace Jaipur\Core\Zones;
 
-use Jaipur\Game\Config\MarketSize;
-use Jaipur\Game\Core\Card;
+use Jaipur\Core\Config\MarketSize;
+use Jaipur\Core\Components\Card;
 use LogicException;
 
 class Market {
@@ -35,7 +35,7 @@ class Market {
 
     public function addCard(Card $card, int $targetIndex): void {
         if (isset($this->cards[$targetIndex])) {
-            throw new LogicException("Cannot add $card->name. Slot $targetIndex is already occupied!");
+            throw new LogicException("Cannot add $card->name. Slot $targetIndex is already occupied.");
         }
 
         $this->cards[$targetIndex] = $card;

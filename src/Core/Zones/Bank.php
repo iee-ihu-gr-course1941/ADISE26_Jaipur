@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Jaipur\Game\Zones;
+namespace Jaipur\Core\Zones;
 
-use Jaipur\Game\Config\GameScale;
-use Jaipur\Game\Config\TokenPricing;
-use Jaipur\Game\Core\Token;
-use Jaipur\Game\Core\TokenType;
+use Jaipur\Core\Config\GameScale;
+use Jaipur\Core\Config\TokenPricing;
+use Jaipur\Core\Components\Token;
+use Jaipur\Core\Components\TokenType;
 
 class Bank {
     // 2D array of all the tokens: rows = token types, columns = token values

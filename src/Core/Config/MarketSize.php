@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Jaipur\Game\Config;
+namespace Jaipur\Core\Config;
 
 enum MarketSize: int {
     case Tiny = 3;

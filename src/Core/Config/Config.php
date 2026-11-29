@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Jaipur\Game\Config;
+namespace Jaipur\Core\Config;
 
 final readonly class Config {
     public function __construct(
@@ -10,6 +10,7 @@ final readonly class Config {
         public GameScale $gameScale = GameScale::Standard,
         public TokenPricing $tokenPricing = TokenPricing::Standard,
         public MarketSize $marketSize = MarketSize::Standard,
-        public HandLimit $handLimit = HandLimit::Standard
+        public HandLimit $handLimit = HandLimit::Standard,
+        public BestOf $bestOf = BestOf::Standard
     ) {}
 }

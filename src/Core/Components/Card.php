@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Jaipur\Game\Core;
+namespace Jaipur\Core\Components;
 
 use LogicException;
 
@@ -29,7 +29,7 @@ enum Card: int {
         return match ($this) {
             self::Silver, self::Gold, self::Diamond => 2,
             self::Leather, self::Spice, self::Cloth => 1,
-            self::Camel => throw new LogicException('Camels cannot be sold!')
+            self::Camel => throw new LogicException('Camels cannot be sold.')
         };
     }
 }

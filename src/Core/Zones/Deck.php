@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Jaipur\Game\Zones;
+namespace Jaipur\Core\Zones;
 
-use Jaipur\Game\Config\GameScale;
-use Jaipur\Game\Config\MarketSize;
-use Jaipur\Game\Core\Card;
+use Jaipur\Core\Config\GameScale;
+use Jaipur\Core\Config\MarketSize;
+use Jaipur\Core\Components\Card;
 
 class Deck {
     public private(set) array $cards = [];

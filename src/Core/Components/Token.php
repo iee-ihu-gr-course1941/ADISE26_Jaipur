@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Jaipur\Game\Core;
+namespace Jaipur\Core\Components;
 
 // A class is needed because unline cards which are identical, tokens can hold different values
 class Token {
