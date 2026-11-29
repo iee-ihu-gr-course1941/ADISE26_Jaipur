@@ -25,6 +25,14 @@ enum TokenType: int {
     }
 
 
+    public function isBonus(): bool {
+        return match ($this) {
+            self::Bonus_3, self::Bonus_4, self::Bonus_5 => true,
+            self::Leather, self::Spice, self::Cloth, self::Silver, self::Gold, self::Diamond, self::Camel => false
+        };
+    }
+
+
     public static function bonusForSaleCount(int $cardCount): ?self {
         return match (true) {
             $cardCount === 3 => self::Bonus_3,

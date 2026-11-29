@@ -19,7 +19,6 @@ class Round {
     public private(set) Player $player1;
     public private(set) Player $player2;
     public private(set) bool $player1Turn = true;
-    public private(set) bool $roundOver = false;
     private readonly int $handLimit;
 
     public function __construct(Config $config) {
@@ -38,22 +37,92 @@ class Round {
     }
 
 
-    private function refillMarket(array $indices): void {
+    // true = success, false = the deck is out of cards
+    private function refillMarket(array $indices): bool {
         foreach ($indices as $index) {
             $drawnCard = $this->deck->drawCard();
 
             if ($drawnCard === null) {
-                $this->roundOver = true;
-                return;
+                return false;
             }
 
             $this->market->addCard($drawnCard, $index);
         }
+
+        return true;
     }
 
 
-    private function triggerRoundOverSequence() : void {
-        echo 'Round Over!';
+    public function triggerRoundOverSequence() : RoundResult {
+        // The player with the most camels in their herd receives the camel token
+        $herdCountPlayer1 = count($this->player1->herd);
+        $herdCountPlayer2 = count($this->player2->herd);
+        if ($herdCountPlayer1 > $herdCountPlayer2) {
+            $this->player1->addToken($this->bank->takeToken(TokenType::Camel));
+        }
+
+        else if ($herdCountPlayer2 > $herdCountPlayer1) {
+            $this->player2->addToken($this->bank->takeToken(TokenType::Camel));
+        }
+
+        $scorePlayer1 = $this->player1->score();
+        $scorePlayer2 = $this->player2->score();
+
+        if ($scorePlayer1 > $scorePlayer2) {
+            return RoundResult::Player1Won;
+        }
+
+        else if ($scorePlayer2 > $scorePlayer1) {
+            return RoundResult::Player2Won;
+        }
+
+        // In the case of a tie, the player with the most bonus tokens takes the seal. If the players are still tied, the
+        // one with the most goods tokens takes the seal
+        else {
+            $bonusTokenCountPlayer1 = 0;
+            $goodsTokenCountPlayer1 = 0;
+            foreach ($this->player1->tokens as $token) {
+                if ($token->type->isBonus()) {
+                    $bonusTokenCountPlayer1 += 1;
+                }
+
+                else if ($token->type->isGood()) {
+                    $goodsTokenCountPlayer1 += 1;
+                }
+            }
+
+            $bonusTokenCountPlayer2 = 0;
+            $goodsTokenCountPlayer2 = 0;
+            foreach ($this->player2->tokens as $token) {
+                if ($token->type->isBonus()) {
+                    $bonusTokenCountPlayer2 += 1;
+                }
+
+                else if ($token->type->isGood()) {
+                    $goodsTokenCountPlayer2 += 1;
+                }
+            }
+
+            if ($bonusTokenCountPlayer1 > $bonusTokenCountPlayer2) {
+                return RoundResult::Player1Won;
+            }
+
+            else if ($bonusTokenCountPlayer2 > $bonusTokenCountPlayer1) {
+                return RoundResult::Player2Won;
+            }
+
+            else if ($goodsTokenCountPlayer1 > $goodsTokenCountPlayer2) {
+                return RoundResult::Player1Won;
+            }
+
+            else if ($goodsTokenCountPlayer2 > $goodsTokenCountPlayer1) {
+                return RoundResult::Player2Won;
+            }
+
+            else {
+                return RoundResult::Draw;
+            }
+        }
     }
 
 
@@ -101,7 +170,9 @@ class Round {
                 $this->takeCardFromMarket($camelIndex, $player);
             }
 
-            $this->refillMarket($camelIndices);
+            if (!$this->refillMarket($camelIndices)) {
+                return ActionReturn::SuccessRoundOver;
+            }
         }
 
         // Take a single good
@@ -115,7 +186,10 @@ class Round {
             }
 
             $this->takeCardFromMarket($targetCardIndices[0], $player);
-            $this->refillMarket($targetCardIndices);
+
+            if (!$this->refillMarket($targetCardIndices)) {
+                return ActionReturn::SuccessRoundOver;
+            }
         }
 
         // Exchange several cards between the market and the player
@@ -141,11 +215,6 @@ class Round {
 
         else {
             return ActionReturn::ExchangeCountMismatch;
-        }
-
-        if ($this->roundOver) {
-            $this->triggerRoundOverSequence();
-            return ActionReturn::SuccessRoundOver;
         }
 
         $this->player1Turn = !$this->player1Turn;
@@ -183,10 +252,7 @@ class Round {
         $bonusTokenRewarded = ($bonusTokenType !== null) ? $this->bank->takeToken($bonusTokenType) : null;
         if ($bonusTokenRewarded !== null) $player->addToken($bonusTokenRewarded);
 
-        if ($this->bank->countDepletedGoodsTokens() === 3) {
-            $this->triggerRoundOverSequence();
-            return ActionReturn::SuccessRoundOver;
-        }
+        if ($this->bank->countDepletedGoodsTokens() === 3) return ActionReturn::SuccessRoundOver;
 
         $this->player1Turn = !$this->player1Turn;
         return ActionReturn::Success;

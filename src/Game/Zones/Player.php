@@ -12,7 +12,7 @@ use LogicException;
 class Player {
     public private(set) array $hand = []; // Non camel cards
     public private(set) array $herd = []; // Camel cards
-    public private(set) array $tokens;
+    public private(set) array $tokens = [];
     private readonly int $handLimit;
 
     public function __construct(HandLimit $handLimit, Deck $deck) {
