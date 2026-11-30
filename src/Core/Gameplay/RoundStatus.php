@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace Jaipur\Core\Gameplay;
 
-enum RoundResult {
+enum RoundStatus {
     case Player1Win;
-    case Draw;
     case Player2Win;
+    case Draw;
+    case InProgress;
 }

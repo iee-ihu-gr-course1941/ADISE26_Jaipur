@@ -23,15 +23,22 @@ class PlayerArea {
 
 
     // Referencing by card because a player's hand is an unordered collection where only the card type matters
-    public function takeCard(Card $targetCard): Card {
+    public function removeCard(Card $targetCard): Card {
         if ($targetCard === Card::Camel) {
+            if (empty($this->herd)) {
+                throw new LogicException('No Camel card to take.');
+            }
+
             return array_pop($this->herd);
         }
 
-        else {
-            $targetCardIndex = array_search($targetCard, $this->hand, true);
-            return array_splice($this->hand, $targetCardIndex, 1)[0];
+        $targetCardIndex = array_search($targetCard, $this->hand, true);
+
+        if ($targetCardIndex === false) {
+            throw new LogicException("No $targetCard->name card to take.");
         }
+
+        return array_splice($this->hand, $targetCardIndex, 1)[0];
     }
 
 

@@ -20,9 +20,10 @@ class Round {
     public private(set) Bank $bank;
     public private(set) Market $market;
     public private(set) array $playerAreas;
-    public private(set) PlayerId $turn = PlayerId::Player1;
+    public private(set) PlayerId $turn;
+    public private(set) RoundStatus $status = RoundStatus::InProgress;
 
-    public function __construct(bool $wildDeck, GameScale $gameScale, TokenPricing $tokenPricing, MarketSize $marketSize, private readonly HandLimit $handLimit) {
+    public function __construct(bool $wildDeck, GameScale $gameScale, TokenPricing $tokenPricing, MarketSize $marketSize, private readonly HandLimit $handLimit, PlayerId $playerId) {
         $this->deck = new Deck($wildDeck, $gameScale, $marketSize);
         $this->bank = new Bank($tokenPricing, $gameScale);
         $this->market = new Market($marketSize, $this->deck);
@@ -31,11 +32,13 @@ class Round {
             PlayerId::Player1->value => new PlayerArea($handLimit, $this->deck),
             PlayerId::Player2->value => new PlayerArea($handLimit, $this->deck),
         ];
+
+        $this->turn = $playerId;
     }
 
 
     private function takeCardFromMarket(int $targetCardIndex, PlayerArea $playerArea): void {
-        $cardTaken = $this->market->takeCard($targetCardIndex);
+        $cardTaken = $this->market->removeCard($targetCardIndex);
         $playerArea->addCard($cardTaken);
     }
 
@@ -56,87 +59,83 @@ class Round {
     }
 
 
-    public function triggerRoundOverSequence() : RoundResult {
+    // Check if all the cards exist in the pool
+    private function checkCardValidity(array $cards, array $pool): bool {
+        foreach ($cards as $card) {
+            $key = array_search($card, $pool, true);
+
+            if ($key === false) {
+                return false;
+            }
+
+            unset($pool[$key]);
+        }
+
+        return true;
+    }
+
+
+    private function triggerRoundOverSequence() : RoundStatus {
         $playerArea1 = $this->playerAreas[PlayerId::Player1->value];
         $playerArea2 = $this->playerAreas[PlayerId::Player2->value];
 
         // The player area with the most camels in their herd receives the camel token
-        $herdCountPlayerArea1 = count($playerArea1->herd);
-        $herdCountPlayerArea2 = count($playerArea2->herd);
-        if ($herdCountPlayerArea1 > $herdCountPlayerArea2) {
-            $playerArea1->addToken($this->bank->takeToken(TokenType::Camel));
-        }
+        match (count($playerArea1->herd) <=> count($playerArea2->herd)) {
+            1 => $playerArea1->addToken($this->bank->takeToken(TokenType::Camel)),
+            -1 => $playerArea2->addToken($this->bank->takeToken(TokenType::Camel)),
+            0 => null
+        };
 
-        else if ($herdCountPlayerArea2 > $herdCountPlayerArea1) {
-            $playerArea2->addToken($this->bank->takeToken(TokenType::Camel));
-        }
+        // In the case of a tie, the player with the most bonus tokens takes the seal. If the players are still tied, the
+        // one with the most goods tokens takes the seal
+        $player1Scores = [
+            $playerArea1->score(),
+            count(array_filter($playerArea1->tokens, fn($token) => $token->type->isBonus())),
+            count(array_filter($playerArea1->tokens, fn($token) => $token->type->isGood()))
+        ];
 
-        $scorePlayerArea1 = $playerArea1->score();
-        $scorePlayerArea2 = $playerArea2->score();
+        $player2Scores = [
+            $playerArea2->score(),
+            count(array_filter($playerArea2->tokens, fn($token) => $token->type->isBonus())),
+            count(array_filter($playerArea2->tokens, fn($token) => $token->type->isGood()))
+        ];
 
-        if ($scorePlayerArea1 > $scorePlayerArea2) {
-            return RoundResult::Player1Win;
-        }
-
-        else if ($scorePlayerArea2 > $scorePlayerArea1) {
-            return RoundResult::Player2Win;
-        }
-
-        // In the case of a tie, the player area with the most bonus tokens takes the seal. If the player areas are still
-        // tied, the one with the most goods tokens takes the seal
-        else {
-            $bonusTokenCountPlayerArea1 = 0;
-            $goodsTokenCountPlayerArea1 = 0;
-            foreach ($playerArea1->tokens as $token) {
-                if ($token->type->isBonus()) {
-                    $bonusTokenCountPlayerArea1 += 1;
-                }
-
-                else if ($token->type->isGood()) {
-                    $goodsTokenCountPlayerArea1 += 1;
-                }
-            }
-
-            $bonusTokenCountPlayerArea2 = 0;
-            $goodsTokenCountPlayerArea2 = 0;
-            foreach ($playerArea2->tokens as $token) {
-                if ($token->type->isBonus()) {
-                    $bonusTokenCountPlayerArea2 += 1;
-                }
-
-                else if ($token->type->isGood()) {
-                    $goodsTokenCountPlayerArea2 += 1;
-                }
-            }
-
-            if ($bonusTokenCountPlayerArea1 > $bonusTokenCountPlayerArea2) {
-                return RoundResult::Player1Win;
-            }
-
-            else if ($bonusTokenCountPlayerArea2 > $bonusTokenCountPlayerArea1) {
-                return RoundResult::Player2Win;
-            }
-
-            else if ($goodsTokenCountPlayerArea1 > $goodsTokenCountPlayerArea2) {
-                return RoundResult::Player1Win;
-            }
-
-            else if ($goodsTokenCountPlayerArea2 > $goodsTokenCountPlayerArea1) {
-                return RoundResult::Player2Win;
-            }
-
-            else {
-                return RoundResult::Draw;
-            }
-        }
+        return match ($player1Scores <=> $player2Scores) {
+            1 => RoundStatus::Player1Win,
+            -1 => RoundStatus::Player2Win,
+            0 => RoundStatus::Draw,
+        };
     }
 
 
     // $targetCardIndices = the indices of the market cards that the user selected to take, $exchangeCards = the cards in
     // the user's hand/herd that they selected to exchange
-    public function takeAction(array $targetCardIndices, array $exchangeCards): RoundActionReturn {
-        if (empty($targetCardIndices)) {
-            return RoundActionReturn::NoSelection;
+    private function validateTakeAction(array $targetCardIndices, array $exchangeCards, PlayerId $playerId): ?RoundActionReturn {
+        if ($this->status !== RoundStatus::InProgress) {
+            return RoundActionReturn::StaleRequest;
+        }
+
+        if ($playerId !== $this->turn) {
+            return RoundActionReturn::TurnViolation;
+        }
+
+        $playerArea = $this->playerAreas[$this->turn->value];
+        $remainingHandCapacity = $this->handLimit->value - count($playerArea->hand);
+        $camelCardsExchanged = count(array_keys($exchangeCards, Card::Camel, true));
+
+        // If the targetCardIndices array is empty or holds duplicate/non-int/out of bounds/undefined indices or if the
+        // exchangeCards array holds keys that the user doesn't have in their hand/herd
+        if (empty($targetCardIndices) ||
+            count($targetCardIndices) !== count(array_unique($targetCardIndices)) ||
+
+            array_any(
+                $targetCardIndices,
+                fn ($targetCardIndex) => !is_int($targetCardIndex) || !isset($this->market->cards[$targetCardIndex])
+            ) ||
+
+            !$this->checkCardValidity($exchangeCards, [...$playerArea->hand, ...$playerArea->herd])
+        ) {
+            return RoundActionReturn::InvalidInput;
         }
 
         $targetCards = [];
@@ -144,7 +143,6 @@ class Round {
             $targetCards[] = $this->market->cards[$targetCardIndex];
         }
 
-        // Check if the target cards include only goods or camels
         $onlyGoods = true;
         $onlyCamels = true;
         foreach ($targetCards as $targetCard) {
@@ -157,66 +155,95 @@ class Round {
             }
         }
 
-        if (!$onlyGoods && !$onlyCamels) {
-            return RoundActionReturn::MixedMarketTake;
-        }
-
-        $playerArea = $this->playerAreas[$this->turn->value];
-        $remainingHandCapacity = $this->handLimit->value - count($playerArea->hand);
-
-        // Take all the camel cards (the array targetCardIndices is expected to hold the indices of all the camel cards
-        // in the market)
         if ($onlyCamels) {
+            // If not all the available camel cards are selected
+            if (count($targetCardIndices) !== count(array_keys($this->market->cards, Card::Camel, true))) {
+                return RoundActionReturn::InvalidInput;
+            }
+
             if (count($exchangeCards) !== 0) {
                 return RoundActionReturn::ExchangeNotAllowed;
             }
+        }
 
+        else if ($onlyGoods) {
+            if (count($targetCardIndices) === 1) {
+                if (count($exchangeCards) !== 0) {
+                    return RoundActionReturn::ExchangeNotAllowed;
+                }
+
+                if ($remainingHandCapacity === 0) {
+                    return RoundActionReturn::HandLimitExceeded;
+                }
+            }
+
+            else if (count($targetCardIndices) !== count($exchangeCards)) {
+                return RoundActionReturn::ExchangeCountMismatch;
+            }
+
+            else if (array_any($targetCards, fn ($targetCard) => in_array($targetCard, $exchangeCards, true))) {
+                return RoundActionReturn::SameGoodExchange;
+            }
+
+            // Exchanging with camel cards increases the hand size
+            else if ($camelCardsExchanged > $remainingHandCapacity) {
+                return RoundActionReturn::HandLimitExceeded;
+            }
+        }
+
+        // If the target cards don't include only goods or camels
+        else {
+            return RoundActionReturn::InvalidInput;
+        }
+
+        // Null because the actual return value has not been determined yet
+        return null;
+    }
+
+    public function executeTakeAction(array $targetCardIndices, array $exchangeCards, PlayerId $playerId): RoundActionReturn {
+        // Re-index both arrays to assure they are 0-indexed
+        $targetCardIndices = array_values($targetCardIndices);
+        $exchangeCards = array_values($exchangeCards);
+
+        $roundActionReturn = $this->validateTakeAction($targetCardIndices, $exchangeCards, $playerId);
+        if ($roundActionReturn !== null) {
+            return $roundActionReturn;
+        }
+
+        $playerArea = $this->playerAreas[$this->turn->value];
+
+        // Take all the camel cards
+        if ($this->market->cards[$targetCardIndices[0]] === Card::Camel) {
             $camelIndices = array_keys($this->market->cards, Card::Camel, true);
             foreach ($camelIndices as $camelIndex) {
                 $this->takeCardFromMarket($camelIndex, $playerArea);
             }
 
-            if (!$this->refillMarket($camelIndices)) return RoundActionReturn::SuccessRoundOver;
+            if (!$this->refillMarket($camelIndices)) {
+                $this->status = $this->triggerRoundOverSequence();
+                return RoundActionReturn::SuccessRoundOver;
+            }
         }
 
         // Take a single good
         else if (count($targetCardIndices) === 1) {
-            if (count($exchangeCards) !== 0) {
-                return RoundActionReturn::ExchangeNotAllowed;
-            }
-
-            if ($remainingHandCapacity === 0) {
-                return RoundActionReturn::HandLimitExceeded;
-            }
-
             $this->takeCardFromMarket($targetCardIndices[0], $playerArea);
 
-            if (!$this->refillMarket($targetCardIndices)) return RoundActionReturn::SuccessRoundOver;
+            if (!$this->refillMarket($targetCardIndices)) {
+                $this->status = $this->triggerRoundOverSequence();
+                return RoundActionReturn::SuccessRoundOver;
+            }
         }
 
         // Exchange several cards between the market and the player area
         else if (count($targetCardIndices) === count($exchangeCards)) {
-            // Exchanging with camel cards increases the hand size
-            $camelCardsExchanged = count(array_keys($exchangeCards, Card::Camel, true));
-            if ($camelCardsExchanged > $remainingHandCapacity) {
-                return RoundActionReturn::HandLimitExceeded;
-            }
-
-            if (array_any($targetCards, fn ($targetCard) => in_array($targetCard, $exchangeCards, true))) {
-                return RoundActionReturn::SameGoodExchange;
-            }
-
             foreach ($targetCardIndices as $i => $targetCardIndex) {
-                $cardTaken = $this->market->takeCard($targetCardIndex);
-                $playerArea->addCard($cardTaken);
+                $cardExchanged = $playerArea->removeCard($exchangeCards[$i]);
+                $cardTaken = $this->market->removeCard($targetCardIndex);
 
-                $cardExchanged = $playerArea->takeCard($exchangeCards[$i]);
+                $playerArea->addCard($cardTaken);
                 $this->market->addCard($cardExchanged, $targetCardIndex);
             }
-        }
-
-        else {
-            return RoundActionReturn::ExchangeCountMismatch;
         }
 
         $this->turn = $this->turn->opponent();
@@ -224,9 +251,24 @@ class Round {
     }
 
 
-    public function saleAction(array $saleCards): RoundActionReturn {
+    private function validateSaleAction(array $saleCards, PlayerId $playerId): ?RoundActionReturn {
+        if ($this->status !== RoundStatus::InProgress) {
+            return RoundActionReturn::StaleRequest;
+        }
+
+        if ($playerId !== $this->turn) {
+            return RoundActionReturn::TurnViolation;
+        }
+
+        $playerArea = $this->playerAreas[$this->turn->value];
+
+        // If the saleCards array holds cards that the user doesn't have in their hand/herd
+        if (!$this->checkCardValidity($saleCards, [...$playerArea->hand, ...$playerArea->herd])) {
+            return RoundActionReturn::InvalidInput;
+        }
+
         if (empty($saleCards)) {
-            return RoundActionReturn::NoSelection;
+            return RoundActionReturn::InvalidInput;
         }
 
         if (count(array_unique($saleCards, SORT_REGULAR)) !== 1) {
@@ -241,20 +283,40 @@ class Round {
             return RoundActionReturn::InvalidSaleQuantity;
         }
 
+        return null;
+    }
+
+    public function executeSaleAction(array $saleCards, PlayerId $playerId): RoundActionReturn {
+        $saleCards = array_values($saleCards);
+
+        $roundActionReturn = $this->validateSaleAction($saleCards, $playerId);
+        if ($roundActionReturn !== null) {
+            return $roundActionReturn;
+        }
+
         $playerArea = $this->playerAreas[$this->turn->value];
 
         $tokenType = TokenType::from($saleCards[0]->value);
         foreach ($saleCards as $saleCard) {
-            $playerArea->takeCard($saleCard);
+            $playerArea->removeCard($saleCard);
             $tokenRewarded = $this->bank->takeToken($tokenType);
-            if ($tokenRewarded !== null) $playerArea->addToken($tokenRewarded);
+
+            if ($tokenRewarded !== null) {
+                $playerArea->addToken($tokenRewarded);
+            }
         }
 
         $bonusTokenType = TokenType::bonusForSaleCount(count($saleCards));
         $bonusTokenRewarded = ($bonusTokenType !== null) ? $this->bank->takeToken($bonusTokenType) : null;
-        if ($bonusTokenRewarded !== null) $playerArea->addToken($bonusTokenRewarded);
 
-        if ($this->bank->countDepletedGoodsTokens() === 3) return RoundActionReturn::SuccessRoundOver;
+        if ($bonusTokenRewarded !== null) {
+            $playerArea->addToken($bonusTokenRewarded);
+        }
+
+        if ($this->bank->countDepletedGoodsTokens() === 3) {
+            $this->status = $this->triggerRoundOverSequence();
+            return RoundActionReturn::SuccessRoundOver;
+        }
 
         $this->turn = $this->turn->opponent();
         return RoundActionReturn::Success;

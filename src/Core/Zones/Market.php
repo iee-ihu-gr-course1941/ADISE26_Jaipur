@@ -26,7 +26,11 @@ class Market {
 
 
     // Referencing by index because the market cards are fixed positional slots on the table
-    public function takeCard(int $targetIndex): Card {
+    public function removeCard(int $targetIndex): Card {
+        if (!isset($this->cards[$targetIndex])) {
+            throw new LogicException("Market slot $targetIndex is invalid or empty.");
+        }
+
         $targetCard = $this->cards[$targetIndex];
         $this->cards[$targetIndex] = null;
         return $targetCard;
