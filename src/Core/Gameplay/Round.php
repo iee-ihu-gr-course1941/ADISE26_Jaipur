@@ -15,6 +15,7 @@ use Jaipur\Core\Zones\Deck;
 use Jaipur\Core\Zones\Market;
 use Jaipur\Core\Zones\PlayerArea;
 
+// The class represents a single Jaipur round
 class Round {
     public private(set) Deck $deck;
     public private(set) Bank $bank;

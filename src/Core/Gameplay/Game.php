@@ -6,6 +6,7 @@ namespace Jaipur\Core\Gameplay;
 
 use Jaipur\Core\Config\Config;
 
+// The class represents a full Jaipur game
 class Game {
     public private(set) Player $player1;
     public private(set) Player $player2;

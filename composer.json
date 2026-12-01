@@ -4,8 +4,13 @@
     "autoload": {
         "psr-4": {
             "Jaipur\\": "src/"
-        }
+        },
+
+        "files": [
+            "src/Database/connect.php"
+        ]
     },
+
     "require": {
         "ext-mysqli": "*"
     }

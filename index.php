@@ -2,10 +2,9 @@
 
 declare(strict_types=1);
 
-use Jaipur\Core\Config\Config;
-use Jaipur\Core\Gameplay\Game;
+use Jaipur\Database\GameRepository;
 
 require __DIR__ . '/vendor/autoload.php';
 
-$config = new Config();
-$game = new Game($config);
+$gameRepository = new GameRepository();
+$gameRepository->createTable();
