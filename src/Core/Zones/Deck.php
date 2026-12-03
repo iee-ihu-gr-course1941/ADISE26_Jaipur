@@ -9,11 +9,16 @@ use Jaipur\Core\Config\MarketSize;
 use Jaipur\Core\Components\Card;
 
 class Deck {
-    public private(set) array $cards = [];
+    public private(set) array $cards;
 
-    public function __construct(bool $wildDeck, GameScale $gameScale, MarketSize $marketSize) {
+    public function __construct(private readonly bool $wildDeck, private readonly GameScale $gameScale, private readonly MarketSize $marketSize) {}
+
+
+    public function setup(): void {
+        $this->cards = [];
+
         // Fetch the number of copies of each card in the deck
-        $cardCopies = $wildDeck ? $this->generateRandomCardCopies($gameScale, $marketSize) : $this->loadNonRandomCardCopies($gameScale);
+        $cardCopies = $this->wildDeck ? $this->generateRandomCardCopies($this->gameScale, $this->marketSize) : $this->gameScale->nonRandomCardCopies();
 
         // Generate the cards of the deck based on the card copy numbers
         foreach (Card::cases() as $i => $card) {
@@ -24,38 +29,12 @@ class Deck {
     }
 
 
-    private function loadNonRandomCardCopies(GameScale $gameScale): array {
-        return match ($gameScale) {
-            GameScale::Standard => [
-                Card::Leather->value => 10,
-                Card::Spice->value => 8,
-                Card::Cloth->value => 8,
-                Card::Silver->value => 6,
-                Card::Gold->value => 6,
-                Card::Diamond->value => 6,
-                Card::Camel->value => 11
-            ],
+    public function load(array $cards): void {
+        $this->cards = [];
 
-            GameScale::Reduced => [
-                Card::Leather->value => 7,
-                Card::Spice->value => 6,
-                Card::Cloth->value => 6,
-                Card::Silver->value => 5,
-                Card::Gold->value => 5,
-                Card::Diamond->value => 5,
-                Card::Camel->value => 8
-            ],
-
-            GameScale::Extended => [
-                Card::Leather->value => 13,
-                Card::Spice->value => 10,
-                Card::Cloth->value => 10,
-                Card::Silver->value => 7,
-                Card::Gold->value => 7,
-                Card::Diamond->value => 7,
-                Card::Camel->value => 14,
-            ]
-        };
+        foreach ($cards as $card) {
+            $this->cards[] = Card::from($card);
+        }
     }
 
 

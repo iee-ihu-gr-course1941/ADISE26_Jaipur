@@ -4,20 +4,47 @@ declare(strict_types=1);
 
 namespace Jaipur\Core\Zones;
 
+use Jaipur\Core\Components\TokenType;
 use Jaipur\Core\Config\HandLimit;
 use Jaipur\Core\Components\Card;
 use Jaipur\Core\Components\Token;
 use LogicException;
 
 class PlayerArea {
-    public private(set) array $hand = []; // Non camel cards
-    public private(set) array $herd = []; // Camel cards
-    public private(set) array $tokens = [];
+    public private(set) array $hand; // Non camel cards
+    public private(set) array $herd; // Camel cards
+    public private(set) array $tokens;
 
-    public function __construct(private readonly HandLimit $handLimit, Deck $deck) {
-        for ($i = 0; $i < $handLimit->initialDealSize(); $i += 1) {
-            $card = $deck->drawCard();
+    public function __construct(private readonly HandLimit $handLimit, private readonly Deck $deck) {}
+
+
+    public function setup(): void {
+        $this->hand = [];
+        $this->herd = [];
+        $this->tokens = [];
+
+        for ($i = 0; $i < $this->handLimit->initialDealSize(); $i += 1) {
+            $card = $this->deck->drawCard();
             $this->addCard($card);
+        }
+    }
+
+
+    public function load(array $playerData): void {
+        $this->hand = [];
+        $this->herd = [];
+        $this->tokens = [];
+
+        foreach ($playerData['hand'] as $card) {
+            $this->hand[] = Card::from($card);
+        }
+
+        for ($i = 0; $i < $playerData['herd']; $i += 1) {
+            $this->herd[] = Card::Camel;
+        }
+
+        foreach ($playerData['tokens'] as $token) {
+            $this->tokens[] = new Token(TokenType::from($token['type']), $token['value']);
         }
     }
 

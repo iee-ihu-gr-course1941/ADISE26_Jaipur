@@ -12,15 +12,29 @@ class Market {
     public private(set) array $cards;
 
     // Initialize the market with the required starting camel and remaining cards
-    public function __construct(MarketSize $marketSize, Deck $deck) {
-        for ($i = 0; $i < $marketSize->value; $i += 1) {
-            if ($i < $marketSize->initialCamels()) {
-                $this->cards[] = $deck->drawSpecificCard(Card::Camel);
+    public function __construct(private readonly MarketSize $marketSize, private readonly Deck $deck) {}
+
+
+    public function setup(): void {
+        $this->cards = [];
+
+        for ($i = 0; $i < $this->marketSize->value; $i += 1) {
+            if ($i < $this->marketSize->initialCamels()) {
+                $this->cards[] = $this->deck->drawSpecificCard(Card::Camel);
             }
 
             else {
-                $this->cards[] = $deck->drawCard();
+                $this->cards[] = $this->deck->drawCard();
             }
+        }
+    }
+
+
+    public function load(array $cards): void {
+        $this->cards = [];
+
+        foreach ($cards as $card) {
+            $this->cards[] = Card::from($card);
         }
     }
 

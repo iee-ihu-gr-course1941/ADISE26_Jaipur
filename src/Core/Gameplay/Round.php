@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Jaipur\Core\Gameplay;
 
 use Jaipur\Core\Components\Card;
+use Jaipur\Core\Components\Token;
 use Jaipur\Core\Components\TokenType;
 use Jaipur\Core\Config\GameScale;
 use Jaipur\Core\Config\HandLimit;
@@ -21,20 +22,71 @@ class Round {
     public private(set) Bank $bank;
     public private(set) Market $market;
     public private(set) array $playerAreas;
-    public private(set) PlayerId $turn;
+    public private(set) PlayerId $turn = PlayerId::Player1;
     public private(set) RoundStatus $status = RoundStatus::InProgress;
 
-    public function __construct(bool $wildDeck, GameScale $gameScale, TokenPricing $tokenPricing, MarketSize $marketSize, private readonly HandLimit $handLimit, PlayerId $playerId) {
-        $this->deck = new Deck($wildDeck, $gameScale, $marketSize);
-        $this->bank = new Bank($tokenPricing, $gameScale);
-        $this->market = new Market($marketSize, $this->deck);
-
+    public function __construct(private readonly bool $wildDeck, private readonly GameScale $gameScale, private readonly TokenPricing $tokenPricing, private readonly MarketSize $marketSize, private readonly HandLimit $handLimit) {
+        $this->deck = new Deck($this->wildDeck, $this->gameScale, $this->marketSize);
+        $this->bank = new Bank($this->tokenPricing, $this->gameScale);
+        $this->market = new Market($this->marketSize, $this->deck);
         $this->playerAreas = [
-            PlayerId::Player1->value => new PlayerArea($handLimit, $this->deck),
-            PlayerId::Player2->value => new PlayerArea($handLimit, $this->deck),
+            PlayerId::Player1->value => new PlayerArea($this->handLimit, $this->deck),
+            PlayerId::Player2->value => new PlayerArea($this->handLimit, $this->deck),
         ];
+    }
 
-        $this->turn = $playerId;
+
+    public function setup(): void {
+        $this->deck->setup();
+        $this->bank->setup();
+        $this->market->setup();
+        $this->playerAreas[PlayerId::Player1->value]->setup();
+        $this->playerAreas[PlayerId::Player2->value]->setup();
+    }
+
+
+    public function load(array $stateData): void {
+        $this->deck->load($stateData['deck']);
+        $this->bank->load($stateData['bank']);
+        $this->market->load($stateData['market']);
+        $this->playerAreas[PlayerId::Player1->value]->load($stateData['playerAreas'][PlayerId::Player1->value]);
+        $this->playerAreas[PlayerId::Player2->value]->load($stateData['playerAreas'][PlayerId::Player2->value]);
+        $this->turn = PlayerId::from($stateData['turn']);
+        $this->status = RoundStatus::from($stateData['status']);
+    }
+
+
+    public function export(): array {
+        return [
+            "deck" => array_column($this->deck->cards, 'value'),
+            "bank" => [
+                TokenType::Leather->value => array_column($this->bank->tokens[TokenType::Leather->value], 'value'),
+                TokenType::Spice->value => array_column($this->bank->tokens[TokenType::Spice->value], 'value'),
+                TokenType::Cloth->value => array_column($this->bank->tokens[TokenType::Cloth->value], 'value'),
+                TokenType::Silver->value => array_column($this->bank->tokens[TokenType::Silver->value], 'value'),
+                TokenType::Gold->value => array_column($this->bank->tokens[TokenType::Gold->value], 'value'),
+                TokenType::Diamond->value => array_column($this->bank->tokens[TokenType::Diamond->value], 'value'),
+                TokenType::Camel->value => array_column($this->bank->tokens[TokenType::Camel->value], 'value'),
+                TokenType::Bonus_3->value => array_column($this->bank->tokens[TokenType::Bonus_3->value], 'value'),
+                TokenType::Bonus_4->value => array_column($this->bank->tokens[TokenType::Bonus_4->value], 'value'),
+                TokenType::Bonus_5->value => array_column($this->bank->tokens[TokenType::Bonus_5->value], 'value')
+            ],
+            "market" => array_column($this->market->cards, 'value'),
+            "playerAreas" => [
+                PlayerId::Player1->value => [
+                    "hand" => array_column($this->playerAreas[PlayerId::Player1->value]->hand, 'value'),
+                    "herd" => count($this->playerAreas[PlayerId::Player1->value]->herd),
+                    "tokens" => array_map(fn(Token $token) => ['type' => $token->type->value, 'value' => $token->value], $this->playerAreas[PlayerId::Player1->value]->tokens)
+                ],
+                PlayerId::Player2->value => [
+                    "hand" => array_column($this->playerAreas[PlayerId::Player2->value]->hand, 'value'),
+                    "herd" => count($this->playerAreas[PlayerId::Player2->value]->herd),
+                    "tokens" => array_map(fn(Token $token) => ['type' => $token->type->value, 'value' => $token->value], $this->playerAreas[PlayerId::Player2->value]->tokens)
+                ],
+            ],
+            "turn" => $this->turn->value,
+            "status" => $this->status->value
+        ];
     }
 
 
@@ -124,16 +176,15 @@ class Round {
         $remainingHandCapacity = $this->handLimit->value - count($playerArea->hand);
         $camelCardsExchanged = count(array_keys($exchangeCards, Card::Camel, true));
 
-        // If the targetCardIndices array is empty or holds duplicate/non-int/out of bounds/undefined indices or if the
+        // If the array targetCardIndices holds duplicate/non-int/out of bounds/undefined indices or is empty or if the
         // exchangeCards array holds keys that the user doesn't have in their hand/herd
         if (empty($targetCardIndices) ||
-            count($targetCardIndices) !== count(array_unique($targetCardIndices)) ||
-
             array_any(
                 $targetCardIndices,
                 fn ($targetCardIndex) => !is_int($targetCardIndex) || !isset($this->market->cards[$targetCardIndex])
             ) ||
 
+            count($targetCardIndices) !== count(array_unique($targetCardIndices)) ||
             !$this->checkCardValidity($exchangeCards, [...$playerArea->hand, ...$playerArea->herd])
         ) {
             return RoundActionReturn::InvalidInput;
