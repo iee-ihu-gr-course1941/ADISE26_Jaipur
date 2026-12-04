@@ -8,7 +8,7 @@ use Jaipur\Core\Config\GameScale;
 use Jaipur\Core\Config\MarketSize;
 use Jaipur\Core\Components\Card;
 
-class Deck {
+final class Deck {
     public private(set) array $cards;
 
     public function __construct(private readonly bool $wildDeck, private readonly GameScale $gameScale, private readonly MarketSize $marketSize) {}
@@ -46,7 +46,7 @@ class Deck {
         do {
             $randomCardCopies = array_fill(0, count($allCards), 0);
 
-            for ($i = 0; $i < $gameScale->value; $i += 1) {
+            for ($i = 0; $i < $gameScale->deckSize(); $i += 1) {
                 $randomCard = $allCards[array_rand($allCards)];
                 $randomCardCopies[$randomCard->value] += 1;
             }

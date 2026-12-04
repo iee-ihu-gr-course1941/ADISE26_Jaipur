@@ -17,12 +17,12 @@ use Jaipur\Core\Zones\Market;
 use Jaipur\Core\Zones\PlayerArea;
 
 // The class represents a single Jaipur round
-class Round {
-    public private(set) Deck $deck;
-    public private(set) Bank $bank;
-    public private(set) Market $market;
-    public private(set) array $playerAreas;
-    public private(set) PlayerId $turn = PlayerId::Player1;
+final class Round {
+    private Deck $deck;
+    private Bank $bank;
+    private Market $market;
+    private array $playerAreas;
+    public private(set) PlayerId $turnPlayerId;
     public private(set) RoundStatus $status = RoundStatus::InProgress;
 
     public function __construct(private readonly bool $wildDeck, private readonly GameScale $gameScale, private readonly TokenPricing $tokenPricing, private readonly MarketSize $marketSize, private readonly HandLimit $handLimit) {
@@ -36,12 +36,13 @@ class Round {
     }
 
 
-    public function setup(): void {
+    public function setup(PlayerId $startingPlayerId): void {
         $this->deck->setup();
         $this->bank->setup();
         $this->market->setup();
         $this->playerAreas[PlayerId::Player1->value]->setup();
         $this->playerAreas[PlayerId::Player2->value]->setup();
+        $this->turnPlayerId = $startingPlayerId;
     }
 
 
@@ -51,15 +52,15 @@ class Round {
         $this->market->load($stateData['market']);
         $this->playerAreas[PlayerId::Player1->value]->load($stateData['playerAreas'][PlayerId::Player1->value]);
         $this->playerAreas[PlayerId::Player2->value]->load($stateData['playerAreas'][PlayerId::Player2->value]);
-        $this->turn = PlayerId::from($stateData['turn']);
+        $this->turnPlayerId = PlayerId::from($stateData['turnPlayerId']);
         $this->status = RoundStatus::from($stateData['status']);
     }
 
 
     public function export(): array {
         return [
-            "deck" => array_column($this->deck->cards, 'value'),
-            "bank" => [
+            'deck' => array_column($this->deck->cards, 'value'),
+            'bank' => [
                 TokenType::Leather->value => array_column($this->bank->tokens[TokenType::Leather->value], 'value'),
                 TokenType::Spice->value => array_column($this->bank->tokens[TokenType::Spice->value], 'value'),
                 TokenType::Cloth->value => array_column($this->bank->tokens[TokenType::Cloth->value], 'value'),
@@ -71,21 +72,21 @@ class Round {
                 TokenType::Bonus_4->value => array_column($this->bank->tokens[TokenType::Bonus_4->value], 'value'),
                 TokenType::Bonus_5->value => array_column($this->bank->tokens[TokenType::Bonus_5->value], 'value')
             ],
-            "market" => array_column($this->market->cards, 'value'),
-            "playerAreas" => [
+            'market' => array_column($this->market->cards, 'value'),
+            'playerAreas' => [
                 PlayerId::Player1->value => [
-                    "hand" => array_column($this->playerAreas[PlayerId::Player1->value]->hand, 'value'),
-                    "herd" => count($this->playerAreas[PlayerId::Player1->value]->herd),
-                    "tokens" => array_map(fn(Token $token) => ['type' => $token->type->value, 'value' => $token->value], $this->playerAreas[PlayerId::Player1->value]->tokens)
+                    'hand' => array_column($this->playerAreas[PlayerId::Player1->value]->hand, 'value'),
+                    'herd' => count($this->playerAreas[PlayerId::Player1->value]->herd),
+                    'tokens' => array_map(fn(Token $token) => ['type' => $token->type->value, 'value' => $token->value], $this->playerAreas[PlayerId::Player1->value]->tokens)
                 ],
                 PlayerId::Player2->value => [
-                    "hand" => array_column($this->playerAreas[PlayerId::Player2->value]->hand, 'value'),
-                    "herd" => count($this->playerAreas[PlayerId::Player2->value]->herd),
-                    "tokens" => array_map(fn(Token $token) => ['type' => $token->type->value, 'value' => $token->value], $this->playerAreas[PlayerId::Player2->value]->tokens)
+                    'hand' => array_column($this->playerAreas[PlayerId::Player2->value]->hand, 'value'),
+                    'herd' => count($this->playerAreas[PlayerId::Player2->value]->herd),
+                    'tokens' => array_map(fn(Token $token) => ['type' => $token->type->value, 'value' => $token->value], $this->playerAreas[PlayerId::Player2->value]->tokens)
                 ],
             ],
-            "turn" => $this->turn->value,
-            "status" => $this->status->value
+            'turnPlayerId' => $this->turnPlayerId->value,
+            'status' => $this->status->value
         ];
     }
 
@@ -168,11 +169,11 @@ class Round {
             return RoundActionReturn::StaleRequest;
         }
 
-        if ($playerId !== $this->turn) {
+        if ($playerId !== $this->turnPlayerId) {
             return RoundActionReturn::TurnViolation;
         }
 
-        $playerArea = $this->playerAreas[$this->turn->value];
+        $playerArea = $this->playerAreas[$this->turnPlayerId->value];
         $remainingHandCapacity = $this->handLimit->value - count($playerArea->hand);
         $camelCardsExchanged = count(array_keys($exchangeCards, Card::Camel, true));
 
@@ -262,7 +263,7 @@ class Round {
             return $roundActionReturn;
         }
 
-        $playerArea = $this->playerAreas[$this->turn->value];
+        $playerArea = $this->playerAreas[$this->turnPlayerId->value];
 
         // Take all the camel cards
         if ($this->market->cards[$targetCardIndices[0]] === Card::Camel) {
@@ -298,7 +299,7 @@ class Round {
             }
         }
 
-        $this->turn = $this->turn->opponent();
+        $this->turnPlayerId = $this->turnPlayerId->opponent();
         return RoundActionReturn::Success;
     }
 
@@ -308,11 +309,11 @@ class Round {
             return RoundActionReturn::StaleRequest;
         }
 
-        if ($playerId !== $this->turn) {
+        if ($playerId !== $this->turnPlayerId) {
             return RoundActionReturn::TurnViolation;
         }
 
-        $playerArea = $this->playerAreas[$this->turn->value];
+        $playerArea = $this->playerAreas[$this->turnPlayerId->value];
 
         // If the saleCards array holds cards that the user doesn't have in their hand/herd
         if (!$this->checkCardValidity($saleCards, [...$playerArea->hand, ...$playerArea->herd])) {
@@ -346,7 +347,7 @@ class Round {
             return $roundActionReturn;
         }
 
-        $playerArea = $this->playerAreas[$this->turn->value];
+        $playerArea = $this->playerAreas[$this->turnPlayerId->value];
 
         $tokenType = TokenType::from($saleCards[0]->value);
         foreach ($saleCards as $saleCard) {
@@ -370,7 +371,7 @@ class Round {
             return RoundActionReturn::SuccessRoundOver;
         }
 
-        $this->turn = $this->turn->opponent();
+        $this->turnPlayerId = $this->turnPlayerId->opponent();
         return RoundActionReturn::Success;
     }
 }

@@ -7,11 +7,20 @@ namespace Jaipur\Core\Config;
 use Jaipur\Core\Components\Card;
 use Jaipur\Core\Components\TokenType;
 
-// Change deck size, tokens also get scaled appropriately
+// Change deck size, tokens also have to get scaled appropriately
 enum GameScale: int {
-    case Reduced = 42;
-    case Standard = 55;
-    case Extended = 68;
+    case Standard = 0;
+    case Reduced = 1;
+    case Extended = 2;
+
+
+    public function deckSize(): int {
+        return match ($this) {
+            self::Standard => 55,
+            self::Reduced => 42,
+            self::Extended => 68
+        };
+    }
 
 
     public function nonRandomCardCopies(): array {

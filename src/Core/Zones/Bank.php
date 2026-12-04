@@ -9,7 +9,7 @@ use Jaipur\Core\Config\TokenPricing;
 use Jaipur\Core\Components\Token;
 use Jaipur\Core\Components\TokenType;
 
-class Bank {
+final class Bank {
     // 2D array of all the tokens: rows = token types, columns = token values
     public private(set) array $tokens;
 
@@ -35,6 +35,7 @@ class Bank {
         $this->tokens = [];
 
         foreach ($tokens as $currentTypeIndex => $currentTypeTokens) {
+            $this->tokens[$currentTypeIndex] = [];
             foreach ($currentTypeTokens as $tokenValue) {
                 $this->tokens[$currentTypeIndex][] = new Token(TokenType::from($currentTypeIndex), $tokenValue);
             }

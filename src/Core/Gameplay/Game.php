@@ -4,18 +4,25 @@ declare(strict_types=1);
 
 namespace Jaipur\Core\Gameplay;
 
+use Jaipur\Core\Config\BestOf;
 use Jaipur\Core\Config\Config;
+use Jaipur\Core\Config\GameScale;
+use Jaipur\Core\Config\HandLimit;
+use Jaipur\Core\Config\MarketSize;
+use Jaipur\Core\Config\TokenPricing;
 
 // The class represents a full Jaipur game
-class Game {
+final class Game {
     public private(set) Player $player1;
     public private(set) Player $player2;
+    public private(set) Config $config;
+    public private(set) PlayerId $roundStartingPlayerId = PlayerId::Player1;
     public private(set) ?Round $activeRound = null;
-    private PlayerId $nextRoundStartingPlayerId = PlayerId::Player1;
 
-    public function __construct(string $player1Name, string $player2Name, private readonly Config $config) {
+    public function __construct(string $player1Name, string $player2Name, array $configData) {
         $this->player1 = new Player($player1Name, PlayerId::Player1, 0);
         $this->player2 = new Player($player2Name, PlayerId::Player2, 0);
+        $this->config = Config::fromArray($configData);
     }
 
 
@@ -37,6 +44,9 @@ class Game {
     public function load(array $data): void {
         $this->player1 = new Player($data['player_1_name'], PlayerId::Player1, $data['player_1_seals']);
         $this->player2 = new Player($data['player_2_name'], PlayerId::Player2, $data['player_2_seals']);
+        $this->config = Config::fromArray($data['config']);
+
+        $this->roundStartingPlayerId = PlayerId::from($data['round_starting_player_id']);
 
         if ($data['round_state']) { // data['round_state'] is null before the start and at the end of rounds
             $this->activeRound = new Round($this->config->wildDeck, $this->config->gameScale, $this->config->tokenPricing, $this->config->marketSize, $this->config->handLimit);
@@ -46,13 +56,23 @@ class Game {
 
 
     public function export(): array {
+        $exportedConfig = [
+            'wildDeck' => $this->config->wildDeck,
+            'gameScale' => $this->config->gameScale->value,
+            'tokenPricing' => $this->config->tokenPricing->value,
+            'marketSize' => $this->config->marketSize->value,
+            'handLimit' => $this->config->handLimit->value,
+            'bestOf' => $this->config->bestOf->value
+        ];
+
         return [
-            "player_1_name" => $this->player1->name,
-            "player_1_seals" => $this->player1->seals,
-            "player_2_name" => $this->player2->name,
-            "player_2_seals" => $this->player2->seals,
-            "status" => $this->status()->name,
-            "round_state" => $this->activeRound->export()
+            'player_1_name' => $this->player1->name,
+            'player_1_seals' => $this->player1->seals,
+            'player_2_name' => $this->player2->name,
+            'player_2_seals' => $this->player2->seals,
+            'config' => $exportedConfig,
+            'round_starting_player_id' => $this->roundStartingPlayerId->value,
+            'round_state' => $this->activeRound?->export()
         ];
     }
 
@@ -64,7 +84,7 @@ class Game {
         }
 
         $this->activeRound = new Round($this->config->wildDeck, $this->config->gameScale, $this->config->tokenPricing, $this->config->marketSize, $this->config->handLimit);
-        $this->activeRound->setup();
+        $this->activeRound->setup($this->roundStartingPlayerId);
         return $this->activeRound;
     }
 
@@ -80,16 +100,16 @@ class Game {
         switch ($this->activeRound->status) {
             case RoundStatus::Player1Win:
                 $this->player1->addSeal();
-                $this->nextRoundStartingPlayerId = PlayerId::Player2;
+                $this->roundStartingPlayerId = PlayerId::Player2;
                 break;
 
             case RoundStatus::Player2Win:
                 $this->player2->addSeal();
-                $this->nextRoundStartingPlayerId = PlayerId::Player1;
+                $this->roundStartingPlayerId = PlayerId::Player1;
                 break;
 
             case RoundStatus::Draw:
-                $this->nextRoundStartingPlayerId = $this->nextRoundStartingPlayerId->opponent();
+                $this->roundStartingPlayerId = $this->roundStartingPlayerId->opponent();
                 break;
 
             case RoundStatus::InProgress:

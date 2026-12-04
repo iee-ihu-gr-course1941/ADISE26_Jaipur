@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Jaipur\Core\Gameplay;
 
-class Player {
+final class Player {
     public private(set) string $name;
     public private(set) PlayerId $id;
     public private(set) int $seals; // Seals of Excellence

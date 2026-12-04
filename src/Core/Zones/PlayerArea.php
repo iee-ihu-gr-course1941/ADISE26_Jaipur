@@ -10,7 +10,7 @@ use Jaipur\Core\Components\Card;
 use Jaipur\Core\Components\Token;
 use LogicException;
 
-class PlayerArea {
+final class PlayerArea {
     public private(set) array $hand; // Non camel cards
     public private(set) array $herd; // Camel cards
     public private(set) array $tokens;

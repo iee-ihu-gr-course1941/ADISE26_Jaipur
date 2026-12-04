@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Jaipur\Core\Config;
 
-enum TokenPricing {
-    case Standard;
-    case Reverse;
-    case Fixed;
+enum TokenPricing: int {
+    case Standard = 0;
+    case Reverse = 1;
+    case Fixed = 2;
 }

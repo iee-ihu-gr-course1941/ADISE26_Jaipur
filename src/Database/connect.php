@@ -6,7 +6,7 @@ namespace Jaipur\Database;
 use mysqli;
 
 function connect(): mysqli {
-    require __DIR__ . "/config.php";
+    require __DIR__ . '/config.php';
 
     $host = 'localhost';
     $db = 'jaipur';

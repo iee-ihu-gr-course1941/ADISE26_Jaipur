@@ -8,7 +8,7 @@ use Jaipur\Core\Config\MarketSize;
 use Jaipur\Core\Components\Card;
 use LogicException;
 
-class Market {
+final class Market {
     public private(set) array $cards;
 
     // Initialize the market with the required starting camel and remaining cards
