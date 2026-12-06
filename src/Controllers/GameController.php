@@ -22,7 +22,8 @@ final class GameController {
     }
 
 
-    public function startRound(): void {
-
+    public function start(): void {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['success' => true]);
     }
 }

@@ -1,0 +1,7 @@
+php_flag display_errors off
+php_flag log_errors on
+php_value error_log C:/Users/Kostas/Desktop/Coding/Projects/Jaipur/Code/logs/PHP_errors.log
+
+Require all granted
+
+FallbackResource /jaipur/index.php

@@ -177,8 +177,8 @@ final class Round {
         $remainingHandCapacity = $this->handLimit->value - count($playerArea->hand);
         $camelCardsExchanged = count(array_keys($exchangeCards, Card::Camel, true));
 
-        // If the array targetCardIndices holds duplicate/non-int/out of bounds/undefined indices or is empty or if the
-        // exchangeCards array holds keys that the user doesn't have in their hand/herd
+        // If the targetCardIndices array is empty or holds non-int/undefined/duplicate indices or if the exchangeCards
+        // array holds keys that the user doesn't have in their hand/herd
         if (empty($targetCardIndices) ||
             array_any(
                 $targetCardIndices,
