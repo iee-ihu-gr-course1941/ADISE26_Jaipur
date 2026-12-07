@@ -11,13 +11,15 @@ final readonly class GameDao {
     public function __construct(private mysqli $db) {}
 
 
-    public function insert(array $exportedData): void {
-        $configJson = json_encode($exportedData['config'], JSON_THROW_ON_ERROR);
-        $roundStateJson = json_encode($exportedData['round_state'], JSON_THROW_ON_ERROR);
+    public function insert(array $data): int {
+        $configJson = json_encode($data['config'], JSON_THROW_ON_ERROR);
+        $roundStateJson = json_encode($data['round_state'], JSON_THROW_ON_ERROR);
         $this->db->execute_query(
             'INSERT INTO games (player_1_name, player_2_name, config, round_state) VALUES (?, ?, ?, ?)',
-            [$exportedData['player_1_name'], $exportedData['player_2_name'], $configJson, $roundStateJson]
+            [$data['player_1_name'], $data['player_2_name'], $configJson, $roundStateJson]
         );
+
+        return $this->db->insert_id;
     }
 
 

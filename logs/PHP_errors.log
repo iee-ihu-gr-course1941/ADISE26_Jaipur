@@ -7,3 +7,776 @@
 [06-Dec-2026 00:51:06 UTC] test entry
 [06-Dec-2026 00:51:07 UTC] test entry
 [06-Dec-2026 00:51:11 UTC] test entry
+[06-Dec-2026 14:34:57 UTC] PHP Fatal error:  Uncaught ArgumentCountError: Too few arguments to function Jaipur\Controllers\GameController::start(), 0 passed in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 17 and exactly 1 expected in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:23
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(17): Jaipur\Controllers\GameController->start()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(33): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:17}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 23
+[06-Dec-2026 14:39:19 UTC] PHP Warning:  Undefined array key "config" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 24
+[06-Dec-2026 14:39:19 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\Game::__construct(): Argument #3 ($configData) must be of type array, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 24 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:22
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(24): Jaipur\Core\Gameplay\Game->__construct('Kostas', 'Kostakis', NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(17): Jaipur\Controllers\GameController->start(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(33): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:17}()
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 22
+[06-Dec-2026 14:39:22 UTC] PHP Warning:  Undefined array key "config" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 24
+[06-Dec-2026 14:39:22 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\Game::__construct(): Argument #3 ($configData) must be of type array, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 24 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:22
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(24): Jaipur\Core\Gameplay\Game->__construct('Kostas', 'Kostakis', NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(17): Jaipur\Controllers\GameController->start(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(33): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:17}()
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 22
+[06-Dec-2026 14:40:21 UTC] PHP Warning:  Undefined array key "round_state" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 16
+[06-Dec-2026 14:40:21 UTC] PHP Warning:  Undefined array key "round_state" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 30
+[06-Dec-2026 14:41:15 UTC] PHP Warning:  Undefined array key "round_state" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 16
+[06-Dec-2026 14:41:15 UTC] PHP Warning:  Undefined array key "round_state" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 30
+[06-Dec-2026 15:11:35 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Database\GameDao::insert(): Argument #1 ($data) must be of type array, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 26 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:14
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(26): Jaipur\Database\GameDao->insert(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(17): Jaipur\Controllers\GameController->start(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(33): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:17}()
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 14
+[06-Dec-2026 18:28:40 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\Game::__construct(): Argument #1 ($player1Name) must be of type string, int given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 24 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:22
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(24): Jaipur\Core\Gameplay\Game->__construct(5, 'Kostakis', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(17): Jaipur\Controllers\GameController->start(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(33): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:17}()
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 22
+[06-Dec-2026 18:29:14 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\Game::__construct(): Argument #3 ($configData) must be of type array, int given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 24 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:22
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(24): Jaipur\Core\Gameplay\Game->__construct('Kostas', 'Kostakis', 5)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(17): Jaipur\Controllers\GameController->start(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(33): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:17}()
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 22
+[06-Dec-2026 18:29:42 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Config\Config::__construct(): Argument #1 ($wildDeck) must be of type bool, int given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php on line 19 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php:8
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php(19): Jaipur\Core\Config\Config->__construct(5, Jaipur\Core\Config\GameScale::Standard, Jaipur\Core\Config\TokenPricing::Standard, Jaipur\Core\Config\MarketSize::Standard, Jaipur\Core\Config\HandLimit::Standard, Jaipur\Core\Config\BestOf::Standard)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(25): Jaipur\Core\Config\Config::fromArray(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(24): Jaipur\Core\Gameplay\Game->__construct('Kostas', 'Kostakis', Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(17): Jaipur\Controllers\GameController->start(Array)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(33): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:17}()
+#5 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php on line 8
+[06-Dec-2026 18:29:57 UTC] PHP Fatal error:  Uncaught ValueError: 5 is not a valid backing value for enum Jaipur\Core\Config\TokenPricing in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php:22
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php(22): Jaipur\Core\Config\TokenPricing::from(5)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(25): Jaipur\Core\Config\Config::fromArray(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(24): Jaipur\Core\Gameplay\Game->__construct('Kostas', 'Kostakis', Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(17): Jaipur\Controllers\GameController->start(Array)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(33): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:17}()
+#5 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php on line 22
+[06-Dec-2026 18:34:24 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\Game::__construct(): Argument #1 ($player1Name) must be of type string, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 24 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:22
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(24): Jaipur\Core\Gameplay\Game->__construct(NULL, 'Kostakis', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(17): Jaipur\Controllers\GameController->start(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(33): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:17}()
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 22
+[06-Dec-2026 18:38:11 UTC] PHP Fatal error:  Uncaught ValueError: -2 is not a valid backing value for enum Jaipur\Core\Config\BestOf in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php:25
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php(25): Jaipur\Core\Config\BestOf::from(-2)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(25): Jaipur\Core\Config\Config::fromArray(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(24): Jaipur\Core\Gameplay\Game->__construct('Kostas', 'Kostakis', Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(17): Jaipur\Controllers\GameController->start(Array)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(33): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:17}()
+#5 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php on line 25
+[06-Dec-2026 18:38:27 UTC] PHP Fatal error:  Uncaught ValueError: -1 is not a valid backing value for enum Jaipur\Core\Config\BestOf in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php:25
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php(25): Jaipur\Core\Config\BestOf::from(-1)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(25): Jaipur\Core\Config\Config::fromArray(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(24): Jaipur\Core\Gameplay\Game->__construct('Kostas', 'Kostakis', Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(17): Jaipur\Controllers\GameController->start(Array)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(33): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:17}()
+#5 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php on line 25
+[06-Dec-2026 19:36:39 UTC] len before insert: 3653
+[06-Dec-2026 19:36:39 UTC] PHP Warning:  Undefined property: Jaipur\Controllers\GameController::$mysqli in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 33
+[06-Dec-2026 19:36:39 UTC] PHP Warning:  Attempt to read property "warning_count" on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 33
+[06-Dec-2026 19:36:39 UTC] warnings: 
+[06-Dec-2026 19:39:12 UTC] warnings: 1
+[06-Dec-2026 19:39:12 UTC] Array
+(
+    [s] => NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION
+    [g] => NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION
+    [v] => 10.11.16-MariaDB
+)
+
+[06-Dec-2026 20:06:34 UTC] PHP Warning:  Array to string conversion in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 23
+[06-Dec-2026 20:06:34 UTC] PHP Warning:  Array to string conversion in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 23
+[06-Dec-2026 20:06:36 UTC] PHP Warning:  Array to string conversion in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 23
+[06-Dec-2026 20:06:36 UTC] PHP Warning:  Array to string conversion in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 23
+[06-Dec-2026 20:21:27 UTC] PHP Warning:  preg_match(): No ending delimiter '^' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 12
+[06-Dec-2026 20:21:28 UTC] PHP Warning:  preg_match(): No ending delimiter '^' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 12
+[06-Dec-2026 20:21:29 UTC] PHP Warning:  preg_match(): No ending delimiter '^' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 12
+[06-Dec-2026 20:21:29 UTC] PHP Warning:  preg_match(): No ending delimiter '^' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 12
+[06-Dec-2026 20:21:30 UTC] PHP Warning:  preg_match(): No ending delimiter '^' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 12
+[06-Dec-2026 20:25:39 UTC] PHP Warning:  preg_match(): Delimiter must not be alphanumeric, backslash, or NUL byte in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 12
+[06-Dec-2026 21:25:54 UTC] PHP Fatal error:  Uncaught Error: Class "lib\MatchInput" not found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 19
+[06-Dec-2026 21:25:56 UTC] PHP Fatal error:  Uncaught Error: Class "lib\MatchInput" not found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 19
+[06-Dec-2026 21:25:56 UTC] PHP Fatal error:  Uncaught Error: Class "lib\MatchInput" not found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 19
+[06-Dec-2026 21:28:56 UTC] PHP Fatal error:  Uncaught Error: Class "lib\ValidateInput" not found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 19
+[06-Dec-2026 21:28:57 UTC] PHP Fatal error:  Uncaught Error: Class "lib\ValidateInput" not found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 19
+[06-Dec-2026 21:28:57 UTC] PHP Fatal error:  Uncaught Error: Class "lib\ValidateInput" not found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 19
+[06-Dec-2026 21:28:57 UTC] PHP Fatal error:  Uncaught Error: Class "lib\ValidateInput" not found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 19
+[06-Dec-2026 21:31:01 UTC] PHP Fatal error:  Uncaught Error: Class "lib\ValidateInput" not found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:32:51 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:21
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 21
+[06-Dec-2026 21:32:52 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:21
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 21
+[06-Dec-2026 21:32:52 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:21
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 21
+[06-Dec-2026 21:33:03 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:21
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 21
+[06-Dec-2026 21:33:04 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:21
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 21
+[06-Dec-2026 21:33:21 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 19
+[06-Dec-2026 21:33:46 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 19
+[06-Dec-2026 21:34:50 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:34:50 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:34:50 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:34:50 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:34:51 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:43:22 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:43:22 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:43:25 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:43:25 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:43:26 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:43:52 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:43:57 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:45:04 UTC] PHP Parse error:  syntax error, unexpected variable "$method", expecting ")" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 15
+[06-Dec-2026 21:45:04 UTC] PHP Parse error:  syntax error, unexpected variable "$method", expecting ")" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 15
+[06-Dec-2026 21:45:30 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:45:30 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:45:49 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:45:50 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:45:50 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:46:07 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:46:38 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:46:55 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:46:55 UTC] PHP Fatal error:  Uncaught TypeError: lib\ValidateInput::isWholeNumber(): Argument #1 ($input) must be of type string, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php:8
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): lib\ValidateInput::isWholeNumber(NULL)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php on line 8
+[06-Dec-2026 21:46:55 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:46:55 UTC] PHP Fatal error:  Uncaught TypeError: lib\ValidateInput::isWholeNumber(): Argument #1 ($input) must be of type string, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php:8
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): lib\ValidateInput::isWholeNumber(NULL)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php on line 8
+[06-Dec-2026 21:46:55 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:46:55 UTC] PHP Fatal error:  Uncaught TypeError: lib\ValidateInput::isWholeNumber(): Argument #1 ($input) must be of type string, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php:8
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): lib\ValidateInput::isWholeNumber(NULL)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php on line 8
+[06-Dec-2026 21:48:06 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:48:06 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:48:06 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:48:46 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:48:47 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:49:42 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:49:42 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 23
+[06-Dec-2026 21:49:42 UTC] PHP Fatal error:  Uncaught TypeError: lib\ValidateInput::isWholeNumber(): Argument #1 ($input) must be of type string, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 23 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php:8
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(23): lib\ValidateInput::isWholeNumber(NULL)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php on line 8
+[06-Dec-2026 21:49:43 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:49:43 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 23
+[06-Dec-2026 21:49:43 UTC] PHP Fatal error:  Uncaught TypeError: lib\ValidateInput::isWholeNumber(): Argument #1 ($input) must be of type string, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 23 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php:8
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(23): lib\ValidateInput::isWholeNumber(NULL)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php on line 8
+[06-Dec-2026 21:50:01 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:50:01 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:50:01 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:50:02 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 21:51:12 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:51:12 UTC] PHP Fatal error:  Uncaught TypeError: lib\ValidateInput::isWholeNumber(): Argument #1 ($input) must be of type string, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php:8
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): lib\ValidateInput::isWholeNumber(NULL)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php on line 8
+[06-Dec-2026 21:51:38 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:51:38 UTC] PHP Fatal error:  Uncaught TypeError: preg_match(): Argument #2 ($subject) must be of type string, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php:9
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php(9): preg_match('/^(?:0|[1-9]\\d*...', NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): lib\ValidateInput::isWholeNumber(NULL)
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php on line 9
+[06-Dec-2026 21:51:39 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:51:39 UTC] PHP Fatal error:  Uncaught TypeError: preg_match(): Argument #2 ($subject) must be of type string, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php:9
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php(9): preg_match('/^(?:0|[1-9]\\d*...', NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): lib\ValidateInput::isWholeNumber(NULL)
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\ValidateInput.php on line 9
+[06-Dec-2026 21:52:03 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:52:57 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:52:57 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:53:00 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:53:08 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:53:08 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:53:11 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:53:36 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:53:47 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:54:41 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:54:41 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:54:41 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:54:43 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:54:43 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:54:43 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($id) must be of type int, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:49
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): Jaipur\Controllers\GameController->get(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(35): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 49
+[06-Dec-2026 21:55:41 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:55:44 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:55:44 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:55:44 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($id) must be of type int, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:49
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): Jaipur\Controllers\GameController->get(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(37): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 49
+[06-Dec-2026 21:56:08 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:56:08 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:56:08 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($id) must be of type int, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:49
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): Jaipur\Controllers\GameController->get(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(37): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 49
+[06-Dec-2026 21:56:19 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:56:19 UTC] PHP Warning:  Undefined array key 1 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 21:56:19 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:56:19 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($id) must be of type int, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:49
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): Jaipur\Controllers\GameController->get(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(37): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 49
+[06-Dec-2026 21:56:40 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:56:40 UTC] PHP Warning:  Undefined array key 1 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 21:56:40 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:56:40 UTC] PHP Warning:  Undefined array key 1 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 21:56:40 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:56:40 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($id) must be of type int, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:49
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): Jaipur\Controllers\GameController->get(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(38): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 49
+[06-Dec-2026 21:56:43 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:56:43 UTC] PHP Warning:  Undefined array key 1 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 21:56:43 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 21:56:43 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($id) must be of type int, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:49
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): Jaipur\Controllers\GameController->get(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(38): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 49
+[06-Dec-2026 22:35:17 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:35:17 UTC] PHP Warning:  Undefined array key 1 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:35:17 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:35:17 UTC] PHP Warning:  Undefined array key 1 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:35:20 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:35:20 UTC] PHP Warning:  Undefined array key 1 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:35:20 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:35:20 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($id) must be of type int, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:49
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): Jaipur\Controllers\GameController->get(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(38): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 49
+[06-Dec-2026 22:35:42 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:35:42 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:35:46 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:35:46 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:35:46 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:35:46 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($id) must be of type int, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:49
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): Jaipur\Controllers\GameController->get(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(38): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 49
+[06-Dec-2026 22:35:55 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:35:57 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:35:57 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:35:57 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($id) must be of type int, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:49
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): Jaipur\Controllers\GameController->get(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(38): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 49
+[06-Dec-2026 22:36:26 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:36:26 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:36:26 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:36:26 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:36:45 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:36:45 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:36:45 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:36:45 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:37:02 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:37:02 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:37:07 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:37:07 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:37:27 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:37:27 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:37:30 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:37:30 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:37:30 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:37:30 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:37:30 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:37:30 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:37:30 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:37:30 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:37:32 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:37:32 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:37:43 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:37:43 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:37:45 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:38:11 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:38:11 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:38:30 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:38:30 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:38:38 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:38:38 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:38:47 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:38:47 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:39:05 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:40:13 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:40:13 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:40:14 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:40:14 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:40:15 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:40:15 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:40:15 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:40:15 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:40:37 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:40:37 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:40:38 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:40:38 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 22:41:18 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:42:15 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 14
+[06-Dec-2026 22:42:15 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:42:17 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 14
+[06-Dec-2026 22:42:17 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:42:19 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 14
+[06-Dec-2026 22:42:19 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:44:27 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:44:28 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:44:29 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:44:46 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:44:48 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 22:44:48 UTC] PHP Fatal error:  Uncaught Error: Value of type null is not callable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:24
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 22:45:04 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:45:15 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 22:45:15 UTC] PHP Fatal error:  Uncaught Error: Value of type null is not callable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:24
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 22:53:45 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:53:46 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:54:14 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:54:14 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:54:15 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:54:16 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:54:16 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:54:23 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:54:34 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:54:35 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:54:41 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:54:42 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:55:24 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:55:35 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:55:36 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:56:11 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:56:12 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:56:12 UTC] PHP Fatal error:  Uncaught Error: Array callback must have exactly two elements in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 22:57:04 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:57:05 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:57:06 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:57:07 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:57:07 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:57:15 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:57:16 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:57:34 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:59:17 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:59:20 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:59:22 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:59:22 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:59:22 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:59:23 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:59:31 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 22:59:32 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 13
+[06-Dec-2026 23:00:12 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:12 UTC] PHP Fatal error:  Uncaught Error: Value of type null is not callable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:24
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:13 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:13 UTC] PHP Fatal error:  Uncaught Error: Value of type null is not callable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:24
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:13 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:13 UTC] PHP Fatal error:  Uncaught Error: Value of type null is not callable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:24
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:13 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:13 UTC] PHP Fatal error:  Uncaught Error: Value of type null is not callable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:24
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:13 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:13 UTC] PHP Fatal error:  Uncaught Error: Value of type null is not callable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:24
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:13 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:13 UTC] PHP Fatal error:  Uncaught Error: Value of type null is not callable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:24
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:13 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:13 UTC] PHP Fatal error:  Uncaught Error: Value of type null is not callable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:24
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:14 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:14 UTC] PHP Fatal error:  Uncaught Error: Value of type null is not callable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:24
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:14 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:14 UTC] PHP Fatal error:  Uncaught Error: Value of type null is not callable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:24
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 24
+[06-Dec-2026 23:00:28 UTC] PHP Warning:  Undefined variable $handlers in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 23:00:28 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 23:00:28 UTC] PHP Fatal error:  Uncaught Error: Value of type null is not callable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:22
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 23:00:29 UTC] PHP Warning:  Undefined variable $handlers in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 23:00:29 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 23:00:29 UTC] PHP Fatal error:  Uncaught Error: Value of type null is not callable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:22
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 23:00:29 UTC] PHP Warning:  Undefined variable $handlers in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 23:00:29 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 23:00:29 UTC] PHP Fatal error:  Uncaught Error: Value of type null is not callable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:22
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 22
+[06-Dec-2026 23:01:13 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($id) must be of type int, string given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:49
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): Jaipur\Controllers\GameController->get('1')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(35): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 49
+[06-Dec-2026 23:01:14 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($id) must be of type int, string given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:49
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): Jaipur\Controllers\GameController->get('1')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(35): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 49
+[06-Dec-2026 23:04:08 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 14
+[06-Dec-2026 23:04:08 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:04:08 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 14
+[06-Dec-2026 23:04:08 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:04:09 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 14
+[06-Dec-2026 23:04:09 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:04:23 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:04:23 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:04:32 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:04:32 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:04:32 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:04:34 UTC] PHP Warning:  Undefined array key "row" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:06:07 UTC] PHP Warning:  Undefined array key "id" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 14
+[06-Dec-2026 23:06:07 UTC] PHP Warning:  Undefined array key "id" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:06:07 UTC] PHP Warning:  Undefined array key "id" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:09:13 UTC] PHP Warning:  Undefined array key "id" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 20
+[06-Dec-2026 23:09:14 UTC] PHP Warning:  Undefined array key "id" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 20
+[06-Dec-2026 23:18:02 UTC] PHP Warning:  preg_match(): Unknown modifier 'g' in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 16
+[06-Dec-2026 23:18:03 UTC] PHP Warning:  preg_match(): Unknown modifier 'g' in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 16
+[06-Dec-2026 23:18:39 UTC] PHP Warning:  preg_match(): Unknown modifier 'j' in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 16
+[06-Dec-2026 23:18:40 UTC] PHP Warning:  preg_match(): Unknown modifier 'j' in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 16
+[06-Dec-2026 23:18:40 UTC] PHP Warning:  preg_match(): Unknown modifier 'j' in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 16
+[06-Dec-2026 23:55:03 UTC] PHP Warning:  Undefined variable $input in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:55:03 UTC] PHP Fatal error:  Uncaught ValueError: filter_var(): "regexp" option is missing in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): filter_var(NULL, 272, Array)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:55:04 UTC] PHP Warning:  Undefined variable $input in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:55:04 UTC] PHP Fatal error:  Uncaught ValueError: filter_var(): "regexp" option is missing in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): filter_var(NULL, 272, Array)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:55:04 UTC] PHP Warning:  Undefined variable $input in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:55:04 UTC] PHP Fatal error:  Uncaught ValueError: filter_var(): "regexp" option is missing in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): filter_var(NULL, 272, Array)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:56:05 UTC] PHP Warning:  Undefined variable $input in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:56:05 UTC] PHP Fatal error:  Uncaught ValueError: filter_var(): "regexp" option is missing in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): filter_var(NULL, 272, Array)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:56:33 UTC] PHP Fatal error:  Uncaught ValueError: filter_var(): "regexp" option is missing in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): filter_var('/jaipur/games/4', 272, Array)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:56:34 UTC] PHP Fatal error:  Uncaught ValueError: filter_var(): "regexp" option is missing in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): filter_var('/jaipur/games/4', 272, Array)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:56:34 UTC] PHP Fatal error:  Uncaught ValueError: filter_var(): "regexp" option is missing in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): filter_var('/jaipur/games/4', 272, Array)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:56:56 UTC] PHP Warning:  Undefined variable $options in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:56:56 UTC] PHP Fatal error:  Uncaught ValueError: filter_var(): "regexp" option is missing in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): filter_var('/jaipur/games/4', 272, Array)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:56:56 UTC] PHP Warning:  Undefined variable $options in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:56:56 UTC] PHP Fatal error:  Uncaught ValueError: filter_var(): "regexp" option is missing in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): filter_var('/jaipur/games/4', 272, Array)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:57:03 UTC] PHP Warning:  Undefined variable $options in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[06-Dec-2026 23:57:03 UTC] PHP Fatal error:  Uncaught ValueError: filter_var(): "regexp" option is missing in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): filter_var('/jaipur/games/4', 272, Array)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 00:01:00 UTC] PHP Warning:  filter_var(): No ending delimiter '^' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 00:01:00 UTC] PHP Warning:  filter_var(): No ending delimiter '^' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 00:01:02 UTC] PHP Warning:  filter_var(): No ending delimiter '^' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 00:01:02 UTC] PHP Warning:  filter_var(): No ending delimiter '^' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 00:01:02 UTC] PHP Warning:  filter_var(): No ending delimiter '^' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 00:01:07 UTC] PHP Warning:  filter_var(): No ending delimiter '#' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 00:01:07 UTC] PHP Warning:  filter_var(): No ending delimiter '#' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 00:01:07 UTC] PHP Warning:  filter_var(): No ending delimiter '#' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 00:01:15 UTC] PHP Warning:  filter_var(): No ending delimiter '#' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 00:01:15 UTC] PHP Warning:  filter_var(): No ending delimiter '#' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 00:01:29 UTC] PHP Warning:  filter_var(): No ending delimiter '#' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 00:01:55 UTC] PHP Warning:  filter_var(): No ending delimiter '#' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 00:01:58 UTC] PHP Warning:  filter_var(): No ending delimiter '#' found in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 00:27:08 UTC] PHP Warning:  Undefined variable $matchedHandlers in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 30
+[07-Dec-2026 00:27:08 UTC] PHP Fatal error:  Uncaught TypeError: array_keys(): Argument #1 ($array) must be of type array, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:30
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(30): array_keys(NULL)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 30
+[07-Dec-2026 00:27:14 UTC] PHP Warning:  Undefined variable $matchedHandlers in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 30
+[07-Dec-2026 00:27:14 UTC] PHP Fatal error:  Uncaught TypeError: array_keys(): Argument #1 ($array) must be of type array, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:30
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(30): array_keys(NULL)
+#1 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 30
+[07-Dec-2026 00:29:31 UTC] PHP Fatal error:  Uncaught Error: Value of type bool is not callable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:34
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 34
+[07-Dec-2026 00:29:36 UTC] PHP Fatal error:  Uncaught Error: Value of type bool is not callable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:34
+Stack trace:
+#0 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 34
+[07-Dec-2026 01:24:22 UTC] PHP Fatal error:  Uncaught TypeError: basename(): Argument #1 ($path) must be of type string, false given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): basename(false)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(35): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 01:24:23 UTC] PHP Fatal error:  Uncaught TypeError: basename(): Argument #1 ($path) must be of type string, false given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): basename(false)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(35): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 01:24:23 UTC] PHP Fatal error:  Uncaught TypeError: basename(): Argument #1 ($path) must be of type string, false given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): basename(false)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(35): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 01:24:24 UTC] PHP Fatal error:  Uncaught TypeError: basename(): Argument #1 ($path) must be of type string, false given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): basename(false)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(35): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 01:24:24 UTC] PHP Fatal error:  Uncaught TypeError: basename(): Argument #1 ($path) must be of type string, false given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(18): basename(false)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(35): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18

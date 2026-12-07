@@ -12,22 +12,52 @@ require __DIR__ . '/../vendor/autoload.php';
 $method = $_SERVER['REQUEST_METHOD'];
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
+// Protect against malformed URLs
+if (!is_string($path)) {
+    http_response_code(400);
+    exit;
+}
+
+// routes = [path => [method => handler, method => handler, ...], ...]. All paths must use regex for compatibility, the
+// path parts that will be utilized are in capturing groups
 $routes = [
-    '/jaipur/' => ['GET'  => fn() => readfile(__DIR__ . "/../views/game.html")],
-    '/jaipur/game/start' => ['POST' => fn() => new GameController(2)->start()]
+    '#^/jaipur/\z#' => [
+        'GET' => fn() => readfile(__DIR__ . '/../views/game.html')
+    ],
+
+    '#^/jaipur/games\z#' => [
+        'POST' => fn() => new GameController()->create(
+            [
+                'player_1_name' => 'Kostas',
+                'player_2_name' => 'Konstantinos',
+                'config' => [
+                    'wildDeck' => false,
+                    'gameScale' => 0,
+                    'tokenPricing' => 0,
+                    'marketSize' => 5,
+                    'handLimit' => 7,
+                    'bestOf' => 3,
+            ]
+        ])
+    ],
+
+    '#^/jaipur/games/([1-9]\d*)\z#' => [
+        'GET' => fn(string $id) => new GameController()->get((int) $id)
+    ]
 ];
 
-$handlers = $routes[$path] ?? null;
+foreach ($routes as $pathPattern => $handlers) {
+    if (preg_match($pathPattern, $path, $matches)) {
+        if (!isset($handlers[$method])) {
+            http_response_code(405);
+            header('Allow: ' . implode(', ', array_keys($handlers)));
+            exit;
+        }
 
-if ($handlers === null) {
-    http_response_code(404);
-    exit;
+        // Execute the handler with 0 or more capturing groups passed as arguments
+        $handlers[$method](...array_slice($matches, 1));
+        exit;
+    }
 }
 
-if (!isset($handlers[$method])) {
-    http_response_code(405);
-    header('Allow: GET, POST');
-    exit;
-}
-
-$handlers[$method]();
+http_response_code(404);
