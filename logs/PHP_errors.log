@@ -780,3 +780,132 @@ Stack trace:
 #1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(35): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:18}()
 #2 {main}
   thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 18
+[07-Dec-2026 14:12:33 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\Round::executeTakeAction(): Argument #3 ($playerId) must be of type Jaipur\Core\Gameplay\PlayerId, int given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 74 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php:256
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(74): Jaipur\Core\Gameplay\Round->executeTakeAction(Array, Array, 1)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(50): Jaipur\Controllers\GameController->take(3, Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(66): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:50}('3')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 256
+[07-Dec-2026 22:25:34 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Zones\PlayerArea::addToken(): Argument #1 ($token) must be of type Jaipur\Core\Components\Token, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 138 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\PlayerArea.php:87
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php(138): Jaipur\Core\Zones\PlayerArea->addToken(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php(286): Jaipur\Core\Gameplay\Round->triggerRoundOverSequence()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(88): Jaipur\Core\Gameplay\Round->executeTakeAction(Array, Array, Jaipur\Core\Gameplay\PlayerId::Player2)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(51): Jaipur\Controllers\GameController->take(3, Array, Array)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(64): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:51}('3')
+#5 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\PlayerArea.php on line 87
+[07-Dec-2026 22:27:22 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Zones\PlayerArea::addToken(): Argument #1 ($token) must be of type Jaipur\Core\Components\Token, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 138 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\PlayerArea.php:87
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php(138): Jaipur\Core\Zones\PlayerArea->addToken(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php(286): Jaipur\Core\Gameplay\Round->triggerRoundOverSequence()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(88): Jaipur\Core\Gameplay\Round->executeTakeAction(Array, Array, Jaipur\Core\Gameplay\PlayerId::Player1)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(51): Jaipur\Controllers\GameController->take(3, Array, Array)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(64): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:51}('3')
+#5 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\PlayerArea.php on line 87
+[07-Dec-2026 22:53:00 UTC] PHP Fatal error:  Uncaught Error: Call to a member function executeTakeAction() on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:88
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(52): Jaipur\Controllers\GameController->take(3, Array, Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(65): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:52}('3')
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 88
+[07-Dec-2026 22:56:32 UTC] PHP Warning:  foreach() argument must be of type array|object, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 76
+[07-Dec-2026 22:56:37 UTC] PHP Warning:  foreach() argument must be of type array|object, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 76
+[07-Dec-2026 23:06:58 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 75
+[07-Dec-2026 23:07:00 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 75
+[07-Dec-2026 23:14:58 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Zones\PlayerArea::addToken(): Argument #1 ($token) must be of type Jaipur\Core\Components\Token, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 138 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\PlayerArea.php:87
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php(138): Jaipur\Core\Zones\PlayerArea->addToken(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php(286): Jaipur\Core\Gameplay\Round->triggerRoundOverSequence()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(98): Jaipur\Core\Gameplay\Round->executeTakeAction(Array, Array, Jaipur\Core\Gameplay\PlayerId::Player1)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(52): Jaipur\Controllers\GameController->take(13, 1, Array, Array)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(65): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:52}('13')
+#5 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\PlayerArea.php on line 87
+[07-Dec-2026 23:58:50 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::take(): Argument #2 ($playerId) must be of type int, array given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 52 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:67
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(52): Jaipur\Controllers\GameController->take(4, Array, Array, Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(65): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:52}('4')
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 67
+[08-Dec-2026 00:07:57 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::take(): Argument #2 ($playerId) must be of type int, string given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 52 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:67
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(52): Jaipur\Controllers\GameController->take(4, 'ij', Array, Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(65): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:52}('4')
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 67
+[08-Dec-2026 00:26:33 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::take(): Argument #2 ($playerId) must be of type int, string given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 52 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:67
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(52): Jaipur\Controllers\GameController->take(15, 'ahy', Array, Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(65): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:52}('15')
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 67
+[08-Dec-2026 00:33:57 UTC] PHP Warning:  Undefined array key "wildDeck" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php on line 20
+[08-Dec-2026 00:34:15 UTC] PHP Warning:  Undefined array key "wildDeck" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php on line 20
+[08-Dec-2026 00:36:43 UTC] PHP Warning:  Undefined array key "wildDeck" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php on line 20
+[08-Dec-2026 00:38:27 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($id) must be of type int, string given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 48 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:53
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(48): Jaipur\Controllers\GameController->get('5')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(65): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:48}('3')
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 53
+[08-Dec-2026 00:38:27 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($id) must be of type int, string given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 48 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:53
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(48): Jaipur\Controllers\GameController->get('5')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(65): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:48}('3')
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 53
+[08-Dec-2026 00:38:28 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($id) must be of type int, string given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 48 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:53
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(48): Jaipur\Controllers\GameController->get('5')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(65): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:48}('3')
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 53
+[08-Dec-2026 00:38:29 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($id) must be of type int, string given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 48 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:53
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(48): Jaipur\Controllers\GameController->get('5')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(65): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:48}('3')
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 53
+[08-Dec-2026 14:54:42 UTC] PHP Fatal error:  Uncaught TypeError: json_decode(): Argument #1 ($json) must be of type string, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:61
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(61): json_decode(NULL, true)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(91): Jaipur\Database\GameDao->read(30, true)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(25): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::take():90}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(90): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(50): Jaipur\Controllers\GameController->take(30, 2, Array, Array)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:50}('30')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 61
+[08-Dec-2026 14:54:58 UTC] PHP Fatal error:  Uncaught TypeError: json_decode(): Argument #1 ($json) must be of type string, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:61
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(61): json_decode(NULL, true)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(91): Jaipur\Database\GameDao->read(30, true)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(25): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::take():90}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(90): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(50): Jaipur\Controllers\GameController->take(30, 2, Array, Array)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:50}('30')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 61
+[08-Dec-2026 14:55:03 UTC] PHP Fatal error:  Uncaught TypeError: json_decode(): Argument #1 ($json) must be of type string, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:61
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(61): json_decode(NULL, true)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(91): Jaipur\Database\GameDao->read(30, true)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(25): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::take():90}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(90): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(50): Jaipur\Controllers\GameController->take(30, 2, Array, Array)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:50}('30')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 61
+[08-Dec-2026 14:56:26 UTC] PHP Fatal error:  Uncaught TypeError: json_decode(): Argument #1 ($json) must be of type string, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:61
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(61): json_decode(NULL, true)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(91): Jaipur\Database\GameDao->read(30, true)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(25): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::take():90}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(90): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(50): Jaipur\Controllers\GameController->take(30, 2, Array, Array)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:50}('30')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 61

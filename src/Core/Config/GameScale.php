@@ -59,7 +59,7 @@ enum GameScale: int {
 
 
     // In a reduced/extended game scale, the tokens need to be scaled to keep them from either never running out or always
-    // running out. There is always one fewer token than the number of cards, except in the wild deck variant. Because this
+    // running out. There is always one fewer token than the number of cards, except in the wild deck variant. Because that
     // deck is randomly populated, the tokens are still scaled based on the game scale rather than the card count to avoid
     // revealing the deck's distribution. The reduced variant reduces the lowest-value goods tokens, the extended variant
     // extends the highest-value ones. For the bonus tokens, the goal is to keep the average bonus payout the same. The

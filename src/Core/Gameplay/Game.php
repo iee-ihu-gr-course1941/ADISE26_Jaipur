@@ -89,10 +89,10 @@ final class Game {
     }
 
 
-    public function endRound(): ?GameStatus {
+    public function endRound(): void {
         // Cannot end a non-existent or in progress round
         if ($this->activeRound === null || $this->activeRound->status === RoundStatus::InProgress) {
-            return null;
+            return;
         }
 
         // The loser of the round is the one who will play first in the next one. If the round was a draw, the other player
@@ -117,7 +117,5 @@ final class Game {
         }
 
         $this->activeRound = null;
-
-        return $this->status();
     }
 }

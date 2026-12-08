@@ -19,7 +19,7 @@ if (!is_string($path)) {
 }
 
 // routes = [path => [method => handler, method => handler, ...], ...]. All paths must use regex for compatibility, the
-// path parts that will be utilized are in capturing groups
+// path parts that will be utilized are in capturing groups. Array arguments are validated in the corresponding controller
 $routes = [
     '#^/jaipur/\z#' => [
         'GET' => fn() => readfile(__DIR__ . '/../views/game.html')
@@ -36,13 +36,18 @@ $routes = [
                     'tokenPricing' => 0,
                     'marketSize' => 5,
                     'handLimit' => 7,
-                    'bestOf' => 3,
+                    'bestOf' => 3
+                ]
             ]
-        ])
+        )
     ],
 
     '#^/jaipur/games/([1-9]\d*)\z#' => [
         'GET' => fn(string $id) => new GameController()->get((int) $id)
+    ],
+
+    '#^/jaipur/games/([1-9]\d*)/take\z#' => [
+        'POST' => fn(string $id) => new GameController()->take((int) $id, 2, [4], [])
     ]
 ];
 

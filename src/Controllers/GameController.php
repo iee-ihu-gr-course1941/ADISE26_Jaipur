@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Jaipur\Controllers;
 
+use Jaipur\Core\Components\Card;
 use Jaipur\Core\Gameplay\Game;
+use Jaipur\Core\Gameplay\PlayerId;
+use Jaipur\Core\Gameplay\RoundActionReturn;
 use Jaipur\Database\GameDao;
 use mysqli;
 use mysqli_sql_exception;
@@ -48,7 +51,7 @@ final class GameController {
 
 
     public function get(int $id): void {
-        $fetchedData = $this->dao->read($id);
+        $fetchedData = $this->dao->read($id, false);
 
         if ($fetchedData === null) {
             http_response_code(404);
@@ -58,5 +61,79 @@ final class GameController {
         http_response_code(200);
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['data' => $fetchedData]);
+    }
+
+
+    public function take(int $id, int $playerId, array $targetCardIndices, array $exchangeCardIds): void {
+        $authenticatedPlayerId = PlayerId::tryFrom($playerId);
+        if ($authenticatedPlayerId === null) {
+            http_response_code(400);
+            return;
+        }
+
+        if (array_any($targetCardIndices, fn($targetCardIndex) => !is_int($targetCardIndex))) {
+            http_response_code(400);
+            return;
+        }
+
+        try {
+            $exchangeCards = array_map(Card::from(...), $exchangeCardIds);
+        }
+
+        catch (TypeError | ValueError) {
+            http_response_code(400);
+            return;
+        }
+
+        // This entire block is passed to GameDao::runInTransaction() and it's executed there as a transaction. The row
+        // selected by GameDao::read() is locked until this transaction ends
+        $state = $this->dao->runInTransaction(function () use ($id, $authenticatedPlayerId, $targetCardIndices, $exchangeCards): ?array {
+            $fetchedData = $this->dao->read($id, true);
+            if ($fetchedData === null) {
+                http_response_code(404);
+                return null;
+            }
+
+            $game = new Game($fetchedData['player_1_name'], $fetchedData['player_2_name'], $fetchedData['config']);
+            $game->load($fetchedData);
+
+            if ($game->activeRound === null) {
+                http_response_code(409);
+                return null;
+            }
+
+            $roundActionReturn = $game->activeRound->executeTakeAction($targetCardIndices, $exchangeCards, $authenticatedPlayerId);
+
+            if ($roundActionReturn === RoundActionReturn::TurnViolation) {
+                http_response_code(403);
+                return null;
+            }
+
+            if ($roundActionReturn !== RoundActionReturn::Success && $roundActionReturn !== RoundActionReturn::SuccessRoundOver) {
+                http_response_code(422);
+                return null;
+            }
+
+            if ($roundActionReturn === RoundActionReturn::SuccessRoundOver) {
+                $game->endRound();
+            }
+
+            $state = $game->export();
+            $updateData = [
+                'player_1_seals' => $state['player_1_seals'], 'player_2_seals' => $state['player_2_seals'], 'round_starting_player_id' => $state['round_starting_player_id'],
+                'round_state' => $state['round_state']
+            ];
+
+            $this->dao->update($updateData, $id);
+            return $state;
+        });
+
+        if ($state === null) {
+            return;
+        }
+
+        http_response_code(200);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['data' => $state]);
     }
 }

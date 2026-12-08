@@ -6,7 +6,6 @@ namespace Jaipur\Core\Gameplay;
 
 // Return types for the takeAction/saleAction functions. The non-success returns indicate a wrong input by the user
 enum RoundActionReturn {
-    case StaleRequest;
     case TurnViolation;
     case InvalidInput;
     case ExchangeNotAllowed;

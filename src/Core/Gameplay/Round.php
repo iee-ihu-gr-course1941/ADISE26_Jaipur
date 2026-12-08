@@ -165,10 +165,6 @@ final class Round {
     // $targetCardIndices = the indices of the market cards that the user selected to take, $exchangeCards = the cards in
     // the user's hand/herd that they selected to exchange
     private function validateTakeAction(array $targetCardIndices, array $exchangeCards, PlayerId $playerId): ?RoundActionReturn {
-        if ($this->status !== RoundStatus::InProgress) {
-            return RoundActionReturn::StaleRequest;
-        }
-
         if ($playerId !== $this->turnPlayerId) {
             return RoundActionReturn::TurnViolation;
         }
@@ -177,14 +173,10 @@ final class Round {
         $remainingHandCapacity = $this->handLimit->value - count($playerArea->hand);
         $camelCardsExchanged = count(array_keys($exchangeCards, Card::Camel, true));
 
-        // If the targetCardIndices array is empty or holds non-int/undefined/duplicate indices or if the exchangeCards
-        // array holds keys that the user doesn't have in their hand/herd
+        // If the targetCardIndices array is empty or holds undefined/duplicate indices or if the exchangeCards array holds
+        // keys that the user doesn't have in their hand/herd
         if (empty($targetCardIndices) ||
-            array_any(
-                $targetCardIndices,
-                fn ($targetCardIndex) => !is_int($targetCardIndex) || !isset($this->market->cards[$targetCardIndex])
-            ) ||
-
+            array_any($targetCardIndices, fn($targetCardIndex) => !isset($this->market->cards[$targetCardIndex])) ||
             count($targetCardIndices) !== count(array_unique($targetCardIndices)) ||
             !$this->checkCardValidity($exchangeCards, [...$playerArea->hand, ...$playerArea->herd])
         ) {
@@ -234,7 +226,7 @@ final class Round {
                 return RoundActionReturn::ExchangeCountMismatch;
             }
 
-            else if (array_any($targetCards, fn ($targetCard) => in_array($targetCard, $exchangeCards, true))) {
+            else if (array_any($targetCards, fn($targetCard) => in_array($targetCard, $exchangeCards, true))) {
                 return RoundActionReturn::SameGoodExchange;
             }
 
@@ -305,10 +297,6 @@ final class Round {
 
 
     private function validateSaleAction(array $saleCards, PlayerId $playerId): ?RoundActionReturn {
-        if ($this->status !== RoundStatus::InProgress) {
-            return RoundActionReturn::StaleRequest;
-        }
-
         if ($playerId !== $this->turnPlayerId) {
             return RoundActionReturn::TurnViolation;
         }

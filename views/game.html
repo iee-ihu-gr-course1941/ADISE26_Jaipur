@@ -2,19 +2,20 @@
 <html lang="en">
 <body>
 
-<form id="game-form">
+<form id="take-form" method="post">
     <label>
         Row:
-        <input type="text" name="index" id="game-index">
+        <input type="text" name="index">
     </label>
     <button type="submit">Submit</button>
 </form>
 
 <script>
-    document.getElementById('game-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const id = document.getElementById('game-index').value;
-        window.location.href = `/jaipur/games/${id}`;
+    const form = document.getElementById('take-form');
+
+    form.addEventListener('submit', function() {
+        const value = form.elements.index.value;
+        form.action = `games/${value}/take`;
     });
 </script>
 
