@@ -38,16 +38,22 @@ $routes = [
                     'handLimit' => 7,
                     'bestOf' => 3
                 ]
-            ]
+            ],
+
+            1
         )
     ],
 
     '#^/jaipur/games/([1-9]\d*)\z#' => [
-        'GET' => fn(string $id) => new GameController()->get((int) $id)
+        'GET' => fn(string $id) => new GameController()->get((int) $id, 2)
     ],
 
     '#^/jaipur/games/([1-9]\d*)/take\z#' => [
-        'POST' => fn(string $id) => new GameController()->take((int) $id, 2, [4], [])
+        'POST' => fn(string $id) => new GameController()->take((int) $id, 1, [0, 1, 2, 3], [])
+    ],
+
+    '#^/jaipur/games/([1-9]\d*)/sell\z#' => [
+        'POST' => fn(string $id) => new GameController()->sell((int) $id, 2, [3, 3])
     ]
 ];
 

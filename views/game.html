@@ -2,7 +2,7 @@
 <html lang="en">
 <body>
 
-<form id="take-form" method="post">
+<form id="action-form" method="post">
     <label>
         Row:
         <input type="text" name="index">
@@ -11,11 +11,11 @@
 </form>
 
 <script>
-    const form = document.getElementById('take-form');
+    const form = document.getElementById('action-form');
 
     form.addEventListener('submit', function() {
         const value = form.elements.index.value;
-        form.action = `games/${value}/take`;
+        form.action = `games/${value}/sell`;
     });
 </script>
 

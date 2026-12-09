@@ -95,21 +95,21 @@ enum GameScale: int {
     private function bonusTokenValues(TokenType $tokenType): array {
         return match ($this) {
             self::Reduced => match ($tokenType) {
-                TokenType::Bonus_3 => [1, 2, 2, 2, 3],
-                TokenType::Bonus_4 => [4, 5, 5, 6],
-                TokenType::Bonus_5 => [8, 9, 10]
+                TokenType::Bonus3 => [1, 2, 2, 2, 3],
+                TokenType::Bonus4 => [4, 5, 5, 6],
+                TokenType::Bonus5 => [8, 9, 10]
             },
 
             self::Standard => match ($tokenType) {
-                TokenType::Bonus_3 => [1, 1, 2, 2, 2, 3, 3],
-                TokenType::Bonus_4 => [4, 4, 5, 5, 6, 6],
-                TokenType::Bonus_5 => [8, 8, 9, 10, 10]
+                TokenType::Bonus3 => [1, 1, 2, 2, 2, 3, 3],
+                TokenType::Bonus4 => [4, 4, 5, 5, 6, 6],
+                TokenType::Bonus5 => [8, 8, 9, 10, 10]
             },
 
             self::Extended => match ($tokenType) {
-                TokenType::Bonus_3 => [1, 1, 1, 2, 2, 2, 3, 3, 3],
-                TokenType::Bonus_4 => [4, 4, 4, 5, 5, 6, 6, 6],
-                TokenType::Bonus_5 => [8, 8, 9, 9, 9, 10, 10]
+                TokenType::Bonus3 => [1, 1, 1, 2, 2, 2, 3, 3, 3],
+                TokenType::Bonus4 => [4, 4, 4, 5, 5, 6, 6, 6],
+                TokenType::Bonus5 => [8, 8, 9, 9, 9, 10, 10]
             },
         };
     }
@@ -117,7 +117,7 @@ enum GameScale: int {
     public function tokenValues(TokenType $tokenType, TokenPricing $tokenPricing): array {
         return match ($tokenType) {
             TokenType::Camel => [5],
-            TokenType::Bonus_3, TokenType::Bonus_4, TokenType::Bonus_5 => $this->bonusTokenValues($tokenType),
+            TokenType::Bonus3, TokenType::Bonus4, TokenType::Bonus5 => $this->bonusTokenValues($tokenType),
             default => match ($tokenPricing) {
                 TokenPricing::Standard => $this->goodsTokenValues($tokenType),
                 TokenPricing::Reverse => array_reverse($this->goodsTokenValues($tokenType)),

@@ -68,9 +68,9 @@ final class Round {
                 TokenType::Gold->value => array_column($this->bank->tokens[TokenType::Gold->value], 'value'),
                 TokenType::Diamond->value => array_column($this->bank->tokens[TokenType::Diamond->value], 'value'),
                 TokenType::Camel->value => array_column($this->bank->tokens[TokenType::Camel->value], 'value'),
-                TokenType::Bonus_3->value => array_column($this->bank->tokens[TokenType::Bonus_3->value], 'value'),
-                TokenType::Bonus_4->value => array_column($this->bank->tokens[TokenType::Bonus_4->value], 'value'),
-                TokenType::Bonus_5->value => array_column($this->bank->tokens[TokenType::Bonus_5->value], 'value')
+                TokenType::Bonus3->value => array_column($this->bank->tokens[TokenType::Bonus3->value], 'value'),
+                TokenType::Bonus4->value => array_column($this->bank->tokens[TokenType::Bonus4->value], 'value'),
+                TokenType::Bonus5->value => array_column($this->bank->tokens[TokenType::Bonus5->value], 'value')
             ],
             'market' => array_column($this->market->cards, 'value'),
             'playerAreas' => [
@@ -296,7 +296,7 @@ final class Round {
     }
 
 
-    private function validateSaleAction(array $saleCards, PlayerId $playerId): ?RoundActionReturn {
+    private function validateSellAction(array $saleCards, PlayerId $playerId): ?RoundActionReturn {
         if ($playerId !== $this->turnPlayerId) {
             return RoundActionReturn::TurnViolation;
         }
@@ -327,10 +327,10 @@ final class Round {
         return null;
     }
 
-    public function executeSaleAction(array $saleCards, PlayerId $playerId): RoundActionReturn {
+    public function executeSellAction(array $saleCards, PlayerId $playerId): RoundActionReturn {
         $saleCards = array_values($saleCards);
 
-        $roundActionReturn = $this->validateSaleAction($saleCards, $playerId);
+        $roundActionReturn = $this->validateSellAction($saleCards, $playerId);
         if ($roundActionReturn !== null) {
             return $roundActionReturn;
         }

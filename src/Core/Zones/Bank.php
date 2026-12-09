@@ -25,9 +25,9 @@ final class Bank {
             }
         }
 
-        shuffle($this->tokens[TokenType::Bonus_3->value]);
-        shuffle($this->tokens[TokenType::Bonus_4->value]);
-        shuffle($this->tokens[TokenType::Bonus_5->value]);
+        shuffle($this->tokens[TokenType::Bonus3->value]);
+        shuffle($this->tokens[TokenType::Bonus4->value]);
+        shuffle($this->tokens[TokenType::Bonus5->value]);
     }
 
 

@@ -909,3 +909,187 @@ Stack trace:
 #5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:50}('30')
 #6 {main}
   thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 61
+[08-Dec-2026 20:40:43 UTC] PHP Warning:  Undefined array key "deck" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 32
+[08-Dec-2026 20:40:43 UTC] PHP Fatal error:  Uncaught TypeError: sizeof(): Argument #1 ($value) must be of type Countable|array, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:32
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(32): sizeof(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(75): Jaipur\Controllers\GameController->sanitizeData(Array, 1)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(46): Jaipur\Controllers\GameController->get(5, 1)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:46}('5')
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 32
+[08-Dec-2026 20:40:44 UTC] PHP Warning:  Undefined array key "deck" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 32
+[08-Dec-2026 20:40:44 UTC] PHP Fatal error:  Uncaught TypeError: sizeof(): Argument #1 ($value) must be of type Countable|array, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:32
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(32): sizeof(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(75): Jaipur\Controllers\GameController->sanitizeData(Array, 1)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(46): Jaipur\Controllers\GameController->get(5, 1)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:46}('5')
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 32
+[08-Dec-2026 20:40:44 UTC] PHP Warning:  Undefined array key "deck" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 32
+[08-Dec-2026 20:40:44 UTC] PHP Fatal error:  Uncaught TypeError: sizeof(): Argument #1 ($value) must be of type Countable|array, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:32
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(32): sizeof(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(75): Jaipur\Controllers\GameController->sanitizeData(Array, 1)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(46): Jaipur\Controllers\GameController->get(5, 1)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:46}('5')
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 32
+[08-Dec-2026 20:47:46 UTC] PHP Warning:  Undefined array key 7 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 35
+[08-Dec-2026 20:47:46 UTC] PHP Fatal error:  Uncaught TypeError: sizeof(): Argument #1 ($value) must be of type Countable|array, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:35
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(35): sizeof(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(77): Jaipur\Controllers\GameController->sanitizeData(Array, 1)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(46): Jaipur\Controllers\GameController->get(1, 1)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:46}('1')
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 35
+[08-Dec-2026 20:48:05 UTC] PHP Warning:  Undefined array key 7 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 35
+[08-Dec-2026 20:48:06 UTC] PHP Fatal error:  Uncaught TypeError: sizeof(): Argument #1 ($value) must be of type Countable|array, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:35
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(35): sizeof(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(77): Jaipur\Controllers\GameController->sanitizeData(Array, 1)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(46): Jaipur\Controllers\GameController->get(1, 1)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:46}('1')
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 35
+[08-Dec-2026 20:49:31 UTC] PHP Warning:  Undefined variable $sanitizedData in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 81
+[08-Dec-2026 21:34:20 UTC] PHP Warning:  Undefined array key 7 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 35
+[08-Dec-2026 21:34:20 UTC] PHP Fatal error:  Uncaught TypeError: sizeof(): Argument #1 ($value) must be of type Countable|array, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:35
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(35): sizeof(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(77): Jaipur\Controllers\GameController->sanitizeData(Array, 1)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(46): Jaipur\Controllers\GameController->get(1, 1)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:46}('1')
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 35
+[08-Dec-2026 22:29:51 UTC] PHP Fatal error:  Uncaught TypeError: count(): Argument #1 ($value) must be of type Countable|array, int given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:45
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(45): count(1)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(89): Jaipur\Controllers\GameController->sanitizeData(Array, 1)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(46): Jaipur\Controllers\GameController->get(1, 1)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:46}('1')
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 45
+[08-Dec-2026 22:31:23 UTC] PHP Warning:  Undefined array key "tokens" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 50
+[08-Dec-2026 22:31:23 UTC] PHP Fatal error:  Uncaught TypeError: array_map(): Argument #2 ($array) must be of type array, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:48
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(48): array_map(Object(Closure), NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(89): Jaipur\Controllers\GameController->sanitizeData(Array, 1)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(46): Jaipur\Controllers\GameController->get(1, 1)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:46}('1')
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 48
+[08-Dec-2026 22:42:55 UTC] PHP Fatal error:  Uncaught TypeError: in_array(): Argument #2 ($haystack) must be of type array, int given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:49
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(49): in_array(5, 8, true)
+#1 [internal function]: Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::sanitizeData():49}(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(48): array_map(Object(Closure), Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(89): Jaipur\Controllers\GameController->sanitizeData(Array, 1)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(46): Jaipur\Controllers\GameController->get(2, 1)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:46}('2')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 49
+[08-Dec-2026 23:06:54 UTC] PHP Warning:  Undefined array key "round_state" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 36
+[08-Dec-2026 23:06:54 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 36
+[08-Dec-2026 23:06:54 UTC] PHP Fatal error:  Uncaught TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:36
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(36): count(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(77): Jaipur\Controllers\GameController->sanitize(Array, 1)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(29): Jaipur\Controllers\GameController->create(Array, 1)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(65): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:29}()
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 36
+[08-Dec-2026 23:11:51 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Components\TokenType::from(): Argument #1 ($value) must be of type int, string given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\Bank.php:40
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\Bank.php(40): Jaipur\Core\Components\TokenType::from('Leather')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php(51): Jaipur\Core\Zones\Bank->load(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(53): Jaipur\Core\Gameplay\Round->load(Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(132): Jaipur\Core\Gameplay\Game->load(Array)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(25): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::take():124}()
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(124): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#6 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(52): Jaipur\Controllers\GameController->take(5, 2, Array, Array)
+#7 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(65): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:52}('5')
+#8 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\Bank.php on line 40
+[08-Dec-2026 23:13:02 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Components\TokenType::from(): Argument #1 ($value) must be of type int, string given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\Bank.php:40
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\Bank.php(40): Jaipur\Core\Components\TokenType::from('Leather')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php(51): Jaipur\Core\Zones\Bank->load(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(53): Jaipur\Core\Gameplay\Round->load(Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(132): Jaipur\Core\Gameplay\Game->load(Array)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(25): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::take():124}()
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(124): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#6 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(52): Jaipur\Controllers\GameController->take(1, 2, Array, Array)
+#7 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(65): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:52}('1')
+#8 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\Bank.php on line 40
+[08-Dec-2026 23:13:06 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Components\TokenType::from(): Argument #1 ($value) must be of type int, string given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\Bank.php:40
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\Bank.php(40): Jaipur\Core\Components\TokenType::from('Leather')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php(51): Jaipur\Core\Zones\Bank->load(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(53): Jaipur\Core\Gameplay\Round->load(Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(132): Jaipur\Core\Gameplay\Game->load(Array)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(25): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::take():124}()
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(124): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#6 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(52): Jaipur\Controllers\GameController->take(1, 2, Array, Array)
+#7 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(65): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:52}('1')
+#8 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\Bank.php on line 40
+[08-Dec-2026 23:15:24 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Components\TokenType::from(): Argument #1 ($value) must be of type int, string given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\Bank.php:40
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\Bank.php(40): Jaipur\Core\Components\TokenType::from('Leather')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php(51): Jaipur\Core\Zones\Bank->load(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(53): Jaipur\Core\Gameplay\Round->load(Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(132): Jaipur\Core\Gameplay\Game->load(Array)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(25): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::take():124}()
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(124): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#6 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(52): Jaipur\Controllers\GameController->take(1, 2, Array, Array)
+#7 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(65): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:52}('1')
+#8 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Zones\Bank.php on line 40
+[08-Dec-2026 23:24:19 UTC] PHP Warning:  Undefined array key "Bonus3" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 40
+[08-Dec-2026 23:24:19 UTC] PHP Fatal error:  Uncaught TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:40
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(40): count(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(77): Jaipur\Controllers\GameController->sanitize(Array, 1)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(29): Jaipur\Controllers\GameController->create(Array, 1)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(65): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:29}()
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 40
+[09-Dec-2026 11:06:04 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::sanitize(): Argument #1 ($roundState) must be of type array, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 236 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:31
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(236): Jaipur\Controllers\GameController->sanitize(NULL, 2)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(56): Jaipur\Controllers\GameController->sell(1, 2, Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(69): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:56}('1')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 31
+[09-Dec-2026 11:11:48 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::sanitize(): Argument #1 ($roundState) must be of type array, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 91 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:31
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(91): Jaipur\Controllers\GameController->sanitize(NULL, 2)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(48): Jaipur\Controllers\GameController->get(1, 2)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(69): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:48}('1')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 31
+[09-Dec-2026 11:14:26 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::sanitize(): Argument #1 ($roundState) must be of type array, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 91 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:31
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(91): Jaipur\Controllers\GameController->sanitize(NULL, 2)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(48): Jaipur\Controllers\GameController->get(1, 2)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(69): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:48}('1')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 31
+[09-Dec-2026 11:14:28 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::sanitize(): Argument #1 ($roundState) must be of type array, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 91 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:31
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(91): Jaipur\Controllers\GameController->sanitize(NULL, 2)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(48): Jaipur\Controllers\GameController->get(2, 2)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(69): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:48}('2')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 31
+[09-Dec-2026 11:14:28 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::sanitize(): Argument #1 ($roundState) must be of type array, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 91 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:31
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(91): Jaipur\Controllers\GameController->sanitize(NULL, 2)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(48): Jaipur\Controllers\GameController->get(2, 2)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(69): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:48}('2')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 31
