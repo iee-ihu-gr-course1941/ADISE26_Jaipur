@@ -9,7 +9,8 @@ use mysqli;
 
 final readonly class GameDao {
     private const array VALID_COLUMNS = [
-        'player_1_name', 'player_1_seals', 'player_2_name', 'player_2_seals', 'config', 'round_starting_player_id', 'round_state',
+        'player_1_sid', 'player_1_name', 'player_1_seals', 'player_2_sid', 'player_2_name', 'player_2_seals', 'config',
+        'round_starting_player_id', 'round_state',
     ];
 
     private const array JSON_COLUMNS = ['config', 'round_state'];
@@ -38,10 +39,10 @@ final readonly class GameDao {
 
     public function insert(array $data): int {
         $configJson = json_encode($data['config'], JSON_THROW_ON_ERROR);
-        $roundStateJson = json_encode($data['round_state'], JSON_THROW_ON_ERROR);
+        $roundStateJson = ($data['round_state'] !== null) ? json_encode($data['round_state'], JSON_THROW_ON_ERROR) : null;
         $this->db->execute_query(
-            'INSERT INTO games (player_1_name, player_2_name, config, round_state) VALUES (?, ?, ?, ?)',
-            [$data['player_1_name'], $data['player_2_name'], $configJson, $roundStateJson]
+            'INSERT INTO games (player_1_name, player_1_sid, config, round_state) VALUES (?, ?, ?, ?)',
+            [$data['player_1_name'], $data['player_1_sid'], $configJson, $roundStateJson]
         );
 
         return $this->db->insert_id;

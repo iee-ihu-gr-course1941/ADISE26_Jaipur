@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Jaipur\Core\Gameplay;
 
-// Player1 is the one who plays first by default and is at the bottom of the screen
+// Player1 is the user who created the lobby, they play first by default, Player2 is the one who joins
 enum PlayerId: int {
     case Player1 = 1;
     case Player2 = 2;

@@ -1093,3 +1093,27 @@ Stack trace:
 #2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(69): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:48}('2')
 #3 {main}
   thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 31
+[09-Dec-2026 21:27:33 UTC] PHP Fatal error:  Uncaught Error: Typed property Jaipur\Core\Gameplay\Game::$player2 must not be accessed before initialization in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:79
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(75): Jaipur\Core\Gameplay\Game->export()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(29): Jaipur\Controllers\GameController->create(Array, 'c312d2a34798295...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(75): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:29}()
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 79
+[09-Dec-2026 21:29:53 UTC] PHP Warning:  Attempt to read property "seals" on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 80
+[09-Dec-2026 21:29:53 UTC] PHP Warning:  Undefined array key "player_1_session_id" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 45
+[09-Dec-2026 21:30:37 UTC] PHP Warning:  Undefined array key "player_1_session_id" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 45
+[09-Dec-2026 21:31:17 UTC] PHP Warning:  Attempt to read property "seals" on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 80
+[09-Dec-2026 21:34:56 UTC] PHP Warning:  Undefined array key "player_1_session_id" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 45
+[09-Dec-2026 21:39:17 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\Player::__construct(): Argument #1 ($name) must be of type string, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 54 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Player.php:12
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(54): Jaipur\Core\Gameplay\Player->__construct(NULL, Jaipur\Core\Gameplay\PlayerId::Player2, 0)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(148): Jaipur\Core\Gameplay\Game->load(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(26): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::executeRoundAction():134}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(134): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(213): Jaipur\Controllers\GameController->executeRoundAction(2, 'c312d2a34798295...', Array, Object(Closure))
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(55): Jaipur\Controllers\GameController->sell(2, 'c312d2a34798295...', Array)
+#6 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(75): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:55}('2')
+#7 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Player.php on line 12
+[09-Dec-2026 21:57:31 UTC] PHP Warning:  Undefined array key "player_1_name" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 74
