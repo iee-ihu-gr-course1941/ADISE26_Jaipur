@@ -4,25 +4,50 @@ declare(strict_types=1);
 
 namespace Jaipur\Core\Gameplay;
 
-use Jaipur\Core\Config\BestOf;
 use Jaipur\Core\Config\Config;
-use Jaipur\Core\Config\GameScale;
-use Jaipur\Core\Config\HandLimit;
-use Jaipur\Core\Config\MarketSize;
-use Jaipur\Core\Config\TokenPricing;
 use LogicException;
 
 // The class represents a full Jaipur game
 final class Game {
-    public private(set) Player $player1;
-    public private(set) ?Player $player2 = null;
-    public private(set) Config $config;
-    public private(set) PlayerId $roundStartingPlayerId = PlayerId::Player1;
-    public private(set) ?Round $activeRound = null;
+    private function __construct(
+        public private(set) readonly Player $player1,
+        public private(set) ?Player $player2,
+        public private(set) ?PlayerId $forfeitPlayerId,
+        public private(set) readonly Config $config,
+        public private(set) ?PlayerId $roundStartingPlayerId,
+        public private(set) ?Round $round
+    ) {}
 
-    public function __construct(string $player1Name, array $configData) {
-        $this->player1 = new Player($player1Name, PlayerId::Player1, 0);
-        $this->config = Config::fromArray($configData);
+
+    public static function create(string $player1Name, array $configData): self {
+        return new self(
+            new Player($player1Name, PlayerId::Player1, 0),
+            null,
+            null,
+            Config::fromArray($configData),
+            PlayerId::Player1,
+            null
+        );
+    }
+
+
+    public static function load(array $state): self {
+        $config = Config::fromArray($state['config']);
+
+        $round = null;
+        if ($state['round_state']) { // state['round_state'] is null before the start and at the end of rounds
+            $round = new Round($config->wildDeck, $config->gameScale, $config->tokenPricing, $config->marketSize, $config->handLimit);
+            $round->load($state['round_state']);
+        }
+
+        return new self(
+            new Player($state['player_1_name'], PlayerId::Player1, $state['player_1_seals']),
+            ($state['player_2_name'] !== null) ? new Player($state['player_2_name'], PlayerId::Player2, $state['player_2_seals']) : null,
+            ($state['forfeit_player_id'] !== null) ? PlayerId::from($state['forfeit_player_id']) : null,
+            $config,
+            ($state['round_starting_player_id'] !== null) ? PlayerId::from($state['round_starting_player_id']) : null,
+            $round
+        );
     }
 
 
@@ -38,29 +63,15 @@ final class Game {
     public function status(): GameStatus {
         $winsRequired = $this->config->bestOf->winsRequired();
 
-        if ($this->player1->seals === $winsRequired) {
+        if ($this->forfeitPlayerId === PlayerId::Player2 || $this->player1->seals === $winsRequired) {
             return GameStatus::Player1Win;
         }
 
-        if ($this->player2?->seals === $winsRequired) {
+        if ($this->forfeitPlayerId === PlayerId::Player1 || $this->player2?->seals === $winsRequired) {
             return GameStatus::Player2Win;
         }
 
         return GameStatus::InProgress;
-    }
-
-
-    public function load(array $data): void {
-        $this->player1 = new Player($data['player_1_name'], PlayerId::Player1, $data['player_1_seals']);
-        $this->config = Config::fromArray($data['config']);
-        $this->player2 = ($data['player_2_name'] !== null) ? new Player($data['player_2_name'], PlayerId::Player2, $data['player_2_seals']) : null;
-
-        $this->roundStartingPlayerId = PlayerId::from($data['round_starting_player_id']);
-
-        if ($data['round_state']) { // data['round_state'] is null before the start and at the end of rounds
-            $this->activeRound = new Round($this->config->wildDeck, $this->config->gameScale, $this->config->tokenPricing, $this->config->marketSize, $this->config->handLimit);
-            $this->activeRound->load($data['round_state']);
-        }
     }
 
 
@@ -79,31 +90,44 @@ final class Game {
             'player_1_seals' => $this->player1->seals,
             'player_2_name' => $this->player2?->name,
             'player_2_seals' => $this->player2?->seals ?? 0,
+            'forfeit_player_id' => $this->forfeitPlayerId?->value,
             'config' => $exportedConfig,
-            'round_starting_player_id' => $this->roundStartingPlayerId->value,
-            'round_state' => $this->activeRound?->export()
+            'round_starting_player_id' => $this->roundStartingPlayerId?->value,
+            'round_state' => $this->round?->export(),
+            'status' => $this->status()->value
         ];
     }
 
 
-    public function startRound(): void {
-        if ($this->player2 === null || $this->status() !== GameStatus::InProgress || $this->activeRound !== null) {
-            throw new LogicException('Cannot start a round before player 2 joins, after the game has ended or if there is another active round.');
+    public function forfeit(PlayerId $forfeitPlayerId): void {
+        if ($this->player2 === null || $this->status() !== GameStatus::InProgress) {
+            throw new LogicException('Invalid game forfeit conditions.');
         }
 
-        $this->activeRound = new Round($this->config->wildDeck, $this->config->gameScale, $this->config->tokenPricing, $this->config->marketSize, $this->config->handLimit);
-        $this->activeRound->setup($this->roundStartingPlayerId);
+        $this->forfeitPlayerId = $forfeitPlayerId;
+        $this->roundStartingPlayerId = null;
+        $this->round = null;
+    }
+
+
+    public function startRound(): void {
+        if ($this->player2 === null || $this->status() !== GameStatus::InProgress || $this->round !== null) {
+            throw new LogicException('Invalid round start conditions.');
+        }
+
+        $this->round = new Round($this->config->wildDeck, $this->config->gameScale, $this->config->tokenPricing, $this->config->marketSize, $this->config->handLimit);
+        $this->round->setup($this->roundStartingPlayerId);
     }
 
 
     public function endRound(): void {
-        if ($this->activeRound === null || $this->activeRound->status === RoundStatus::InProgress) {
-            throw new LogicException('Cannot end a non-existent or in-progress round.');
+        if ($this->player2 === null || $this->status() !== GameStatus::InProgress || $this->round === null || $this->round->status === RoundStatus::InProgress) {
+            throw new LogicException('Invalid round end conditions.');
         }
 
         // The loser of the round is the one who will play first in the next one. If the round was a draw, the other player
         // will start first now
-        switch ($this->activeRound->status) {
+        switch ($this->round->status) {
             case RoundStatus::Player1Win:
                 $this->player1->addSeal();
                 $this->roundStartingPlayerId = PlayerId::Player2;
@@ -122,6 +146,10 @@ final class Game {
                 break;
         }
 
-        $this->activeRound = null;
+        if ($this->status() !== GameStatus::InProgress) {
+            $this->roundStartingPlayerId = null;
+        }
+
+        $this->round = null;
     }
 }

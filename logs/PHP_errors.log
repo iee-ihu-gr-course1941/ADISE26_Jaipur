@@ -1117,3 +1117,898 @@ Stack trace:
 #7 {main}
   thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Player.php on line 12
 [09-Dec-2026 21:57:31 UTC] PHP Warning:  Undefined array key "player_1_name" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 74
+[10-Dec-2026 11:01:05 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::create(): Argument #2 ($player1Name) must be of type string, int given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 28 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:73
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(28): Jaipur\Controllers\GameController->create('c312d2a34798295...', 5, Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:28}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 73
+[10-Dec-2026 11:08:37 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Data too long for column 'player_1_name' at row 1 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:43
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(43): mysqli->execute_query('INSERT INTO gam...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(84): Jaipur\Database\GameDao->insert(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(28): Jaipur\Controllers\GameController->create('c312d2a34798295...', 'Name 1 Name 1 N...', Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:28}()
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 43
+[10-Dec-2026 11:08:39 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Data too long for column 'player_1_name' at row 1 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:43
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(43): mysqli->execute_query('INSERT INTO gam...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(84): Jaipur\Database\GameDao->insert(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(28): Jaipur\Controllers\GameController->create('c312d2a34798295...', 'Name 1 Name 1 N...', Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:28}()
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 43
+[10-Dec-2026 11:16:43 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::create(): Argument #3 ($config) must be of type array, int given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 28 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:73
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(28): Jaipur\Controllers\GameController->create('c312d2a34798295...', 'Name 1', 5)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(82): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:28}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 73
+[10-Dec-2026 12:44:26 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Data too long for column 'player_1_name' at row 1 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:43
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(43): mysqli->execute_query('INSERT INTO gam...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(89): Jaipur\Database\GameDao->insert(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(28): Jaipur\Controllers\GameController->create('c312d2a34798295...', 'Name 1 Name 1 N...', Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:28}()
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 43
+[10-Dec-2026 12:50:58 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Data too long for column 'player_1_sid' at row 1 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:43
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(43): mysqli->execute_query('INSERT INTO gam...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(89): Jaipur\Database\GameDao->insert(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(28): Jaipur\Controllers\GameController->create('c312d2a34798295...', 'Name 1 Name 1 N...', Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:28}()
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 43
+[10-Dec-2026 12:51:01 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Data too long for column 'player_1_sid' at row 1 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:43
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(43): mysqli->execute_query('INSERT INTO gam...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(89): Jaipur\Database\GameDao->insert(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(28): Jaipur\Controllers\GameController->create('c312d2a34798295...', 'Name 1 Name 1 N...', Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:28}()
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 43
+[10-Dec-2026 13:12:09 UTC] PHP Fatal error:  Uncaught ValueError: mysqli::execute_query(): Argument #2 ($params) must consist of exactly 6 elements, 5 present in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:89
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(89): mysqli->execute_query('UPDATE games SE...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(133): Jaipur\Database\GameDao->update(Array, 16)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::join():106}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(106): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(43): Jaipur\Controllers\GameController->join(16, 'dbff14ef7053c33...', 'Name 2 Name 2 N...')
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:43}('16')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 89
+[10-Dec-2026 13:17:22 UTC] PHP Fatal error:  Uncaught ValueError: mysqli::execute_query(): Argument #2 ($params) must consist of exactly 6 elements, 5 present in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:89
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(89): mysqli->execute_query('UPDATE games SE...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(133): Jaipur\Database\GameDao->update(Array, 16)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::join():106}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(106): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(43): Jaipur\Controllers\GameController->join(16, 'dbff14ef7053c33...', 'Name 2 Name 2 N...')
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:43}('16')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 89
+[10-Dec-2026 13:18:40 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Data too long for column 'player_2_name' at row 1 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:89
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(89): mysqli->execute_query('UPDATE games SE...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(133): Jaipur\Database\GameDao->update(Array, 16)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::join():106}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(106): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(43): Jaipur\Controllers\GameController->join(16, 'dbff14ef7053c33...', 'Name 2 Name 2 N...')
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:43}('16')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 89
+[10-Dec-2026 13:18:55 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Data too long for column 'player_2_name' at row 1 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:90
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(90): mysqli->execute_query('UPDATE games SE...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(133): Jaipur\Database\GameDao->update(Array, 16)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::join():106}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(106): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(43): Jaipur\Controllers\GameController->join(16, 'dbff14ef7053c33...', 'Name 2 Name 2 N...')
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:43}('16')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 90
+[10-Dec-2026 13:19:03 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '?WHERE id = ?' at line 1 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:90
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(90): mysqli->execute_query('UPDATE games SE...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(133): Jaipur\Database\GameDao->update(Array, 16)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::join():106}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(106): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(43): Jaipur\Controllers\GameController->join(16, 'dbff14ef7053c33...', 'Name 2 Name 2 N...')
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:43}('16')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 90
+[10-Dec-2026 13:19:08 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Data too long for column 'player_2_name' at row 1 in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:90
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(90): mysqli->execute_query('UPDATE games SE...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(133): Jaipur\Database\GameDao->update(Array, 16)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::join():106}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(106): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(43): Jaipur\Controllers\GameController->join(16, 'dbff14ef7053c33...', 'Name 2 Name 2 N...')
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:43}('16')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 90
+[10-Dec-2026 19:04:21 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function lib\generateRandomCode() in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:90
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(28): Jaipur\Controllers\GameController->create('c312d2a34798295...', 'Name 1', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:28}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 90
+[10-Dec-2026 19:15:33 UTC] PHP Fatal error:  Uncaught TypeError: in_array(): Argument #2 ($haystack) must be of type array, mysqli_result given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:93
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(93): in_array('9BJ5', Object(mysqli_result), true)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(28): Jaipur\Controllers\GameController->create('c312d2a34798295...', 'Name 1', Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:28}()
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 93
+[10-Dec-2026 19:15:44 UTC] PHP Fatal error:  Uncaught TypeError: in_array(): Argument #2 ($haystack) must be of type array, mysqli_result given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:93
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(93): in_array('9BJ5', Object(mysqli_result), true)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(28): Jaipur\Controllers\GameController->create('c312d2a34798295...', 'Name 1', Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:28}()
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 93
+[10-Dec-2026 19:15:56 UTC] PHP Fatal error:  Uncaught TypeError: in_array(): Argument #2 ($haystack) must be of type array, mysqli_result given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:92
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(92): in_array('9BJ5', Object(mysqli_result), true)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(28): Jaipur\Controllers\GameController->create('c312d2a34798295...', 'Name 1', Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:28}()
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 92
+[10-Dec-2026 19:19:02 UTC] PHP Fatal error:  Uncaught TypeError: in_array(): Argument #2 ($haystack) must be of type array, string given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:93
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(93): in_array('9BJ5', '2NHB', true)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(28): Jaipur\Controllers\GameController->create('c312d2a34798295...', 'Name 1', Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:28}()
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 93
+[10-Dec-2026 19:19:04 UTC] PHP Fatal error:  Uncaught TypeError: in_array(): Argument #2 ($haystack) must be of type array, string given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:93
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(93): in_array('9BJ5', '2NHB', true)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(28): Jaipur\Controllers\GameController->create('c312d2a34798295...', 'Name 1', Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:28}()
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 93
+[10-Dec-2026 19:20:36 UTC] PHP Fatal error:  Uncaught TypeError: in_array(): Argument #2 ($haystack) must be of type array, stdClass given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:93
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(93): in_array('9BJ5', Object(stdClass), true)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(28): Jaipur\Controllers\GameController->create('c312d2a34798295...', 'Name 1', Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:28}()
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 93
+[10-Dec-2026 19:39:55 UTC] PHP Fatal error:  Maximum execution time of 30 seconds exceeded in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\random_code.php on line 16
+[10-Dec-2026 20:06:10 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Duplicate entry 'E' for key 'code' in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:45
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(45): mysqli->execute_query('INSERT INTO gam...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(96): Jaipur\Database\GameDao->insert(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(28): Jaipur\Controllers\GameController->create('c312d2a34798295...', 'Name 1', Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:28}()
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 45
+[10-Dec-2026 20:07:12 UTC] PHP Fatal error:  Maximum execution time of 30 seconds exceeded in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 94
+[10-Dec-2026 20:11:17 UTC] PHP Fatal error:  Maximum execution time of 30 seconds exceeded in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 94
+[10-Dec-2026 20:14:24 UTC] PHP Fatal error:  Maximum execution time of 30 seconds exceeded in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 94
+[10-Dec-2026 20:36:37 UTC] PHP Warning:  Uncaught mysqli_sql_exception: Duplicate entry 'F' for key 'code' in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:45
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(45): mysqli->execute_query('INSERT INTO gam...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(96): Jaipur\Database\GameDao->insert(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(28): Jaipur\Controllers\GameController->create('c312d2a34798295...', 'Name 1', Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:28}()
+#4 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 45
+[10-Dec-2026 20:36:37 UTC] PHP Fatal error:  Maximum execution time of 30 seconds exceeded in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 45
+[10-Dec-2026 20:49:09 UTC] PHP Warning:  Undefined variable $code in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 43
+[10-Dec-2026 20:49:09 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::join(): Argument #1 ($code) must be of type string, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 43 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:114
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(43): Jaipur\Controllers\GameController->join(NULL, 'c312d2a34798295...', 'Name 2')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:43}('1')
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 114
+[10-Dec-2026 20:50:29 UTC] PHP Warning:  Undefined variable $code in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 43
+[10-Dec-2026 20:50:29 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::join(): Argument #1 ($code) must be of type string, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 43 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:114
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(43): Jaipur\Controllers\GameController->join(NULL, 'c312d2a34798295...', 'Name 2')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:43}('1')
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 114
+[10-Dec-2026 20:50:32 UTC] PHP Warning:  Undefined variable $code in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 43
+[10-Dec-2026 20:50:32 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::join(): Argument #1 ($code) must be of type string, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 43 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:114
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(43): Jaipur\Controllers\GameController->join(NULL, 'c312d2a34798295...', 'Name 2')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:43}('50')
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 114
+[10-Dec-2026 20:50:34 UTC] PHP Warning:  Undefined variable $code in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 43
+[10-Dec-2026 20:50:34 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::join(): Argument #1 ($code) must be of type string, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 43 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:114
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(43): Jaipur\Controllers\GameController->join(NULL, 'c312d2a34798295...', 'Name 2')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:43}('43')
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 114
+[10-Dec-2026 20:50:38 UTC] PHP Warning:  Undefined variable $code in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 43
+[10-Dec-2026 20:50:38 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::join(): Argument #1 ($code) must be of type string, null given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 43 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:114
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(43): Jaipur\Controllers\GameController->join(NULL, 'c312d2a34798295...', 'Name 2')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:43}('WVCW')
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 114
+[10-Dec-2026 21:45:34 UTC] PHP Warning:  Undefined variable $id in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 47
+[10-Dec-2026 21:45:34 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Database\GameDao::read(): Argument #1 ($code) must be of type string, int given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 168 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:54
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(168): Jaipur\Database\GameDao->read(0, false)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(47): Jaipur\Controllers\GameController->get(0, 'c312d2a34798295...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:47}('1')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 54
+[10-Dec-2026 21:45:34 UTC] PHP Warning:  Undefined variable $id in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 47
+[10-Dec-2026 21:45:34 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Database\GameDao::read(): Argument #1 ($code) must be of type string, int given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 168 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:54
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(168): Jaipur\Database\GameDao->read(0, false)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(47): Jaipur\Controllers\GameController->get(0, 'c312d2a34798295...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:47}('1')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 54
+[10-Dec-2026 21:45:57 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Database\GameDao::read(): Argument #1 ($code) must be of type string, int given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 168 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:54
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(168): Jaipur\Database\GameDao->read(1, false)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(47): Jaipur\Controllers\GameController->get(1, 'c312d2a34798295...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:47}('1')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 54
+[10-Dec-2026 21:45:57 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Database\GameDao::read(): Argument #1 ($code) must be of type string, int given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 168 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:54
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(168): Jaipur\Database\GameDao->read(1, false)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(47): Jaipur\Controllers\GameController->get(1, 'c312d2a34798295...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:47}('1')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 54
+[10-Dec-2026 21:51:01 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($code) must be of type string, int given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 47 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:167
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(47): Jaipur\Controllers\GameController->get(1, 'c312d2a34798295...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:47}('1')
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 167
+[10-Dec-2026 21:51:02 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($code) must be of type string, int given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 47 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:167
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(47): Jaipur\Controllers\GameController->get(1, 'c312d2a34798295...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:47}('1')
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 167
+[10-Dec-2026 21:51:07 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::get(): Argument #1 ($code) must be of type string, int given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 47 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:167
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(47): Jaipur\Controllers\GameController->get(1, 'c312d2a34798295...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(89): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:47}('1')
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 167
+[11-Dec-2026 12:07:26 UTC] PHP Fatal error:  Uncaught LogicException: Cannot start a round before player 2 joins, after the game has ended or if there is another active round. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:91
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(325): Jaipur\Core\Gameplay\Game->startRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(59): Jaipur\Controllers\GameController->newRound('TC1F', 'c312d2a34798295...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(93): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:59}('TC1F')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 91
+[11-Dec-2026 12:08:44 UTC] PHP Fatal error:  Uncaught LogicException: Cannot start a round before player 2 joins, after the game has ended or if there is another active round. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:91
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(325): Jaipur\Core\Gameplay\Game->startRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(59): Jaipur\Controllers\GameController->newRound('TC1F', 'c312d2a34798295...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(93): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:59}('TC1F')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 91
+[11-Dec-2026 12:10:36 UTC] PHP Fatal error:  Uncaught LogicException: Cannot start a round before player 2 joins, after the game has ended or if there is another active round. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:91
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(325): Jaipur\Core\Gameplay\Game->startRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(59): Jaipur\Controllers\GameController->newRound('TC1F', 'c312d2a34798295...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(93): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:59}('TC1F')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 91
+[11-Dec-2026 12:19:17 UTC] PHP Fatal error:  Uncaught LogicException: Cannot start a round before player 2 joins, after the game has ended or if there is another active round. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:91
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(325): Jaipur\Core\Gameplay\Game->startRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(59): Jaipur\Controllers\GameController->newRound('TC1F', 'c312d2a34798295...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(93): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:59}('TC1F')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 91
+[11-Dec-2026 12:25:32 UTC] PHP Fatal error:  Uncaught LogicException: Cannot start a round before player 2 joins, after the game has ended or if there is another active round. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:91
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(325): Jaipur\Core\Gameplay\Game->startRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(59): Jaipur\Controllers\GameController->newRound('TC1F', 'c312d2a34798295...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(93): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:59}('TC1F')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 91
+[11-Dec-2026 12:30:17 UTC] PHP Fatal error:  Uncaught LogicException: Cannot start a round before player 2 joins, after the game has ended or if there is another active round. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:91
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(325): Jaipur\Core\Gameplay\Game->startRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(59): Jaipur\Controllers\GameController->newRound('TC1F', 'c312d2a34798295...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(93): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:59}('TC1F')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 91
+[11-Dec-2026 12:30:20 UTC] PHP Fatal error:  Uncaught LogicException: Cannot start a round before player 2 joins, after the game has ended or if there is another active round. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:91
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(325): Jaipur\Core\Gameplay\Game->startRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(59): Jaipur\Controllers\GameController->newRound('TC1F', 'c312d2a34798295...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(93): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:59}('TC1F')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 91
+[11-Dec-2026 12:42:54 UTC] PHP Fatal error:  Uncaught LogicException: Cannot start a round before player 2 joins, after the game has ended or if there is another active round. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:91
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(326): Jaipur\Core\Gameplay\Game->startRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(59): Jaipur\Controllers\GameController->newRound('PI8C', 'c312d2a34798295...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(93): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:59}('PI8C')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 91
+[11-Dec-2026 13:17:55 UTC] PHP Warning:  Undefined variable $activeRound in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 41
+[11-Dec-2026 17:22:39 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\PlayerId::from(): Argument #1 ($value) must be of type int, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:46
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(46): Jaipur\Core\Gameplay\PlayerId::from(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(137): Jaipur\Core\Gameplay\Game::load(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::join():123}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(123): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(43): Jaipur\Controllers\GameController->join('A351', '700c5c63808fb0e...', 'Name 2')
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(93): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:43}('A351')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 46
+[11-Dec-2026 17:23:19 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\PlayerId::from(): Argument #1 ($value) must be of type int, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:46
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(46): Jaipur\Core\Gameplay\PlayerId::from(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(137): Jaipur\Core\Gameplay\Game::load(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::join():123}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(123): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(43): Jaipur\Controllers\GameController->join('A351', '700c5c63808fb0e...', 'Name 2')
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(93): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:43}('A351')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 46
+[11-Dec-2026 18:19:08 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\Game::end(): Argument #1 ($forfeitPlayerId) must be of type ?Jaipur\Core\Gameplay\PlayerId, int given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 381 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:101
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(381): Jaipur\Core\Gameplay\Game->end(1)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::end():357}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(357): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): Jaipur\Controllers\GameController->end('8PPF', 'c312d2a34798295...', true)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(97): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:63}('8PPF')
+#5 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 101
+[11-Dec-2026 18:19:59 UTC] PHP Warning:  Attempt to read property "value" on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 95
+[11-Dec-2026 18:22:18 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\PlayerId::from(): Argument #1 ($value) must be of type int, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:48
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(48): Jaipur\Core\Gameplay\PlayerId::from(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(374): Jaipur\Core\Gameplay\Game::load(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::end():357}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(357): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): Jaipur\Controllers\GameController->end('8PPF', '9b2aa5ea5bfdcce...', true)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(97): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:63}('8PPF')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 48
+[11-Dec-2026 18:23:44 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\PlayerId::from(): Argument #1 ($value) must be of type int, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:48
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(48): Jaipur\Core\Gameplay\PlayerId::from(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(376): Jaipur\Core\Gameplay\Game::load(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::end():357}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(357): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): Jaipur\Controllers\GameController->end('8PPF', 'c312d2a34798295...', true)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(97): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:63}('8PPF')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 48
+[11-Dec-2026 18:26:10 UTC] PHP Warning:  Attempt to read property "value" on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 95
+[11-Dec-2026 18:26:10 UTC] PHP Fatal error:  Uncaught Error: Object of class Jaipur\Core\Gameplay\PlayerId could not be converted to string in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:87
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(87): mysqli->execute_query('UPDATE games SE...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(390): Jaipur\Database\GameDao->update('424V', Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::end():357}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(357): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): Jaipur\Controllers\GameController->end('424V', 'c312d2a34798295...', true)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(97): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:63}('424V')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 87
+[11-Dec-2026 18:28:55 UTC] PHP Warning:  Attempt to read property "value" on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 95
+[11-Dec-2026 18:28:55 UTC] PHP Fatal error:  Uncaught Error: Object of class Jaipur\Core\Gameplay\PlayerId could not be converted to string in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:89
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(89): mysqli->execute_query('UPDATE games SE...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(390): Jaipur\Database\GameDao->update('424V', Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::end():357}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(357): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): Jaipur\Controllers\GameController->end('424V', 'c312d2a34798295...', true)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(97): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:63}('424V')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 89
+[11-Dec-2026 18:29:44 UTC] PHP Fatal error:  Uncaught Error: Object of class Jaipur\Core\Gameplay\PlayerId could not be converted to string in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php:89
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(89): mysqli->execute_query('UPDATE games SE...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(389): Jaipur\Database\GameDao->update('424V', Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::end():357}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(357): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): Jaipur\Controllers\GameController->end('424V', 'c312d2a34798295...', true)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(97): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:63}('424V')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 89
+[11-Dec-2026 18:34:16 UTC] PHP Warning:  Attempt to read property "value" on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 93
+[11-Dec-2026 18:34:36 UTC] PHP Warning:  Attempt to read property "value" on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 93
+[11-Dec-2026 18:36:17 UTC] PHP Warning:  Attempt to read property "value" on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 93
+[11-Dec-2026 18:37:58 UTC] PHP Warning:  Attempt to read property "value" on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 95
+[11-Dec-2026 18:38:49 UTC] PHP Warning:  Attempt to read property "value" on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 93
+[11-Dec-2026 18:39:06 UTC] PHP Warning:  Attempt to read property "value" on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 93
+[11-Dec-2026 18:39:46 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\PlayerId::from(): Argument #1 ($value) must be of type int, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:381
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(381): Jaipur\Core\Gameplay\PlayerId::from(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::end():357}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(357): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): Jaipur\Controllers\GameController->end('PKW7', '8d45eba7351d917...', false)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(97): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:63}('PKW7')
+#5 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 381
+[11-Dec-2026 18:39:49 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\PlayerId::from(): Argument #1 ($value) must be of type int, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:381
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(381): Jaipur\Core\Gameplay\PlayerId::from(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::end():357}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(357): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): Jaipur\Controllers\GameController->end('PKW7', '8d45eba7351d917...', false)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(97): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:63}('PKW7')
+#5 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 381
+[11-Dec-2026 18:40:33 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\PlayerId::from(): Argument #1 ($value) must be of type int, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:381
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(381): Jaipur\Core\Gameplay\PlayerId::from(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::end():357}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(357): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): Jaipur\Controllers\GameController->end('PKW7', '8d45eba7351d917...', false)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(97): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:63}('PKW7')
+#5 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 381
+[11-Dec-2026 18:41:02 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\PlayerId::tryFrom(): Argument #1 ($value) must be of type int, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:381
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(381): Jaipur\Core\Gameplay\PlayerId::tryFrom(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::end():357}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(357): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): Jaipur\Controllers\GameController->end('PKW7', '8d45eba7351d917...', false)
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(97): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:63}('PKW7')
+#5 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 381
+[11-Dec-2026 18:42:10 UTC] PHP Warning:  Attempt to read property "value" on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 95
+[11-Dec-2026 18:42:20 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\PlayerId::from(): Argument #1 ($value) must be of type int, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:48
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(48): Jaipur\Core\Gameplay\PlayerId::from(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(374): Jaipur\Core\Gameplay\Game::load(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::end():357}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(357): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): Jaipur\Controllers\GameController->end('PKW7', '8d45eba7351d917...', false)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(97): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:63}('PKW7')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 48
+[11-Dec-2026 18:42:45 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Core\Gameplay\PlayerId::from(): Argument #1 ($value) must be of type int, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:48
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(48): Jaipur\Core\Gameplay\PlayerId::from(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(374): Jaipur\Core\Gameplay\Game::load(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Controllers\GameController->{closure:Jaipur\Controllers\GameController::end():357}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(357): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(63): Jaipur\Controllers\GameController->end('PKW7', 'c312d2a34798295...', false)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(97): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:63}('PKW7')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 48
+[11-Dec-2026 18:44:03 UTC] PHP Warning:  Attempt to read property "value" on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 95
+[11-Dec-2026 22:34:07 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::scores(): Argument #1 ($sid1) must be of type string, array given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 44 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:396
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(44): Jaipur\Controllers\GameController->scores(Array, 'gtaegtetg')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:44}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 396
+[11-Dec-2026 22:34:08 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::scores(): Argument #1 ($sid1) must be of type string, array given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 44 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:396
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(44): Jaipur\Controllers\GameController->scores(Array, 'gtaegtetg')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:44}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 396
+[11-Dec-2026 22:54:26 UTC] PHP Warning:  Trying to access array offset on int in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 406
+[11-Dec-2026 22:54:26 UTC] PHP Warning:  Trying to access array offset on int in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 410
+[11-Dec-2026 22:54:26 UTC] PHP Fatal error:  Uncaught TypeError: Cannot access offset of type string on string in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:406
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(44): Jaipur\Controllers\GameController->scores('c312d2a34798295...', '85cca5b807b20a1...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:44}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 406
+[11-Dec-2026 22:56:09 UTC] PHP Warning:  Trying to access array offset on int in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 407
+[11-Dec-2026 22:56:09 UTC] PHP Warning:  Trying to access array offset on int in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 411
+[11-Dec-2026 22:56:09 UTC] PHP Fatal error:  Uncaught TypeError: Cannot access offset of type string on string in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:407
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(44): Jaipur\Controllers\GameController->scores('c312d2a34798295...', '85cca5b807b20a1...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:44}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 407
+[11-Dec-2026 22:56:09 UTC] PHP Warning:  Trying to access array offset on int in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 407
+[11-Dec-2026 22:56:09 UTC] PHP Warning:  Trying to access array offset on int in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 411
+[11-Dec-2026 22:56:09 UTC] PHP Fatal error:  Uncaught TypeError: Cannot access offset of type string on string in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:407
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(44): Jaipur\Controllers\GameController->scores('c312d2a34798295...', '85cca5b807b20a1...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:44}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 407
+[11-Dec-2026 22:56:10 UTC] PHP Warning:  Trying to access array offset on int in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 407
+[11-Dec-2026 22:56:10 UTC] PHP Warning:  Trying to access array offset on int in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 411
+[11-Dec-2026 22:56:10 UTC] PHP Fatal error:  Uncaught TypeError: Cannot access offset of type string on string in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:407
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(44): Jaipur\Controllers\GameController->scores('c312d2a34798295...', '85cca5b807b20a1...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:44}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 407
+[11-Dec-2026 22:56:25 UTC] PHP Warning:  Trying to access array offset on int in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 407
+[11-Dec-2026 22:56:25 UTC] PHP Warning:  Trying to access array offset on int in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 411
+[11-Dec-2026 22:56:25 UTC] PHP Fatal error:  Uncaught TypeError: Cannot access offset of type string on string in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:407
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(44): Jaipur\Controllers\GameController->scores('c312d2a34798295...', '85cca5b807b20a1...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:44}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 407
+[11-Dec-2026 22:58:11 UTC] PHP Warning:  Undefined array key "code" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 403
+[11-Dec-2026 22:58:25 UTC] PHP Warning:  Undefined array key "code" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 403
+[11-Dec-2026 22:58:25 UTC] PHP Warning:  Undefined array key "code" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 403
+[11-Dec-2026 22:58:25 UTC] PHP Warning:  Undefined array key "code" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 403
+[11-Dec-2026 23:04:31 UTC] PHP Fatal error:  Uncaught TypeError: Cannot access offset of type string on string in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:415
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(44): Jaipur\Controllers\GameController->scores('c312d2a34798295...', '85cca5b807b20a1...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:44}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 415
+[11-Dec-2026 23:05:11 UTC] PHP Fatal error:  Uncaught TypeError: Cannot access offset of type string on string in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:415
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(44): Jaipur\Controllers\GameController->scores('c312d2a34798295...', '85cca5b807b20a1...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:44}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 415
+[11-Dec-2026 23:05:13 UTC] PHP Fatal error:  Uncaught TypeError: Cannot access offset of type string on string in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:415
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(44): Jaipur\Controllers\GameController->scores('c312d2a34798295...', '85cca5b807b20a1...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:44}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 415
+[11-Dec-2026 23:05:17 UTC] PHP Fatal error:  Uncaught TypeError: Cannot access offset of type string on string in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:415
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(44): Jaipur\Controllers\GameController->scores('c312d2a34798295...', '85cca5b807b20a1...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:44}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 415
+[11-Dec-2026 23:06:00 UTC] PHP Warning:  Undefined array key "config" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 404
+[11-Dec-2026 23:06:00 UTC] PHP Fatal error:  Uncaught TypeError: Cannot access offset of type string on string in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:416
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(44): Jaipur\Controllers\GameController->scores('c312d2a34798295...', '85cca5b807b20a1...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:44}()
+#2 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 416
+[11-Dec-2026 23:06:04 UTC] PHP Warning:  Undefined array key "config" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 404
+[11-Dec-2026 23:06:05 UTC] PHP Warning:  Undefined array key "config" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 404
+[11-Dec-2026 23:06:48 UTC] PHP Warning:  Undefined array key "config" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 404
+[11-Dec-2026 23:06:48 UTC] PHP Fatal error:  Uncaught TypeError: json_decode(): Argument #1 ($json) must be of type string, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:404
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(404): json_decode(NULL, true)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(44): Jaipur\Controllers\GameController->scores('c312d2a34798295...', '85cca5b807b20a1...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:44}()
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 404
+[11-Dec-2026 23:06:48 UTC] PHP Warning:  Undefined array key "config" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 404
+[11-Dec-2026 23:06:48 UTC] PHP Fatal error:  Uncaught TypeError: json_decode(): Argument #1 ($json) must be of type string, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:404
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(404): json_decode(NULL, true)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(44): Jaipur\Controllers\GameController->scores('c312d2a34798295...', '85cca5b807b20a1...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:44}()
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 404
+[11-Dec-2026 23:07:11 UTC] PHP Warning:  Array to string conversion in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 405
+[11-Dec-2026 23:08:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:57 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:57 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:57 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:57 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:57 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:08:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:08:57 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:29 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:29 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:29 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:29 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:29 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:29 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:29 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:29 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:29 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:29 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:29 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:29 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:30 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:31 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 422
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:57 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:09:58 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:10:06 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:10:06 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:10:06 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:10:06 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:10:06 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:10:06 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:10:06 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:10:06 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:10:06 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:10:06 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:10:06 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:10:06 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:27 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 423
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:10:47 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_1_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 419
+[11-Dec-2026 23:11:07 UTC] PHP Warning:  Undefined array key "player_2_seals" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 424
+[11-Dec-2026 23:14:16 UTC] PHP Fatal error:  Uncaught ValueError: 6 is not a valid backing value for enum Jaipur\Core\Config\BestOf in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:418
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(418): Jaipur\Core\Config\BestOf::from(6)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(44): Jaipur\Controllers\GameController->scores('c312d2a34798295...', '85cca5b807b20a1...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:44}()
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 418
+[11-Dec-2026 23:25:27 UTC] PHP Warning:  Undefined array key "player_2_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 115
+[11-Dec-2026 23:25:27 UTC] PHP Warning:  Undefined array key "player_2_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 115
+[11-Dec-2026 23:25:28 UTC] PHP Warning:  Undefined array key "player_2_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 115
+[11-Dec-2026 23:25:28 UTC] PHP Warning:  Undefined array key "player_2_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 115
+[11-Dec-2026 23:25:28 UTC] PHP Warning:  Undefined array key "player_2_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 115
+[11-Dec-2026 23:25:28 UTC] PHP Warning:  Undefined array key "player_2_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 115
+[11-Dec-2026 23:25:39 UTC] PHP Warning:  Undefined array key "player_1_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 111
+[11-Dec-2026 23:25:39 UTC] PHP Warning:  Undefined array key "player_2_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 115
+[11-Dec-2026 23:25:39 UTC] PHP Warning:  Undefined array key "player_1_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 111
+[11-Dec-2026 23:25:39 UTC] PHP Warning:  Undefined array key "player_2_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 115
+[11-Dec-2026 23:25:39 UTC] PHP Warning:  Undefined array key "player_1_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 111
+[11-Dec-2026 23:25:39 UTC] PHP Warning:  Undefined array key "player_2_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 115
+[11-Dec-2026 23:25:39 UTC] PHP Warning:  Undefined array key "player_1_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 111
+[11-Dec-2026 23:25:39 UTC] PHP Warning:  Undefined array key "player_2_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 115
+[11-Dec-2026 23:25:40 UTC] PHP Warning:  Undefined array key "player_1_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 111
+[11-Dec-2026 23:25:40 UTC] PHP Warning:  Undefined array key "player_2_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 115
+[11-Dec-2026 23:25:40 UTC] PHP Warning:  Undefined array key "player_1_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 111
+[11-Dec-2026 23:25:40 UTC] PHP Warning:  Undefined array key "player_2_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 115
+[11-Dec-2026 23:25:40 UTC] PHP Warning:  Undefined array key "player_1_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 111
+[11-Dec-2026 23:25:40 UTC] PHP Warning:  Undefined array key "player_2_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 115
+[11-Dec-2026 23:25:40 UTC] PHP Warning:  Undefined array key "player_1_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 111
+[11-Dec-2026 23:25:40 UTC] PHP Warning:  Undefined array key "player_2_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 115
+[11-Dec-2026 23:37:42 UTC] PHP Warning:  Undefined variable $score in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 433

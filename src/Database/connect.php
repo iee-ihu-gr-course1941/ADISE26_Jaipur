@@ -1,11 +1,12 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Jaipur\Database;
 
 use mysqli;
 
-function connect(): mysqli {
+function connectToDatabase(): mysqli {
     require __DIR__ . '/config.php';
 
     $host = 'localhost';

@@ -8,7 +8,8 @@
         },
 
         "files": [
-            "src/Database/connect.php"
+            "src/Database/connect.php",
+            "lib/random_code.php"
         ]
     },
 

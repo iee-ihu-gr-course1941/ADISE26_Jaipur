@@ -12,14 +12,14 @@ require __DIR__ . '/../vendor/autoload.php';
 $method = $_SERVER['REQUEST_METHOD'];
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
-// Protect against malformed URLs
 if (!is_string($path)) {
     http_response_code(400);
     exit;
 }
 
-// routes = [path => [method => handler, method => handler, ...], ...]. All paths must use regex for compatibility, the
-// path parts that will be utilized are in capturing groups. Array arguments are validated in the corresponding controller
+// routes = [path => [method => handler, method => handler, ...], ...]. Static routes must be declared before dynamic pattern
+// routes. All paths must use regex for compatibility, the path parts that will be utilized are in capturing groups. Function
+// arguments are validated in the corresponding controller
 $routes = [
     '#^/jaipur/\z#' => [
         'GET' => fn() => readfile(__DIR__ . '/../views/game.html')
@@ -28,35 +28,44 @@ $routes = [
     '#^/jaipur/games\z#' => [
         'POST' => fn() => new GameController()->create(
             session_id(),
-
+            'Name 1',
             [
-                'player_1_name' => 'Kostas',
-                'config' => [
-                    'wildDeck' => false,
-                    'gameScale' => 0,
-                    'tokenPricing' => 0,
-                    'marketSize' => 5,
-                    'handLimit' => 7,
-                    'bestOf' => 3
-                ]
+                'wildDeck' => false,
+                'gameScale' => 0,
+                'tokenPricing' => 0,
+                'marketSize' => 5,
+                'handLimit' => 7,
+                'bestOf' => 3
             ]
         )
     ],
 
-    '#^/jaipur/games/([1-9]\d*)/join\z#' => [
-        'POST' => fn(string $id) => new GameController()->join((int) $id, session_id(), ['player_2_name' => 'Konstantinos'])
+    '#^/jaipur/games/scores\z#' => [
+        'GET' => fn() => new GameController()->score($_GET['sid1'] ?? null, $_GET['sid2'] ?? null)
     ],
 
-    '#^/jaipur/games/([1-9]\d*)\z#' => [
-        'GET' => fn(string $id) => new GameController()->get((int) $id, session_id())
+    '#^/jaipur/games/([A-Za-z0-9]+)/join\z#' => [
+        'POST' => fn(string $code) => new GameController()->join($code, session_id(), 'Name 2')
     ],
 
-    '#^/jaipur/games/([1-9]\d*)/take\z#' => [
-        'POST' => fn(string $id) => new GameController()->take((int) $id, session_id(), [3], [])
+    '#^/jaipur/games/([A-Za-z0-9]+)\z#' => [
+        'GET' => fn(string $code) => new GameController()->get($code, session_id())
     ],
 
-    '#^/jaipur/games/([1-9]\d*)/sell\z#' => [
-        'POST' => fn(string $id) => new GameController()->sell((int) $id, session_id(), [1])
+    '#^/jaipur/games/([A-Za-z0-9]+)/take\z#' => [
+        'POST' => fn(string $code) => new GameController()->take($code, session_id(), [4], [])
+    ],
+
+    '#^/jaipur/games/([A-Za-z0-9]+)/sell\z#' => [
+        'POST' => fn(string $code) => new GameController()->sell($code, session_id(), [0])
+    ],
+
+    '#^/jaipur/games/([A-Za-z0-9]+)/new-round\z#' => [
+        'POST' => fn(string $code) => new GameController()->newRound($code, session_id())
+    ],
+
+    '#^/jaipur/games/([A-Za-z0-9]+)/forfeit\z#' => [
+        'POST' => fn(string $code) => new GameController()->forfeit($code, session_id())
     ]
 ];
 
