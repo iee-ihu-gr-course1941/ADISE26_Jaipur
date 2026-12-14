@@ -1,0 +1,15 @@
+body {
+    margin: 0;
+    min-height: 100dvh;
+
+    /* Add vignette and a black overlay to the background image */
+    background-image:
+            radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.25) 100%),
+            linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+            url(../images/backgrounds/green-felt.jpg);
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}

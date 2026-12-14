@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+
+<!--
+<form method="post" action="games">
+    <button type="submit">Submit</button>
+</form>
+-->
+
+<form id="action-form" method="post">
+    <label>
+        Code:
+        <input type="text" name="index">
+    </label>
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+    const form = document.getElementById('action-form');
+
+    form.addEventListener('submit', function() {
+        const value = form.elements.index.value;
+        form.action = `games/${value}/join`;
+    });
+</script>
+
+<!--
+<form method="get" action ="games/scores">
+    <label>
+        Session ID 1:
+        <input type="text" name="sid1">
+    </label>
+
+    <label>
+        Session ID 2:
+        <input type="text" name="sid2">
+    </label>
+
+    <button type="submit">Submit</button>
+</form>
+-->
+
+</body>
+</html>

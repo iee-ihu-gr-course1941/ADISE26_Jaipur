@@ -2012,3 +2012,5 @@ Stack trace:
 [11-Dec-2026 23:25:40 UTC] PHP Warning:  Undefined array key "player_1_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 111
 [11-Dec-2026 23:25:40 UTC] PHP Warning:  Undefined array key "player_2_sealss" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php on line 115
 [11-Dec-2026 23:37:42 UTC] PHP Warning:  Undefined variable $score in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 433
+[12-Dec-2026 23:49:28 UTC] PHP Warning:  readfile(../views/boasrd.html): Failed to open stream: No such file or directory in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 25
+[14-Dec-2026 00:40:12 UTC] PHP Warning:  readfile(../views/board.html): Failed to open stream: No such file or directory in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 25

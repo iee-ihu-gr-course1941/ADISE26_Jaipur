@@ -22,7 +22,7 @@ if (!is_string($path)) {
 // arguments are validated in the corresponding controller
 $routes = [
     '#^/jaipur/\z#' => [
-        'GET' => fn() => readfile(__DIR__ . '/../views/game.html')
+        'GET' => fn() => readfile('../views/game.html')
     ],
 
     '#^/jaipur/games\z#' => [
