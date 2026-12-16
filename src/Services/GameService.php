@@ -23,44 +23,46 @@ final readonly class GameService {
     public function __construct(private GameDao $dao) {}
 
 
+    // Find the player id from the given session id
+    private function resolvePlayerId(array $fetchedState, string $sid): PlayerId {
+        if (hash_equals($fetchedState['player_1_sid'], $sid)) {
+            return PlayerId::Player1;
+        }
+
+        if ($fetchedState['player_2_sid'] !== null && hash_equals($fetchedState['player_2_sid'], $sid)) {
+            return PlayerId::Player2;
+        }
+
+        return PlayerId::Spectator;
+    }
+
+
     // Hide the round state data that the given player isn't allowed to view
-    private function sanitize(array $roundState, int $playerId): array {
-        $bonusTokenValues = [TokenType::Bonus3->value, TokenType::Bonus4->value, TokenType::Bonus5->value];
-        $opponentPlayerId = PlayerId::from($playerId)->opponent()->value;
+    private function sanitize(array $roundState, PlayerId $playerId): array {
+        $illegalToView = ($playerId === PlayerId::Spectator) ? [PlayerId::Player1->value, PlayerId::Player2->value] : [$playerId->opponent()->value];
+        $bonusTokenTypes = [TokenType::Bonus3->value, TokenType::Bonus4->value, TokenType::Bonus5->value];
 
         $roundState['deckSize'] = count($roundState['deck']);
         unset($roundState['deck']);
 
-        foreach ($bonusTokenValues as $bonusTokenValue) {
-            $roundState['bank'][$bonusTokenValue] = count($roundState['bank'][$bonusTokenValue]);
+        foreach ($bonusTokenTypes as $bonusTokenType) {
+            $roundState['bank'][$bonusTokenType] = count($roundState['bank'][$bonusTokenType]);
         }
 
-        $roundState['playerAreas'][$opponentPlayerId]['handSize'] = count($roundState['playerAreas'][$opponentPlayerId]['hand']);
-        unset($roundState['playerAreas'][$opponentPlayerId]['hand']);
+        foreach ($illegalToView as $currentPlayerId) {
+            $roundState['playerAreas'][$currentPlayerId]['handSize'] = count($roundState['playerAreas'][$currentPlayerId]['hand']);
+            unset($roundState['playerAreas'][$currentPlayerId]['hand']);
 
-        $roundState['playerAreas'][$opponentPlayerId]['herdNonZero'] = $roundState['playerAreas'][$opponentPlayerId]['herd'] > 0;
-        unset($roundState['playerAreas'][$opponentPlayerId]['herd']);
+            $roundState['playerAreas'][$currentPlayerId]['herdNonZero'] = $roundState['playerAreas'][$currentPlayerId]['herd'] > 0;
+            unset($roundState['playerAreas'][$currentPlayerId]['herd']);
 
-        $roundState['playerAreas'][$opponentPlayerId]['tokens'] = array_map(
-            fn(array $token) => in_array($token['type'], $bonusTokenValues, true) ? ['type' => $token['type'], 'value' => null] : $token,
-            $roundState['playerAreas'][$opponentPlayerId]['tokens']
-        );
+            $roundState['playerAreas'][$currentPlayerId]['tokens'] = array_map(
+                fn(array $token) => in_array($token['type'], $bonusTokenTypes, true) ? ['type' => $token['type'], 'value' => null] : $token,
+                $roundState['playerAreas'][$currentPlayerId]['tokens']
+            );
+        }
 
         return $roundState;
-    }
-
-
-    // Find the player id from the given session id
-    private function resolvePlayerId(array $fetchedState, string $sid): ?int {
-        if (hash_equals($fetchedState['player_1_sid'], $sid)) {
-            return 1;
-        }
-
-        if ($fetchedState['player_2_sid'] !== null && hash_equals($fetchedState['player_2_sid'], $sid)) {
-            return 2;
-        }
-
-        return null;
     }
 
 
@@ -132,7 +134,7 @@ final readonly class GameService {
         }
 
         if ($state['round_state'] !== null) {
-            $state['round_state'] = $this->sanitize($state['round_state'], 2);
+            $state['round_state'] = $this->sanitize($state['round_state'], PlayerId::Player2);
         }
 
         return $state;
@@ -146,15 +148,11 @@ final readonly class GameService {
             return GameError::DoesNotExist;
         }
 
-        $playerId = $this->resolvePlayerId($fetchedState, $sid);
-        if ($playerId === null) {
-            return GameError::NotAllowed;
-        }
-
         $game = Game::load($fetchedState);
         $state = $game->export();
 
         if ($state['round_state'] !== null) {
+            $playerId = $this->resolvePlayerId($fetchedState, $sid);
             $state['round_state'] = $this->sanitize($state['round_state'], $playerId);
         }
 
@@ -179,7 +177,7 @@ final readonly class GameService {
             }
 
             $playerId = $this->resolvePlayerId($fetchedState, $sid);
-            if ($playerId === null) {
+            if ($playerId !== PlayerId::Spectator) {
                 return GameError::NotAllowed;
             }
 
@@ -189,7 +187,7 @@ final readonly class GameService {
                 return GameError::InvalidState;
             }
 
-            $roundActionReturn = $action($game->round, $cards, PlayerId::from($playerId));
+            $roundActionReturn = $action($game->round, $cards, $playerId);
 
             if ($roundActionReturn === RoundActionReturn::TurnViolation) {
                 return GameError::NotAllowed;
@@ -257,7 +255,7 @@ final readonly class GameService {
 
             // Only the host can start a new round
             $playerId = $this->resolvePlayerId($fetchedState, $sid);
-            if ($playerId !== 1) {
+            if ($playerId !== PlayerId::Player1) {
                 return GameError::NotAllowed;
             }
 
@@ -301,7 +299,7 @@ final readonly class GameService {
             }
 
             $playerId = $this->resolvePlayerId($fetchedState, $sid);
-            if ($playerId === null) {
+            if ($playerId !== PlayerId::Spectator) {
                 return GameError::NotAllowed;
             }
 
@@ -311,7 +309,7 @@ final readonly class GameService {
                 return GameError::InvalidState;
             }
 
-            $game->forfeit(PlayerId::from($playerId));
+            $game->forfeit($playerId);
             $state = $game->export();
 
             $this->dao->update($code, [
@@ -325,33 +323,57 @@ final readonly class GameService {
     }
 
 
-    public function score(string $sid1, string $sid2): array {
-        $games = $this->dao->findGames($sid1, $sid2);
+    public function score(string $code): array|GameError {
+        $fetchedState = $this->dao->read($code, false);
+
+        if ($fetchedState === null) {
+            return GameError::DoesNotExist;
+        }
+
+        if ($fetchedState['player_2_sid'] === null) {
+            return GameError::InvalidState;
+        }
+
+        $games = $this->dao->findGames($fetchedState['player_1_sid'], $fetchedState['player_2_sid']);
         $score1 = 0;
         $score2 = 0;
         foreach ($games as $game) {
+            $winnerSid = null;
+
             if ($game['forfeit_player_id'] === 2) {
-                $score1 += 1;
+                $winnerSid = $game['player_1_sid'];
+            }
+
+            elseif ($game['forfeit_player_id'] === 1) {
+                $winnerSid = $game['player_2_sid'];
+            }
+
+            else {
+                $config = json_decode($game['config'], true);
+                $winsRequired = BestOf::from($config['bestOf'])->winsRequired();
+
+                if ($game['player_1_seals'] === $winsRequired) {
+                    $winnerSid = $game['player_1_sid'];
+                }
+
+                else if ($game['player_2_seals'] === $winsRequired) {
+                    $winnerSid = $game['player_2_sid'];
+                }
+            }
+
+            if ($winnerSid === null) {
                 continue;
             }
 
-            else if ($game['forfeit_player_id'] === 1) {
-                $score2 += 1;
-                continue;
-            }
-
-            $game['config'] = json_decode($game['config'], true);
-            $winsRequired = BestOf::from($game['config']['bestOf'])->winsRequired();
-
-            if ($game['player_1_seals'] === $winsRequired) {
+            if (hash_equals($fetchedState['player_1_sid'], $winnerSid)) {
                 $score1 += 1;
             }
 
-            else if ($game['player_2_seals'] === $winsRequired) {
+            elseif (hash_equals($fetchedState['player_2_sid'], $winnerSid)) {
                 $score2 += 1;
             }
         }
 
-        return [$sid1 => $score1, $sid2 => $score2];
+        return [1 => $score1, 2 => $score2];
     }
 }

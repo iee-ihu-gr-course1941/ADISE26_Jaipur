@@ -18,7 +18,7 @@ final readonly class GameController {
     }
 
 
-    private function applyHttpResponseCode(GameError $error): void {
+    private function assignHttpStatusCode(GameError $error): void {
         http_response_code(match ($error) {
             GameError::InvalidInput => 400,
             GameError::NotAllowed => 403,
@@ -29,6 +29,20 @@ final readonly class GameController {
     }
 
 
+    private function respond(array $payload, int $statusCode): void {
+        $error = array_find($payload, fn(mixed $value) => $value instanceof GameError);
+
+        if ($error instanceof GameError) {
+            $this->assignHttpStatusCode($error);
+            return;
+        }
+
+        http_response_code($statusCode);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($payload);
+    }
+
+
     // Player 1 creates the lobby. A transaction is not needed because only a single INSERT is executed
     public function create(string $sid, mixed $player1Name, mixed $config): void {
         if (!is_string($player1Name) || !is_array($config)) {
@@ -36,16 +50,8 @@ final readonly class GameController {
             return;
         }
 
-        $result = $this->service->create($sid, $player1Name, $config);
-
-        if ($result instanceof GameError) {
-            $this->applyHttpResponseCode($result);
-            return;
-        }
-
-        http_response_code(201);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode($result);
+        $state = $this->service->create($sid, $player1Name, $config);
+        $this->respond(["state" => $state], 201);
     }
 
 
@@ -57,29 +63,13 @@ final readonly class GameController {
         }
 
         $state = $this->service->join($code, $sid, $player2Name);
-
-        if ($state instanceof GameError) {
-            $this->applyHttpResponseCode($state);
-            return;
-        }
-
-        http_response_code(200);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['state' => $state]);
+        $this->respond(["state" => $state], 200);
     }
 
 
     public function get(string $code, string $sid): void {
         $state = $this->service->get($code, $sid);
-
-        if ($state instanceof GameError) {
-            $this->applyHttpResponseCode($state);
-            return;
-        }
-
-        http_response_code(200);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['state' => $state]);
+        $this->respond(["state" => $state], 200);
     }
 
 
@@ -95,15 +85,7 @@ final readonly class GameController {
         }
 
         $state = $this->service->take($code, $sid, $targetCardIndices, $exchangeCardIds);
-
-        if ($state instanceof GameError) {
-            $this->applyHttpResponseCode($state);
-            return;
-        }
-
-        http_response_code(200);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['state' => $state]);
+        $this->respond(["state" => $state], 200);
     }
 
 
@@ -114,56 +96,24 @@ final readonly class GameController {
         }
 
         $state = $this->service->sell($code, $sid, $saleCardIds);
-
-        if ($state instanceof GameError) {
-            $this->applyHttpResponseCode($state);
-            return;
-        }
-
-        http_response_code(200);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['state' => $state]);
+        $this->respond(["state" => $state], 200);
     }
 
 
     public function newRound(string $code, string $sid): void {
         $state = $this->service->newRound($code, $sid);
-
-        if ($state instanceof GameError) {
-            $this->applyHttpResponseCode($state);
-            return;
-        }
-
-        http_response_code(200);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['state' => $state]);
+        $this->respond(["state" => $state], 200);
     }
 
 
     public function forfeit(string $code, string $sid): void {
         $state = $this->service->forfeit($code, $sid);
-
-        if ($state instanceof GameError) {
-            $this->applyHttpResponseCode($state);
-            return;
-        }
-
-        http_response_code(200);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['state' => $state]);
+        $this->respond(["state" => $state], 200);
     }
 
 
-    public function score(mixed $sid1, mixed $sid2): void {
-        if (!is_string($sid1) || !is_string($sid2) || $sid1 === $sid2) {
-            http_response_code(400);
-            return;
-        }
-
-        $score = $this->service->score($sid1, $sid2);
-
-        http_response_code(200);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode(['score' => $score]);
+    public function score(string $code): void {
+        $score = $this->service->score($code);
+        $this->respond(["score" => $score], 200);
     }
 }

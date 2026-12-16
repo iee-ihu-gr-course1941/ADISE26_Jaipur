@@ -89,7 +89,9 @@ final readonly class GameDao {
 
 
     public function findGames(string $sid1, string $sid2): array {
-        $query = 'SELECT player_1_sid, player_2_sid, forfeit_player_id, player_1_seals, player_2_seals, config FROM games WHERE player_1_sid = ? AND player_2_sid = ?';
-        return $this->db->execute_query($query, [$sid1, $sid2])->fetch_all(MYSQLI_ASSOC);
+        $query = 'SELECT player_1_sid, player_2_sid, forfeit_player_id, player_1_seals, player_2_seals, config
+                  FROM games
+                  WHERE (player_1_sid = ? AND player_2_sid = ?) OR (player_1_sid = ? AND player_2_sid = ?)';
+        return $this->db->execute_query($query, [$sid1, $sid2, $sid2, $sid1])->fetch_all(MYSQLI_ASSOC);
     }
 }

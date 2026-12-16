@@ -40,10 +40,6 @@ $routes = [
         )
     ],
 
-    '#^/jaipur/games/scores\z#' => [
-        'GET' => fn() => new GameController()->score($_GET['sid1'] ?? null, $_GET['sid2'] ?? null)
-    ],
-
     '#^/jaipur/games/([A-Za-z0-9]+)/join\z#' => [
         'POST' => fn(string $code) => new GameController()->join($code, session_id(), 'Name 2')
     ],
@@ -66,6 +62,10 @@ $routes = [
 
     '#^/jaipur/games/([A-Za-z0-9]+)/forfeit\z#' => [
         'POST' => fn(string $code) => new GameController()->forfeit($code, session_id())
+    ],
+
+    '#^/jaipur/games/([A-Za-z0-9]+)/scores\z#' => [
+        'GET' => fn(string $code) => new GameController()->score($code)
     ]
 ];
 
