@@ -1,0 +1,27 @@
+body {
+    min-height: 100dvh;
+    overflow: hidden;
+    margin: 0;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+
+    /* Shown before the background image loads */
+    background-color: #173524;
+
+    /* Add vignette and a black overlay to the background image */
+    background-image:
+            radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.25) 100%),
+            linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+            url(../images/backgrounds/green-felt.jpg);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+img {
+    -webkit-user-drag: none;
+}

@@ -2014,3 +2014,73 @@ Stack trace:
 [11-Dec-2026 23:37:42 UTC] PHP Warning:  Undefined variable $score in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 433
 [12-Dec-2026 23:49:28 UTC] PHP Warning:  readfile(../views/boasrd.html): Failed to open stream: No such file or directory in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 25
 [14-Dec-2026 00:40:12 UTC] PHP Warning:  readfile(../views/board.html): Failed to open stream: No such file or directory in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 25
+[15-Dec-2026 12:07:16 UTC] PHP Fatal error:  Uncaught LogicException: The player 2 slot is already taken. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:56
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(115): Jaipur\Core\Gameplay\Game->addPlayer2('Name 2')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Services\GameService->{closure:Jaipur\Services\GameService::join():102}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(102): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(59): Jaipur\Services\GameService->join('9PQX', '9d830377045655b...', 'Name 2')
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(48): Jaipur\Controllers\GameController->join('9PQX', '9d830377045655b...', 'Name 2')
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:48}('9PQX')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 56
+[15-Dec-2026 12:07:52 UTC] PHP Fatal error:  Uncaught LogicException: The player 2 slot is already taken. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:56
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(115): Jaipur\Core\Gameplay\Game->addPlayer2('Name 2')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Services\GameService->{closure:Jaipur\Services\GameService::join():102}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(102): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(59): Jaipur\Services\GameService->join('9PQX', '9ae1f146ddc0934...', 'Name 2')
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(48): Jaipur\Controllers\GameController->join('9PQX', '9ae1f146ddc0934...', 'Name 2')
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:48}('9PQX')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 56
+[15-Dec-2026 12:08:52 UTC] PHP Fatal error:  Uncaught LogicException: Invalid round start conditions. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:115
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(116): Jaipur\Core\Gameplay\Game->startRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Services\GameService->{closure:Jaipur\Services\GameService::join():102}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(102): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(59): Jaipur\Services\GameService->join('9PQX', 'b006a6801c9a032...', 'Name 2')
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(48): Jaipur\Controllers\GameController->join('9PQX', 'b006a6801c9a032...', 'Name 2')
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:48}('9PQX')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 115
+[15-Dec-2026 12:09:20 UTC] PHP Fatal error:  Uncaught LogicException: Invalid round start conditions. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:115
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(116): Jaipur\Core\Gameplay\Game->startRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Services\GameService->{closure:Jaipur\Services\GameService::join():102}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(102): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(59): Jaipur\Services\GameService->join('9PQX', '82b3c8ca25687c0...', 'Name 2')
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(48): Jaipur\Controllers\GameController->join('9PQX', '82b3c8ca25687c0...', 'Name 2')
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(102): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:48}('9PQX')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 115
+[16-Dec-2026 00:25:30 UTC] PHP Warning:  session_start(): open(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions\sess_3d05e7603fa12d651312bc6bd19f138c, O_RDWR) failed: No such file or directory (2) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:25:30 UTC] PHP Warning:  session_start(): Failed to read session data: files (path: C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:25:32 UTC] PHP Warning:  session_start(): open(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions\sess_3e3fb9c0652747a3e535d6e691f4b7f2, O_RDWR) failed: No such file or directory (2) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:25:32 UTC] PHP Warning:  session_start(): Failed to read session data: files (path: C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:25:32 UTC] PHP Warning:  session_start(): open(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions\sess_e154339ee67f509451c767f910d63ecc, O_RDWR) failed: No such file or directory (2) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:25:32 UTC] PHP Warning:  session_start(): Failed to read session data: files (path: C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:25:33 UTC] PHP Warning:  session_start(): open(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions\sess_06785bc8e63c42dc9089fbd0a22f562e, O_RDWR) failed: No such file or directory (2) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:25:33 UTC] PHP Warning:  session_start(): Failed to read session data: files (path: C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:26:06 UTC] PHP Warning:  session_start(): open(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions\sess_441b81eef58693ce7020f30651b298da, O_RDWR) failed: No such file or directory (2) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:26:06 UTC] PHP Warning:  session_start(): Failed to read session data: files (path: C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:26:07 UTC] PHP Warning:  session_start(): open(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions\sess_00872a6df5eb86dcd1b9d20ca2f8f327, O_RDWR) failed: No such file or directory (2) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:26:07 UTC] PHP Warning:  session_start(): Failed to read session data: files (path: C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:26:08 UTC] PHP Warning:  session_start(): open(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions\sess_869b1ba237e5a18feff4a3f46f037431, O_RDWR) failed: No such file or directory (2) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:26:08 UTC] PHP Warning:  session_start(): Failed to read session data: files (path: C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:26:08 UTC] PHP Warning:  session_start(): open(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions\sess_f7cdd592561c69dd17db53e10805c111, O_RDWR) failed: No such file or directory (2) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:26:08 UTC] PHP Warning:  session_start(): Failed to read session data: files (path: C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:26:09 UTC] PHP Warning:  session_start(): open(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions\sess_ffe2a5c4f8ab3131ff912c199247fa7e, O_RDWR) failed: No such file or directory (2) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:26:09 UTC] PHP Warning:  session_start(): Failed to read session data: files (path: C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:26:37 UTC] PHP Warning:  session_start(): open(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions\sess_87893613172ea740d7ed3215502f427a, O_RDWR) failed: No such file or directory (2) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:26:37 UTC] PHP Warning:  session_start(): Failed to read session data: files (path: C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public../sessions) in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 81
+[16-Dec-2026 00:45:34 UTC] PHP Fatal error:  Uncaught ValueError: 12 is not a valid backing value for enum Jaipur\Core\Config\GameScale in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php:21
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php(21): Jaipur\Core\Config\GameScale::from(12)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(35): Jaipur\Core\Config\Config::fromArray(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(154): Jaipur\Core\Gameplay\Game::load(Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(73): Jaipur\Services\GameService->get('IDWT', '7d44c0d72786e18...')
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(52): Jaipur\Controllers\GameController->get('IDWT', '7d44c0d72786e18...')
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(104): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:52}('IDWT')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php on line 21

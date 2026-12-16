@@ -94,7 +94,8 @@ final class Game {
             'config' => $exportedConfig,
             'round_starting_player_id' => $this->roundStartingPlayerId?->value,
             'round_state' => $this->round?->export(),
-            'status' => $this->status()->value
+            'status' => $this->status()->value,
+            'max_row_tokens' => $this->config->gameScale->maxRowTokens()
         ];
     }
 

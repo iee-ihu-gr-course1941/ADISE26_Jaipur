@@ -23,6 +23,14 @@ enum GameScale: int {
     }
 
 
+    public function maxRowTokens(): int {
+        return max(array_map(
+            fn (TokenType $tokenType): int => count($this->tokenValues($tokenType, TokenPricing::Standard)),
+            TokenType::cases()
+        ));
+    }
+
+
     public function nonRandomCardCopies(): array {
         return match ($this) {
             self::Standard => [
@@ -66,20 +74,20 @@ enum GameScale: int {
     // camel token doesn't get scaled because an alternative texture doesn't exist
     private function goodsTokenValues(TokenType $tokenType): array {
         return match ($this) {
-            self::Reduced => match ($tokenType) {
-                TokenType::Leather => [1, 1, 1, 2, 3, 4],
-                TokenType::Spice, TokenType::Cloth => [2, 2, 3, 3, 5],
-                TokenType::Silver => [5, 5, 5, 5],
-                TokenType::Gold => [5, 5, 6, 6],
-                TokenType::Diamond => [5, 5, 7, 7]
-            },
-
             self::Standard => match ($tokenType) {
                 TokenType::Leather => [1, 1, 1, 1, 1, 1, 2, 3, 4],
                 TokenType::Spice, TokenType::Cloth => [1, 1, 2, 2, 3, 3, 5],
                 TokenType::Silver => [5, 5, 5, 5, 5],
                 TokenType::Gold => [5, 5, 5, 6, 6],
                 TokenType::Diamond => [5, 5, 5, 7, 7]
+            },
+
+            self::Reduced => match ($tokenType) {
+                TokenType::Leather => [1, 1, 1, 2, 3, 4],
+                TokenType::Spice, TokenType::Cloth => [2, 2, 3, 3, 5],
+                TokenType::Silver => [5, 5, 5, 5],
+                TokenType::Gold => [5, 5, 6, 6],
+                TokenType::Diamond => [5, 5, 7, 7]
             },
 
             self::Extended => match ($tokenType) {
@@ -94,16 +102,16 @@ enum GameScale: int {
 
     private function bonusTokenValues(TokenType $tokenType): array {
         return match ($this) {
-            self::Reduced => match ($tokenType) {
-                TokenType::Bonus3 => [1, 2, 2, 2, 3],
-                TokenType::Bonus4 => [4, 5, 5, 6],
-                TokenType::Bonus5 => [8, 9, 10]
-            },
-
             self::Standard => match ($tokenType) {
                 TokenType::Bonus3 => [1, 1, 2, 2, 2, 3, 3],
                 TokenType::Bonus4 => [4, 4, 5, 5, 6, 6],
                 TokenType::Bonus5 => [8, 8, 9, 10, 10]
+            },
+
+            self::Reduced => match ($tokenType) {
+                TokenType::Bonus3 => [1, 2, 2, 2, 3],
+                TokenType::Bonus4 => [4, 5, 5, 6],
+                TokenType::Bonus5 => [8, 9, 10]
             },
 
             self::Extended => match ($tokenType) {

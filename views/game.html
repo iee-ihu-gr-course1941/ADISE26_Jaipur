@@ -5,11 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jaipur</title>
     <link rel="icon" type="image/png" href="images/tokens/seal.png">
+    <link rel="stylesheet" type="text/css" href="css/base.css">
     <link rel="stylesheet" type="text/css" href="css/game.css">
+    <link rel="stylesheet" type="text/css" href="css/bank.css">
 </head>
 <body>
 
-<div id="market-container"></div>
+<main>
+    <div id="bank">
+        <div class="token-row" data-good="diamond"></div>
+        <div class="token-row" data-good="gold"></div>
+        <div class="token-row" data-good="silver"></div>
+
+        <div class="special-row">
+            <div class="token-pile" data-token="camel"></div>
+            <div class="token-pile" data-token="bonus-3"></div>
+            <div class="token-pile" data-token="bonus-4"></div>
+            <div class="token-pile" data-token="bonus-5"></div>
+        </div>
+
+        <div class="token-row" data-good="cloth"></div>
+        <div class="token-row" data-good="spice"></div>
+        <div class="token-row" data-good="leather"></div>
+    </div>
+
+    <div id="table"></div>
+</main>
 
 <script type="module" src="js/main.js"></script>
 </body>
