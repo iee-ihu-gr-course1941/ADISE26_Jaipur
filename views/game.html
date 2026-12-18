@@ -8,30 +8,50 @@
     <link rel="stylesheet" type="text/css" href="css/base.css">
     <link rel="stylesheet" type="text/css" href="css/game.css">
     <link rel="stylesheet" type="text/css" href="css/bank.css">
+    <link rel="stylesheet" type="text/css" href="css/field.css">
 </head>
 <body>
 
 <main>
-    <div id="bank">
-        <div class="token-row" data-good="diamond"></div>
-        <div class="token-row" data-good="gold"></div>
-        <div class="token-row" data-good="silver"></div>
+    <div id="board">
+        <div id="bank">
+            <div class="token-row" data-good="diamond"></div>
+            <div class="token-row" data-good="gold"></div>
+            <div class="token-row" data-good="silver"></div>
 
-        <div class="special-row">
-            <div class="token-pile" data-token="camel"></div>
-            <div class="token-pile" data-token="bonus-3"></div>
-            <div class="token-pile" data-token="bonus-4"></div>
-            <div class="token-pile" data-token="bonus-5"></div>
+            <div class="special-row">
+                <div class="token-pile" data-token="camel"></div>
+                <div class="token-pile" data-token="bonus-3"></div>
+                <div class="token-pile" data-token="bonus-4"></div>
+                <div class="token-pile" data-token="bonus-5"></div>
+            </div>
+
+            <div class="token-row" data-good="cloth"></div>
+            <div class="token-row" data-good="spice"></div>
+            <div class="token-row" data-good="leather"></div>
         </div>
 
-        <div class="token-row" data-good="cloth"></div>
-        <div class="token-row" data-good="spice"></div>
-        <div class="token-row" data-good="leather"></div>
+        <div id="field">
+            <div class="player-area" data-player="1">
+                <div class="hand"></div>
+                <div class="herd"></div>
+            </div>
+
+            <div id="market-deck">
+                <div id="market"></div>
+                <div id="deck"></div>
+            </div>
+
+            <div class="player-area" data-player="2">
+                <div class="hand"></div>
+                <div class="herd"></div>
+            </div>
+        </div>
     </div>
 
-    <div id="table"></div>
+    <div id="action-bar"></div>
 </main>
 
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/game.js"></script>
 </body>
 </html>

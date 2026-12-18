@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Jaipur\Core\Gameplay;
 
+use Jaipur\Core\Components\Card;
 use Jaipur\Core\Config\Config;
 use LogicException;
 
@@ -95,7 +96,8 @@ final class Game {
             'round_starting_player_id' => $this->roundStartingPlayerId?->value,
             'round_state' => $this->round?->export(),
             'status' => $this->status()->value,
-            'max_row_tokens' => $this->config->gameScale->maxRowTokens()
+            'max_row_tokens' => $this->config->gameScale->maxRowTokens(),
+            'max_player_area_cards' => $this->config->handLimit->value + $this->config->gameScale->nonRandomCardCopies()[Card::Camel->value]
         ];
     }
 

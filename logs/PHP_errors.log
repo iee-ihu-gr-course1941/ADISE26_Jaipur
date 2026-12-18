@@ -2147,3 +2147,13 @@ Stack trace:
 [16-Dec-2026 13:46:29 UTC] PHP Warning:  foreach() argument must be of type array|object, int given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 52
 [16-Dec-2026 13:46:29 UTC] PHP Warning:  foreach() argument must be of type array|object, int given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 52
 [16-Dec-2026 13:46:29 UTC] PHP Warning:  foreach() argument must be of type array|object, int given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 52
+[17-Dec-2026 11:32:03 UTC] PHP Fatal error:  Uncaught ValueError: 4 is not a valid backing value for enum Jaipur\Core\Config\HandLimit in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php:24
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php(24): Jaipur\Core\Config\HandLimit::from(4)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(35): Jaipur\Core\Config\Config::fromArray(Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(151): Jaipur\Core\Gameplay\Game::load(Array)
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(71): Jaipur\Services\GameService->get('IDWT', '63f516bdaca865e...')
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(48): Jaipur\Controllers\GameController->get('IDWT', '63f516bdaca865e...')
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(104): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:48}('IDWT')
+#6 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php on line 24
