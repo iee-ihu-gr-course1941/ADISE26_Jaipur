@@ -2,19 +2,10 @@
     justify-content: center;
     padding: 4vmin;
     gap: 2vmin;
-    box-sizing: border-box;
-    container-type: inline-size;
-    --max-row-tokens: initial; /* Set in game.js */
+
     --token-overlap-ratio: 0.6;
     --bonus-token-overlap-ratio: 0.975;
-
-    /*
-    All token images are resized to match those in the row with the most elements (accounting for the given token overlap
-    ratio). The minus 1 part is needed because the first card isn't given a margin left value, padding isn't included because
-    it's uniform, gap isn't included because it's for the column, the first 2 parameters help avoid layout issues
-    */
-    --token-size: min(18cqw, 10svh, calc(100cqw / (var(--max-row-tokens) - var(--token-overlap-ratio) * (var(--max-row-tokens) - 1))));
-
+    --token-size: min(10svh, 3.5svw);
     --token-overlap: calc(var(--token-size) * var(--token-overlap-ratio));
     --bonus-token-overlap: calc(var(--token-size) * var(--bonus-token-overlap-ratio));
 }
@@ -34,7 +25,6 @@
 
 .token-pile {
     display: flex;
-    min-height: 0;
     min-width: 0;
     align-items: center;
 }
@@ -49,6 +39,6 @@
     margin-left: calc(-1 * var(--token-overlap));
 }
 
-.token-pile[data-token^="bonus-"] img:not(:first-of-type) {
+.token-pile[data-type^="bonus-"] img:not(:first-of-type) {
     margin-left: calc(-1 * var(--bonus-token-overlap));
 }

@@ -16,6 +16,7 @@ final class Game {
         public private(set) ?PlayerId $forfeitPlayerId,
         public private(set) readonly Config $config,
         public private(set) ?PlayerId $roundStartingPlayerId,
+        public private(set) int $roundNumber,
         public private(set) ?Round $round
     ) {}
 
@@ -27,6 +28,7 @@ final class Game {
             null,
             Config::fromArray($configData),
             PlayerId::Player1,
+            0,
             null
         );
     }
@@ -47,6 +49,7 @@ final class Game {
             ($state['forfeit_player_id'] !== null) ? PlayerId::from($state['forfeit_player_id']) : null,
             $config,
             ($state['round_starting_player_id'] !== null) ? PlayerId::from($state['round_starting_player_id']) : null,
+            $state['round_number'],
             $round
         );
     }
@@ -94,9 +97,9 @@ final class Game {
             'forfeit_player_id' => $this->forfeitPlayerId?->value,
             'config' => $exportedConfig,
             'round_starting_player_id' => $this->roundStartingPlayerId?->value,
+            'round_number' => $this->roundNumber,
             'round_state' => $this->round?->export(),
             'status' => $this->status()->value,
-            'max_row_tokens' => $this->config->gameScale->maxRowTokens(),
             'max_player_area_cards' => $this->config->handLimit->value + $this->config->gameScale->nonRandomCardCopies()[Card::Camel->value]
         ];
     }
@@ -120,6 +123,7 @@ final class Game {
 
         $this->round = new Round($this->config->wildDeck, $this->config->gameScale, $this->config->tokenPricing, $this->config->marketSize, $this->config->handLimit);
         $this->round->setup($this->roundStartingPlayerId);
+        $this->roundNumber += 1;
     }
 
 

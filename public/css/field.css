@@ -1,40 +1,41 @@
 #field {
-    gap: 3vmin;
+    justify-content: space-between;
+    padding: 4vmin;
+    container-type: size;
 
     /* Set in game.js. In the wild deck variant, because the camel card copies are random, technically this number can be
     exceeded and a vertical overflow can happen. It's very rare though and not that bad visually
     */
     --max-player-area-cards: initial;
-}
 
-.player-area, #market-deck {
-    display: flex;
-    flex: 1 1 calc(100% / 3);
-    min-height: 0;
-    justify-content: space-between;
-    padding: 4vmin;
     --gap: 2vmin;
-    gap: var(--gap);
-    box-sizing: border-box;
-    container-type: size;
     --card-overlap-ratio: 0.45;
     --deck-card-overlap-ratio: 0.995;
 
+    /*
+    All card images are resized to match those in the row with the most elements (accounting for the given card overlap
+    ratio). The minus 2 part is needed because the first cards aren't given a margin left value, the first 2 parameters
+    help avoid layout issues
+    */
     --card-size: min(
-            12cqw,
-            20svh,
-            calc((100cqw - var(--gap)) / (var(--max-player-area-cards) - var(--card-overlap-ratio) * (var(--max-player-area-cards) - 2))),
-            calc(100cqh / (516 / 372)) /* 516 / 372 = card aspect ratio */
+            14svh,
+            10cqw,
+            calc((100cqw - var(--gap)) / (var(--max-player-area-cards) - var(--card-overlap-ratio) * (var(--max-player-area-cards) - 2)))
     );
 
     --card-overlap: calc(var(--card-size) * var(--card-overlap-ratio));
     --deck-card-overlap: calc(var(--card-size) * var(--deck-card-overlap-ratio));
 }
 
+.player-area, #market-deck {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--gap);
+}
+
 .hand, .herd, #market, #deck {
     display: flex;
-    min-height: 0;
-    align-items: center;
+    min-width: 0;
 }
 
 #market {
@@ -47,7 +48,7 @@
 }
 
 #deck img {
-    box-shadow: -1px 0 2px rgba(0, 0, 0, 0.1);
+    box-shadow: -0.175vmin 0 0.375vmin rgba(0, 0, 0, 0.1);
 }
 
 .hand img:not(:first-of-type), .herd img:not(:first-of-type) {

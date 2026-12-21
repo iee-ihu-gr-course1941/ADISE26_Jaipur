@@ -10,6 +10,7 @@ create table if not exists games (
     forfeit_player_id tinyint unsigned,
     config longtext collate utf8mb4_bin not null,
     round_starting_player_id tinyint unsigned default 1,
+    round_number tinyint unsigned not null default 0,
 	round_state longtext collate utf8mb4_bin,
     check (json_valid(`config`)),
 	check (json_valid(`round_state`))

@@ -2157,3 +2157,13 @@ Stack trace:
 #5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(104): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:48}('IDWT')
 #6 {main}
   thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Config\Config.php on line 24
+[19-Dec-2026 23:52:48 UTC] PHP Warning:  Undefined array key "player_1_sid" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 28
+[19-Dec-2026 23:52:48 UTC] PHP Fatal error:  Uncaught TypeError: hash_equals(): Argument #1 ($known_string) must be of type string, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php:28
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(28): hash_equals(Object(SensitiveParameterValue), Object(SensitiveParameterValue))
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(153): Jaipur\Services\GameService->resolvePlayerId(Array, '63f516bdaca865e...')
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(71): Jaipur\Services\GameService->get('IDWT', '63f516bdaca865e...')
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(48): Jaipur\Controllers\GameController->get('IDWT', '63f516bdaca865e...')
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(104): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:48}('IDWT')
+#5 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 28

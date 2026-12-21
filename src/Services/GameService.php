@@ -24,12 +24,12 @@ final readonly class GameService {
 
 
     // Find the player id from the given session id
-    private function resolvePlayerId(array $fetchedState, string $sid): PlayerId {
-        if (hash_equals($fetchedState['player_1_sid'], $sid)) {
+    private function resolvePlayerId(array $state, string $sid): PlayerId {
+        if (hash_equals($state['player_1_sid'], $sid)) {
             return PlayerId::Player1;
         }
 
-        if ($fetchedState['player_2_sid'] !== null && hash_equals($fetchedState['player_2_sid'], $sid)) {
+        if ($state['player_2_sid'] !== null && hash_equals($state['player_2_sid'], $sid)) {
             return PlayerId::Player2;
         }
 
@@ -37,7 +37,6 @@ final readonly class GameService {
     }
 
 
-    // Hide the round state data that the given player isn't allowed to view
     private function sanitize(array $roundState, PlayerId $playerId): array {
         $illegalToView = ($playerId === PlayerId::Spectator) ? [PlayerId::Player1->value, PlayerId::Player2->value] : [$playerId->opponent()->value];
         $bonusTokenTypes = [TokenType::Bonus3->value, TokenType::Bonus4->value, TokenType::Bonus5->value];
@@ -63,6 +62,18 @@ final readonly class GameService {
         }
 
         return $roundState;
+    }
+
+
+    // Attach the current user player id and hide the round state data that they aren't allowed to view
+    private function present(array $state, PlayerId $currentUserPlayerId): array {
+        $state['currentUserPlayerId'] = $currentUserPlayerId->value;
+
+        if ($state['round_state'] !== null) {
+            $state['round_state'] = $this->sanitize($state['round_state'], $currentUserPlayerId);
+        }
+
+        return $state;
     }
 
 
@@ -93,7 +104,7 @@ final readonly class GameService {
             }
         }
 
-        return ['code' => $code, 'state' => $state];
+        return ['code' => $code, 'state' => $this->present($state, PlayerId::Player1)];
     }
 
 
@@ -116,12 +127,13 @@ final readonly class GameService {
             $game = Game::load($fetchedState);
             $game->addPlayer2($player2Name);
             $game->startRound();
-
             $state = $game->export();
+
             $updateData = [
                 'player_2_sid' => $sid,
                 'player_2_name' => $state['player_2_name'],
                 'player_2_seals' => $state['player_2_seals'],
+                'round_number' => $state['round_number'],
                 'round_state' => $state['round_state']
             ];
 
@@ -133,11 +145,7 @@ final readonly class GameService {
             return $state;
         }
 
-        if ($state['round_state'] !== null) {
-            $state['round_state'] = $this->sanitize($state['round_state'], PlayerId::Player2);
-        }
-
-        return $state;
+        return $this->present($state, PlayerId::Player2);
     }
 
 
@@ -151,12 +159,7 @@ final readonly class GameService {
         $game = Game::load($fetchedState);
         $state = $game->export();
 
-        if ($state['round_state'] !== null) {
-            $playerId = $this->resolvePlayerId($fetchedState, $sid);
-            $state['round_state'] = $this->sanitize($state['round_state'], $playerId);
-        }
-
-        return $state;
+        return $this->present($state, $this->resolvePlayerId($fetchedState, $sid));
     }
 
 
@@ -177,7 +180,7 @@ final readonly class GameService {
             }
 
             $playerId = $this->resolvePlayerId($fetchedState, $sid);
-            if ($playerId !== PlayerId::Spectator) {
+            if ($playerId === PlayerId::Spectator) {
                 return GameError::NotAllowed;
             }
 
@@ -202,6 +205,7 @@ final readonly class GameService {
             }
 
             $state = $game->export();
+
             $updateData = [
                 'player_1_seals' => $state['player_1_seals'],
                 'player_2_seals' => $state['player_2_seals'],
@@ -218,12 +222,7 @@ final readonly class GameService {
         }
 
         [$state, $playerId] = $result;
-
-        if ($state['round_state'] !== null) {
-            $state['round_state'] = $this->sanitize($state['round_state'], $playerId);
-        }
-
-        return $state;
+        return $this->present($state, $playerId);
     }
 
     public function take(string $code, string $sid, array $targetCardIndices, array $exchangeCardIds): array|GameError {
@@ -272,6 +271,7 @@ final readonly class GameService {
                 'player_1_seals' => $state['player_1_seals'],
                 'player_2_seals' => $state['player_2_seals'],
                 'round_starting_player_id' => $state['round_starting_player_id'],
+                'round_number' => $state['round_number'],
                 'round_state' => $state['round_state']
             ];
 
@@ -284,14 +284,12 @@ final readonly class GameService {
         }
 
         [$state, $playerId] = $result;
-        $state['round_state'] = $this->sanitize($state['round_state'], $playerId);
-
-        return $state;
+        return $this->present($state, $playerId);
     }
 
 
     public function forfeit(string $code, string $sid): array|GameError {
-        return $this->dao->runInTransaction(function () use ($code, $sid): array|GameError {
+        $result = $this->dao->runInTransaction(function () use ($code, $sid): array|GameError {
             $fetchedState = $this->dao->read($code, true);
 
             if ($fetchedState === null) {
@@ -299,7 +297,7 @@ final readonly class GameService {
             }
 
             $playerId = $this->resolvePlayerId($fetchedState, $sid);
-            if ($playerId !== PlayerId::Spectator) {
+            if ($playerId === PlayerId::Spectator) {
                 return GameError::NotAllowed;
             }
 
@@ -318,8 +316,15 @@ final readonly class GameService {
                 'round_state' => $state['round_state']
             ]);
 
-            return $state;
+            return [$state, $playerId];
         });
+
+        if ($result instanceof GameError) {
+            return $result;
+        }
+
+        [$state, $playerId] = $result;
+        return $this->present($state, $playerId);
     }
 
 

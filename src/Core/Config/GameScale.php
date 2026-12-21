@@ -23,14 +23,6 @@ enum GameScale: int {
     }
 
 
-    public function maxRowTokens(): int {
-        return max(array_map(
-            fn (TokenType $tokenType): int => count($this->tokenValues($tokenType, TokenPricing::Standard)),
-            TokenType::cases()
-        ));
-    }
-
-
     public function nonRandomCardCopies(): array {
         return match ($this) {
             self::Standard => [

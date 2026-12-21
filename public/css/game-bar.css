@@ -1,0 +1,152 @@
+#game-bar {
+    justify-content: space-between;
+    padding-inline: 2vmin;
+    gap: 3vmin;
+    container-type: inline-size;
+
+    background-color: #E5C88F;
+
+    background-image:
+            linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)),
+            url("../images/backgrounds/papyrus.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-top: 0.75vmin solid #D4AF5A;
+    box-shadow:
+            inset 0 0.375vmin 0 #FFF4CC73,
+            inset 0 1.5vmin 1.5vmin rgba(0, 0, 0, 0.4),
+            0 -0.375vmin 1.5vmin rgba(0, 0, 0, 0.6);
+}
+
+/*
+Have to do this because the sum of everything in the game bar exceeds 100vmin. A value of 220vmin doesn't cause layout issues
+in any window size (needs to be updated if the content changes). I don't know of anything better to do
+*/
+#game-bar > * {
+    zoom: min(1, tan(atan2(100cqw, 220vmin)));
+}
+
+.player-data, .action-info-group {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    gap: 3vmin;
+}
+
+.player-data:last-child {
+    direction: rtl;
+}
+
+.player-data:last-child .player-name {
+    text-align: right;
+}
+
+.player-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 3.5vmin;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    unicode-bidi: plaintext; /* Punctuation breaks in the rtl direction without this */
+}
+
+.player-name.active-turn {
+    color: #0B5563;
+}
+
+.player-score {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    align-items: center;
+    align-self: stretch;
+    padding-inline: 3vmin;
+    margin-block: 1.25vmin;
+    border-inline: 0.175vmin solid rgba(0, 0, 0, 0.2);
+}
+
+/* Apply only if the player bonus token row is visible */
+.player-score:has(.player-bonus-tokens .token-image:not([hidden])) {
+    display: grid;
+    grid-template-columns: max-content;
+    justify-items: start;
+    align-content: center;
+    gap: 1.25vmin;
+}
+
+.seal-group {
+    display: flex;
+    flex: 0.25;
+    min-width: 0;
+    justify-content: center;
+    align-items: center;
+    align-self: stretch;
+    padding-inline-end: 3vmin;
+    gap: 1vmin;
+    margin-block: 1.25vmin;
+    border-inline-end: 0.175vmin solid rgba(0, 0, 0, 0.2);
+}
+
+.rupee-group {
+    display: flex;
+    align-items: center;
+    gap: 1vmin;
+}
+
+.player-bonus-tokens {
+    display: flex;
+    gap: 2vmin;
+}
+
+.token-group {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 1vmin;
+}
+
+.button-group {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 1vmin;
+    gap: 3vmin;
+}
+
+.info-group {
+    display: flex;
+    min-width: 0;
+    align-items: baseline;
+    gap: 1vmin;
+    font-size: 2.75vmin;
+}
+
+.rupee-group img, .player-bonus-tokens img, .seal-group img {
+    height: 5vmin;
+    width: auto;
+    object-fit: contain;
+}
+
+.rupee-group span, .player-bonus-tokens span, .seal-group span {
+    font-size: 3vmin;
+    text-box: trim-both cap alphabetic;
+}
+
+.info-group dt, .info-group dd {
+    text-box: trim-both cap alphabetic;
+}
+
+.info-group dt::after {
+    content: ":";
+}
+
+.info-group dd, .info-group {
+    margin: 0;
+}

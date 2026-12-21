@@ -10,7 +10,7 @@ use mysqli;
 final readonly class GameDao {
     private const array VALID_COLUMNS = [
         'code', 'player_1_sid', 'player_1_name', 'player_1_seals', 'player_2_sid', 'player_2_name', 'player_2_seals', 'forfeit_player_id',
-        'config', 'round_starting_player_id', 'round_state'
+        'config', 'round_starting_player_id', 'round_number', 'round_state'
     ];
 
     private const array JSON_COLUMNS = ['config', 'round_state'];

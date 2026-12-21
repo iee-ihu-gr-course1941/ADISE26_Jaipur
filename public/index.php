@@ -28,7 +28,7 @@ $routes = [
     '#^/jaipur/games\z#' => [
         'POST' => fn() => new GameController()->create(
             session_id(),
-            'Name 1',
+            'Player 1',
             [
                 'wildDeck' => false,
                 'gameScale' => 0,
@@ -41,7 +41,7 @@ $routes = [
     ],
 
     '#^/jaipur/games/([A-Za-z0-9]+)/join\z#' => [
-        'POST' => fn(string $code) => new GameController()->join($code, session_id(), 'Name 2')
+        'POST' => fn(string $code) => new GameController()->join($code, session_id(), 'Player 2')
     ],
 
     '#^/jaipur/games/([A-Za-z0-9]+)\z#' => [
@@ -49,11 +49,11 @@ $routes = [
     ],
 
     '#^/jaipur/games/([A-Za-z0-9]+)/take\z#' => [
-        'POST' => fn(string $code) => new GameController()->take($code, session_id(), [4], [])
+        'POST' => fn(string $code) => new GameController()->take($code, session_id(), [3], [])
     ],
 
     '#^/jaipur/games/([A-Za-z0-9]+)/sell\z#' => [
-        'POST' => fn(string $code) => new GameController()->sell($code, session_id(), [0])
+        'POST' => fn(string $code) => new GameController()->sell($code, session_id(), [1, 1, 1, 1])
     ],
 
     '#^/jaipur/games/([A-Za-z0-9]+)/new-round\z#' => [
