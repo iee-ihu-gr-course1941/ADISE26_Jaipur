@@ -1,6 +1,6 @@
 #field {
     justify-content: space-between;
-    padding: 4vmin;
+    padding: 4vmin 4vmin 5vmin 4vmin;
     container-type: size;
 
     /* Set in game.js. In the wild deck variant, because the camel card copies are random, technically this number can be

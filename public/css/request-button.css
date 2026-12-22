@@ -1,4 +1,4 @@
-.action-button {
+.request-button {
     flex: 1;
     padding: 1.25vmin 0.75vmin 0.75vmin 0.75vmin;
 
@@ -15,13 +15,24 @@
     cursor: pointer;
 }
 
-.action-button:hover {
+.request-button:hover:not(:disabled) {
     background-color: #9B1C1C;
 }
 
-.action-button:active {
+.request-button:active:not(:disabled) {
     transform: translateY(0.8vmin);
     box-shadow:
             0 0.2vmin 0 #4A0A0A,
             0 0.4vmin 0.55vmin rgba(0, 0, 0, 0.6);
+}
+
+.request-button:disabled {
+    cursor: default;
+    background-color: #4E2A2A;
+    border-color: #8A7A55;
+    color: #B8B29A;
+    transform: translateY(0.4vmin);
+    box-shadow:
+            0 0.6vmin 0 #2E1616,
+            0 1.1vmin 1.1vmin rgba(0, 0, 0, 0.6);
 }

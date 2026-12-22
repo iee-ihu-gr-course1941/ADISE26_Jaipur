@@ -8,7 +8,7 @@
 
     background-image:
             linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)),
-            url("../images/backgrounds/papyrus.jpg");
+            url("../../images/backgrounds/papyrus.jpg");
 
     background-size: cover;
     background-position: center;
@@ -35,6 +35,14 @@ in any window size (needs to be updated if the content changes). I don't know of
     min-width: 0;
     align-items: center;
     gap: 3vmin;
+}
+
+.action-info-group:has(.button-group[hidden]) {
+    justify-content: space-evenly;
+
+    .info-group {
+        font-size: 3.25vmin;
+    }
 }
 
 .player-data:last-child {
@@ -118,6 +126,10 @@ in any window size (needs to be updated if the content changes). I don't know of
     min-width: 0;
     padding-bottom: 1vmin;
     gap: 3vmin;
+}
+
+.button-group[hidden]  {
+    display: none;
 }
 
 .info-group {

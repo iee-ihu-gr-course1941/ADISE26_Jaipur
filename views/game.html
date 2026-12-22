@@ -6,13 +6,15 @@
     <title>Jaipur</title>
     <link rel="icon" type="image/png" href="images/tokens/seal.png">
     <link rel="stylesheet" type="text/css" href="css/base.css">
-    <link rel="stylesheet" type="text/css" href="css/game.css">
-    <link rel="stylesheet" type="text/css" href="css/bank.css">
-    <link rel="stylesheet" type="text/css" href="css/field.css">
-    <link rel="stylesheet" type="text/css" href="css/game-bar.css">
-    <link rel="stylesheet" type="text/css" href="css/action-button.css">
+    <link rel="stylesheet" type="text/css" href="css/request-button.css">
+    <link rel="stylesheet" type="text/css" href="css/game/game.css">
+    <link rel="stylesheet" type="text/css" href="css/game/bank.css">
+    <link rel="stylesheet" type="text/css" href="css/game/field.css">
+    <link rel="stylesheet" type="text/css" href="css/game/game-bar.css">
 </head>
 <body>
+
+<div id="start-screen">Tap anywhere to start...</div>
 
 <main>
     <div id="board">
@@ -92,8 +94,8 @@
             </dl>
 
             <div class="button-group">
-                <button type="button" class="action-button" data-type="take">Take</button>
-                <button type="button" class="action-button" data-type="sell">Sell</button>
+                <button type="button" class="request-button" data-type="take">Take</button>
+                <button type="button" class="request-button" data-type="sell">Sell</button>
             </div>
 
             <dl class="info-group" data-type="deckSize">
@@ -137,7 +139,8 @@
     </div>
 </main>
 
+<script src="js/startScreen.js" defer></script>
 <script src="js/loader.js" defer></script>
-<script type="module" src="js/game.js"></script>
+<script type="module" src="js/game/game.js"></script>
 </body>
 </html>

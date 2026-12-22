@@ -53,7 +53,7 @@ $routes = [
     ],
 
     '#^/jaipur/games/([A-Za-z0-9]+)/sell\z#' => [
-        'POST' => fn(string $code) => new GameController()->sell($code, session_id(), [1, 1, 1, 1])
+        'POST' => fn(string $code) => new GameController()->sell($code, session_id(), [2, 2, 2])
     ],
 
     '#^/jaipur/games/([A-Za-z0-9]+)/new-round\z#' => [
