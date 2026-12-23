@@ -188,6 +188,12 @@ final class Round {
             $targetCards[] = $this->market->cards[$targetCardIndex];
         }
 
+        // If all the available camel cards aren't selected
+        $selectedCamelCardsCount = count(array_keys($targetCards, Card::Camel, true));
+        if ($selectedCamelCardsCount > 0 && $selectedCamelCardsCount !== count(array_keys($this->market->cards, Card::Camel, true))) {
+            return RoundActionReturn::InvalidInput;
+        }
+
         $onlyGoods = true;
         $onlyCamels = true;
         foreach ($targetCards as $targetCard) {
@@ -201,11 +207,6 @@ final class Round {
         }
 
         if ($onlyCamels) {
-            // If not all the available camel cards are selected
-            if (count($targetCardIndices) !== count(array_keys($this->market->cards, Card::Camel, true))) {
-                return RoundActionReturn::InvalidInput;
-            }
-
             if (count($exchangeCards) !== 0) {
                 return RoundActionReturn::ExchangeNotAllowed;
             }
@@ -236,9 +237,9 @@ final class Round {
             }
         }
 
-        // If the target cards don't include only goods or camels
+        // If the target cards include both goods and camels
         else {
-            return RoundActionReturn::InvalidInput;
+            return RoundActionReturn::MixedMarketSelection;
         }
 
         // Null because the actual return value has not been determined yet

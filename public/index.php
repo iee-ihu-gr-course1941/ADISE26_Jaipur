@@ -11,6 +11,8 @@ require '../vendor/autoload.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$rawBody = file_get_contents('php://input');
+$body = json_decode($rawBody, true);
 
 if (!is_string($path)) {
     http_response_code(400);
@@ -21,11 +23,7 @@ if (!is_string($path)) {
 // routes. All paths must use regex for compatibility, the path parts that will be utilized are in capturing groups. Function
 // arguments are validated in the corresponding controller
 $routes = [
-    '#^/jaipur/\z#' => [
-        'GET' => fn() => readfile('../views/game.html')
-    ],
-
-    '#^/jaipur/games\z#' => [
+    '#^/jaipur/api/games\z#' => [
         'POST' => fn() => new GameController()->create(
             session_id(),
             'Player 1',
@@ -40,31 +38,35 @@ $routes = [
         )
     ],
 
-    '#^/jaipur/games/([A-Za-z0-9]+)/join\z#' => [
+    '#^/jaipur/games/([A-Za-z0-9]+)/play\z#' => [
+        'GET' => fn() => readfile('../views/game.html')
+    ],
+
+    '#^/jaipur/api/games/([A-Za-z0-9]+)/join\z#' => [
         'POST' => fn(string $code) => new GameController()->join($code, session_id(), 'Player 2')
     ],
 
-    '#^/jaipur/games/([A-Za-z0-9]+)\z#' => [
+    '#^/jaipur/api/games/([A-Za-z0-9]+)\z#' => [
         'GET' => fn(string $code) => new GameController()->get($code, session_id())
     ],
 
-    '#^/jaipur/games/([A-Za-z0-9]+)/take\z#' => [
-        'POST' => fn(string $code) => new GameController()->take($code, session_id(), [3], [])
+    '#^/jaipur/api/games/([A-Za-z0-9]+)/take\z#' => [
+        'POST' => fn(string $code) => new GameController()->take($code, session_id(), $body['marketCardIndexes'], $body['playerAreaCardIds'])
     ],
 
-    '#^/jaipur/games/([A-Za-z0-9]+)/sell\z#' => [
-        'POST' => fn(string $code) => new GameController()->sell($code, session_id(), [2, 2, 2])
+    '#^/jaipur/api/games/([A-Za-z0-9]+)/sell\z#' => [
+        'POST' => fn(string $code) => new GameController()->sell($code, session_id(), $body['playerAreaCardIds'])
     ],
 
-    '#^/jaipur/games/([A-Za-z0-9]+)/new-round\z#' => [
+    '#^/jaipur/api/games/([A-Za-z0-9]+)/new-round\z#' => [
         'POST' => fn(string $code) => new GameController()->newRound($code, session_id())
     ],
 
-    '#^/jaipur/games/([A-Za-z0-9]+)/forfeit\z#' => [
+    '#^/jaipur/api/games/([A-Za-z0-9]+)/forfeit\z#' => [
         'POST' => fn(string $code) => new GameController()->forfeit($code, session_id())
     ],
 
-    '#^/jaipur/games/([A-Za-z0-9]+)/scores\z#' => [
+    '#^/jaipur/api/games/([A-Za-z0-9]+)/scores\z#' => [
         'GET' => fn(string $code) => new GameController()->score($code)
     ]
 ];

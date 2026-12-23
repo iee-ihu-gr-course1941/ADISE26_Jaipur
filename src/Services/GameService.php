@@ -192,6 +192,10 @@ final readonly class GameService {
 
             $roundActionReturn = $action($game->round, $cards, $playerId);
 
+            if ($roundActionReturn === RoundActionReturn::InvalidInput) {
+                return GameError::InvalidInput;
+            }
+
             if ($roundActionReturn === RoundActionReturn::TurnViolation) {
                 return GameError::NotAllowed;
             }

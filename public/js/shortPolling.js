@@ -6,7 +6,7 @@ export async function shortPolling(gameCode) {
 
     while (true) {
         try {
-            const response = await request(`/jaipur/games/${gameCode}`, {
+            const response = await request(`/jaipur/api/games/${gameCode}`, {
                 method: 'GET',
                 headers: { 'Accept': 'application/json' }
             });
@@ -26,6 +26,6 @@ export async function shortPolling(gameCode) {
             console.error(error);
         }
 
-        await new Promise(resolve => setTimeout(resolve, 1000));
+        await new Promise(resolve => setTimeout(resolve, 500));
     }
 }

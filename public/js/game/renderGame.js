@@ -53,14 +53,21 @@ export function renderPlayerArea(playerId, currentUserPlayerId, playerAreaData, 
     const camelElements = [];
 
     if (playerId === String(currentUserPlayerId)) {  // If this player area belongs to the current user
-        const cardIndices = playerAreaData['hand'];
+        const cardIds = playerAreaData['hand'];
         const herdSize = playerAreaData['herd'];
 
-        for (const cardIndex of cardIndices) {
-            const cardName = COMPONENT_NAMES[cardIndex];
+        for (const cardId of cardIds) {
+            const cardName = COMPONENT_NAMES[cardId];
             const cardImage = document.createElement('img');
             cardImage.src = `images/cards/${cardName}.png`;
             cardImage.alt = cardName;
+            cardImage.classList.add('clickable-card');
+            cardImage.dataset.cardId = cardId;
+
+            cardImage.addEventListener('click', () => {
+                cardImage.classList.toggle('clicked-card');
+            });
+
             cardElements.push(cardImage);
         }
 
@@ -68,6 +75,13 @@ export function renderPlayerArea(playerId, currentUserPlayerId, playerAreaData, 
             const camelImage = document.createElement('img');
             camelImage.src = `images/cards/camel.png`;
             camelImage.alt = 'camel';
+            camelImage.classList.add('clickable-card');
+            camelImage.dataset.cardId = "6";
+
+            camelImage.addEventListener('click', () => {
+                camelImage.classList.toggle('clicked-card');
+            });
+
             camelElements.push(camelImage);
         }
     }
@@ -93,15 +107,33 @@ export function renderPlayerArea(playerId, currentUserPlayerId, playerAreaData, 
 }
 
 
-export function renderMarket(cardIndices) {
+export function renderMarket(cardIds) {
     const market = document.getElementById('market');
     const cardElements = [];
 
-    for (const cardIndex of cardIndices) {
-        const cardName = COMPONENT_NAMES[cardIndex];
+    for (const [marketIndex, cardId] of cardIds.entries()) {
+        const cardName = COMPONENT_NAMES[cardId];
         const cardImage = document.createElement('img');
         cardImage.src = `images/cards/${cardName}.png`;
         cardImage.alt = cardName;
+        cardImage.classList.add('clickable-card');
+        cardImage.dataset.marketIndex = marketIndex;
+        cardImage.dataset.cardId = cardId;
+
+        cardImage.addEventListener('click', () => {
+            // If one camel card is selected, select them all
+            if (cardName === 'camel') {
+                const shouldSelect = !cardImage.classList.contains('clicked-card');
+                for (const camel of market.querySelectorAll('[data-card-id="6"]')) {
+                    camel.classList.toggle('clicked-card', shouldSelect);
+                }
+            }
+
+            else {
+                cardImage.classList.toggle('clicked-card');
+            }
+        });
+
         cardElements.push(cardImage);
     }
 
@@ -170,7 +202,7 @@ export function renderActionBar(playerId, currentUserPlayerId, playerNameString,
     const buttonGroup = actionBar.querySelector('.button-group');
 
     if (currentUserPlayerId === 0) {
-       buttonGroup.hidden = true;
+        buttonGroup.hidden = true;
     }
 
     const takeButton = buttonGroup.querySelector('.request-button[data-type="take"]');

@@ -12,6 +12,7 @@ enum RoundActionReturn {
     case ExchangeCountMismatch;
     case SameGoodExchange;
     case HandLimitExceeded;
+    case MixedMarketSelection;
     case MultipleGoodsSale;
     case CamelSaleNotAllowed;
     case InvalidSaleQuantity;

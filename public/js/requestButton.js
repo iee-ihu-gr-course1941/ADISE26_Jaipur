@@ -1,14 +1,8 @@
 import { request } from './request.js';
 import { shake } from './animations.js';
 
-export async function handleRequestButtonClick(requestButton, url, options) {
+export function triggerRequestButtonError(requestButton) {
     requestButton.disabled = true;
-    const response = await request(url, options);
-
-    if (response !== null) {
-        requestButton.disabled = false;
-        return;
-    }
 
     const errorSound = new Audio('sounds/error.wav');
     errorSound.volume = 0.5;
@@ -20,4 +14,16 @@ export async function handleRequestButtonClick(requestButton, url, options) {
     setTimeout(function () {
         requestButton.disabled = false;
     }, duration);
+}
+
+export async function handleRequestButtonClick(requestButton, url, options) {
+    requestButton.disabled = true;
+    const response = await request(url, options);
+
+    if (response !== null) {
+        requestButton.disabled = false;
+        return;
+    }
+
+    triggerRequestButtonError(requestButton);
 }
