@@ -1,5 +1,6 @@
 import { request } from './request.js';
-import { render } from './game/renderGame.js';
+import { render } from '../game/render-game.js';
+import { showRoundEnd } from '../game/round-game-end.js';
 
 export async function shortPolling(gameCode) {
     let previousGameText = '';
@@ -15,7 +16,9 @@ export async function shortPolling(gameCode) {
                 const gameText = await response.text();
 
                 if (previousGameText !== gameText) {
-                    render(JSON.parse(gameText));
+                    const game = JSON.parse(gameText);
+                    render(game);
+                    showRoundEnd(game);
                     previousGameText = gameText;
                 }
             }

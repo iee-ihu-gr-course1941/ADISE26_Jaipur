@@ -24,6 +24,7 @@ final class Round {
     private array $playerAreas;
     public private(set) PlayerId $turnPlayerId;
     public private(set) RoundStatus $status = RoundStatus::InProgress;
+    public private(set) ?int $lastEarnedBonusTokenValue = null;
 
     public function __construct(private readonly bool $wildDeck, private readonly GameScale $gameScale, private readonly TokenPricing $tokenPricing, private readonly MarketSize $marketSize, private readonly HandLimit $handLimit) {
         $this->deck = new Deck($this->wildDeck, $this->gameScale, $this->marketSize);
@@ -341,18 +342,19 @@ final class Round {
         $tokenType = TokenType::from($saleCards[0]->value);
         foreach ($saleCards as $saleCard) {
             $playerArea->removeCard($saleCard);
-            $tokenRewarded = $this->bank->takeToken($tokenType);
+            $tokenEarned = $this->bank->takeToken($tokenType);
 
-            if ($tokenRewarded !== null) {
-                $playerArea->addToken($tokenRewarded);
+            if ($tokenEarned !== null) {
+                $playerArea->addToken($tokenEarned);
             }
         }
 
         $bonusTokenType = TokenType::bonusForSaleCount(count($saleCards));
-        $bonusTokenRewarded = ($bonusTokenType !== null) ? $this->bank->takeToken($bonusTokenType) : null;
+        $bonusTokenEarned = ($bonusTokenType !== null) ? $this->bank->takeToken($bonusTokenType) : null;
+        $this->lastEarnedBonusTokenValue = $bonusTokenEarned?->value;
 
-        if ($bonusTokenRewarded !== null) {
-            $playerArea->addToken($bonusTokenRewarded);
+        if ($bonusTokenEarned !== null) {
+            $playerArea->addToken($bonusTokenEarned);
         }
 
         if ($this->bank->countDepletedGoodsTokens() === 3) {

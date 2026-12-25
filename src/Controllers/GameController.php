@@ -29,11 +29,9 @@ final readonly class GameController {
     }
 
 
-    private function respond(array $payload, int $statusCode): void {
-        $error = array_find($payload, fn(mixed $value) => $value instanceof GameError);
-
-        if ($error instanceof GameError) {
-            $this->assignHttpStatusCode($error);
+    private function respond(array|GameError $payload, int $statusCode): void {
+        if ($payload instanceof GameError) {
+            $this->assignHttpStatusCode($payload);
             return;
         }
 
@@ -50,8 +48,7 @@ final readonly class GameController {
             return;
         }
 
-        $state = $this->service->create($sid, $player1Name, $config);
-        $this->respond(['state' => $state], 201);
+        $this->respond($this->service->create($sid, $player1Name, $config), 201);
     }
 
 
@@ -62,14 +59,12 @@ final readonly class GameController {
             return;
         }
 
-        $state = $this->service->join($code, $sid, $player2Name);
-        $this->respond(['state' => $state], 200);
+        $this->respond($this->service->join($code, $sid, $player2Name), 200);
     }
 
 
     public function get(string $code, string $sid): void {
-        $state = $this->service->get($code, $sid);
-        $this->respond(['state' => $state], 200);
+        $this->respond( $this->service->get($code, $sid), 200);
     }
 
 
@@ -84,8 +79,7 @@ final readonly class GameController {
             return;
         }
 
-        $state = $this->service->take($code, $sid, $targetCardIndices, $exchangeCardIds);
-        $this->respond(['state' => $state], 200);
+        $this->respond( $this->service->take($code, $sid, $targetCardIndices, $exchangeCardIds), 200);
     }
 
 
@@ -95,25 +89,21 @@ final readonly class GameController {
             return;
         }
 
-        $state = $this->service->sell($code, $sid, $saleCardIds);
-        $this->respond(['state' => $state], 200);
+        $this->respond($this->service->sell($code, $sid, $saleCardIds), 200);
     }
 
 
     public function newRound(string $code, string $sid): void {
-        $state = $this->service->newRound($code, $sid);
-        $this->respond(['state' => $state], 200);
+        $this->respond($this->service->newRound($code, $sid), 200);
     }
 
 
     public function forfeit(string $code, string $sid): void {
-        $state = $this->service->forfeit($code, $sid);
-        $this->respond(['state' => $state], 200);
+        $this->respond($this->service->forfeit($code, $sid), 200);
     }
 
 
     public function score(string $code): void {
-        $score = $this->service->score($code);
-        $this->respond(['score' => $score], 200);
+        $this->respond($this->service->score($code), 200);
     }
 }

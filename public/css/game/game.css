@@ -28,3 +28,7 @@ main {
     flex: 1;
     min-width: 0;
 }
+
+.special-row {
+    position: relative;
+}

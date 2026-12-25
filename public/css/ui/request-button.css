@@ -36,3 +36,15 @@
             0 0.6vmin 0 #2E1616,
             0 1.1vmin 1.1vmin rgba(0, 0, 0, 0.6);
 }
+
+@keyframes shake {
+    0%, 100% { translate: 0; }
+    10%, 90% { translate: -1px; }
+    20%, 80% { translate: 2px; }
+    30%, 50%, 70% { translate: -4px; }
+    40%, 60% { translate: 4px; }
+}
+
+.shake {
+    animation: shake 1s cubic-bezier(.36, .07, .19, .97);
+}

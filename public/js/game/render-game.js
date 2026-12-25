@@ -25,7 +25,7 @@ export function renderBank(tokenValues) {
 
         // Handle the special token row, only the count of bonus tokens is known, not their values
         else {
-            const tokenCount = (tokenName === 'camel') ? tokenTypeValues.length : tokenTypeValues;
+            const tokenCount = Array.isArray(tokenTypeValues) ? tokenTypeValues.length : tokenTypeValues;
             const specialTokenTypeElements = [];
             const tokenPile = bank.querySelector(`.special-row .token-pile[data-type="${tokenName}"]`);
 
@@ -42,7 +42,7 @@ export function renderBank(tokenValues) {
 }
 
 
-export function renderPlayerArea(playerId, currentUserPlayerId, playerAreaData, maxPlayerAreaCards) {
+export function renderPlayerArea(playerId, currentUserPlayerId, playerAreaData, maxPlayerAreaCards, isRoundInProgress) {
     const field = document.getElementById('field');
     field.style.setProperty('--max-player-area-cards', String(maxPlayerAreaCards));
     const playerArea = field.querySelector(`.player-area[data-id="${playerId}"]`);
@@ -52,49 +52,52 @@ export function renderPlayerArea(playerId, currentUserPlayerId, playerAreaData, 
     const cardElements = [];
     const camelElements = [];
 
-    if (playerId === String(currentUserPlayerId)) {  // If this player area belongs to the current user
-        const cardIds = playerAreaData['hand'];
-        const herdSize = playerAreaData['herd'];
+    if (Array.isArray(playerAreaData.hand)) {
+        const canClickCards = playerId === String(currentUserPlayerId) && isRoundInProgress;
 
-        for (const cardId of cardIds) {
+        for (const cardId of playerAreaData.hand) {
             const cardName = COMPONENT_NAMES[cardId];
             const cardImage = document.createElement('img');
             cardImage.src = `images/cards/${cardName}.png`;
             cardImage.alt = cardName;
-            cardImage.classList.add('clickable-card');
-            cardImage.dataset.cardId = cardId;
 
-            cardImage.addEventListener('click', () => {
-                cardImage.classList.toggle('clicked-card');
-            });
+            if (canClickCards) {
+                cardImage.classList.add('clickable-card');
+                cardImage.dataset.cardId = cardId;
+                cardImage.addEventListener('click', () => {
+                    cardImage.classList.toggle('clicked-card');
+                });
+            }
 
             cardElements.push(cardImage);
         }
 
-        for (let i = 0; i < herdSize; i += 1) {
+        for (let i = 0; i < playerAreaData.herd; i += 1) {
             const camelImage = document.createElement('img');
-            camelImage.src = `images/cards/camel.png`;
+            camelImage.src = 'images/cards/camel.png';
             camelImage.alt = 'camel';
-            camelImage.classList.add('clickable-card');
-            camelImage.dataset.cardId = "6";
 
-            camelImage.addEventListener('click', () => {
-                camelImage.classList.toggle('clicked-card');
-            });
+            if (canClickCards) {
+                camelImage.classList.add('clickable-card');
+                camelImage.dataset.cardId = '6';
+                camelImage.addEventListener('click', () => {
+                    camelImage.classList.toggle('clicked-card');
+                });
+            }
 
             camelElements.push(camelImage);
         }
     }
 
     else {
-        for (let i = 0; i < playerAreaData['handSize']; i += 1) {
+        for (let i = 0; i < playerAreaData.handSize; i += 1) {
             const cardImage = document.createElement('img');
             cardImage.src = 'images/cards/back.png';
             cardImage.alt = 'back';
             cardElements.push(cardImage);
         }
 
-        if (playerAreaData['herdNonZero']) {
+        if (playerAreaData.herdNonZero) {
             const cardImage = document.createElement('img');
             cardImage.src = 'images/cards/camel.png';
             cardImage.alt = 'camel';
@@ -107,7 +110,7 @@ export function renderPlayerArea(playerId, currentUserPlayerId, playerAreaData, 
 }
 
 
-export function renderMarket(cardIds) {
+export function renderMarket(cardIds, canClickCards) {
     const market = document.getElementById('market');
     const cardElements = [];
 
@@ -116,23 +119,26 @@ export function renderMarket(cardIds) {
         const cardImage = document.createElement('img');
         cardImage.src = `images/cards/${cardName}.png`;
         cardImage.alt = cardName;
-        cardImage.classList.add('clickable-card');
-        cardImage.dataset.marketIndex = marketIndex;
-        cardImage.dataset.cardId = cardId;
 
-        cardImage.addEventListener('click', () => {
-            // If one camel card is selected, select them all
-            if (cardName === 'camel') {
-                const shouldSelect = !cardImage.classList.contains('clicked-card');
-                for (const camel of market.querySelectorAll('[data-card-id="6"]')) {
-                    camel.classList.toggle('clicked-card', shouldSelect);
+        if (canClickCards) {
+            cardImage.classList.add('clickable-card');
+            cardImage.dataset.marketIndex = marketIndex;
+            cardImage.dataset.cardId = cardId;
+
+            cardImage.addEventListener('click', () => {
+                // If one camel card is selected, select them all
+                if (cardName === 'camel') {
+                    const shouldSelect = !cardImage.classList.contains('clicked-card');
+                    for (const camel of market.querySelectorAll('[data-card-id="6"]')) {
+                        camel.classList.toggle('clicked-card', shouldSelect);
+                    }
                 }
-            }
 
-            else {
-                cardImage.classList.toggle('clicked-card');
-            }
-        });
+                else {
+                    cardImage.classList.toggle('clicked-card');
+                }
+            });
+        }
 
         cardElements.push(cardImage);
     }
@@ -156,7 +162,7 @@ export function renderDeck(deckSize) {
 }
 
 
-export function renderActionBar(playerId, currentUserPlayerId, playerNameString, playerTokens, playerSeals, roundNumber, deckSize, turnPlayerId) {
+export function renderActionBar(playerId, currentUserPlayerId, playerNameString, playerAreaData, playerSeals, roundNumber, deckSize, bestOf, turnPlayerId, isRoundInProgress) {
     const actionBar = document.getElementById('game-bar');
     const playerInfo = actionBar.querySelector(`.player-data[data-id="${playerId}"]`);
     playerInfo.querySelector('.player-name').textContent = (playerNameString) ? playerNameString : 'Player ' + playerId;
@@ -164,37 +170,29 @@ export function renderActionBar(playerId, currentUserPlayerId, playerNameString,
     // All normal tokens contribute to the score. Bonus tokens only contribute to their owner's score, the other users just
     // see the count
     let tempPlayerScore = 0;
-    let bonusTokenCounts = [0, 0, 0];
-    for (const playerToken of playerTokens) {
-        if (!BONUS_TOKENS.includes(COMPONENT_NAMES[playerToken.type])) {
-            tempPlayerScore += playerToken.value;
+    const bonusTokenCounts = [0, 0, 0];
+    for (const playerToken of playerAreaData.tokens) {
+        if (playerToken.value === null) {
+            bonusTokenCounts[BONUS_TOKENS.indexOf(COMPONENT_NAMES[playerToken.type])] += 1;
         }
 
         else {
-            if (playerToken.value === null) {
-                bonusTokenCounts[BONUS_TOKENS.indexOf(COMPONENT_NAMES[playerToken.type])] += 1;
-            }
-
-            else {
-                tempPlayerScore += playerToken.value;
-            }
+            tempPlayerScore += playerToken.value;
         }
     }
 
     const playerScore = playerInfo.querySelector('.player-score');
     playerScore.querySelector('.rupee-group .rupee-count').textContent = String(tempPlayerScore);
 
-    // Show the player bonus token row to everyone except its owner
-    if (playerId !== String(currentUserPlayerId)) {
-        playerScore.querySelector(`.player-bonus-tokens .token-group[data-type="3"] .token-image`).hidden = false;
-        playerScore.querySelector(`.player-bonus-tokens .token-group[data-type="4"] .token-image`).hidden = false;
-        playerScore.querySelector(`.player-bonus-tokens .token-group[data-type="5"] .token-image`).hidden = false;
-        playerScore.querySelector(`.player-bonus-tokens .token-group[data-type="3"] .token-count`).textContent = String(bonusTokenCounts[0]);
-        playerScore.querySelector(`.player-bonus-tokens .token-group[data-type="4"] .token-count`).textContent = String(bonusTokenCounts[1]);
-        playerScore.querySelector(`.player-bonus-tokens .token-group[data-type="5"] .token-count`).textContent = String(bonusTokenCounts[2]);
+    // If the round has not ended, show the player bonus token row to everyone except its owner
+    const showBonusTokenRow = !Array.isArray(playerAreaData.hand);
+    for (const [index, bonusType] of [3, 4, 5].entries()) {
+        const tokenGroup = playerScore.querySelector(`.player-bonus-tokens .token-group[data-type="${bonusType}"]`);
+        tokenGroup.querySelector('.token-image').hidden = !showBonusTokenRow;
+        tokenGroup.querySelector('.token-count').textContent = showBonusTokenRow ? String(bonusTokenCounts[index]) : '';
     }
 
-    playerInfo.querySelector('.seal-group .seal-count').textContent = String(playerSeals);
+    playerInfo.querySelector('.seal-group .seal-count').textContent = String(playerSeals) + '/' + Math.ceil(bestOf / 2);
 
     actionBar.querySelector('.info-group[data-type="roundNumber"] dd').textContent = roundNumber;
     actionBar.querySelector('.info-group[data-type="deckSize"] dd').textContent = deckSize;
@@ -207,8 +205,8 @@ export function renderActionBar(playerId, currentUserPlayerId, playerNameString,
 
     const takeButton = buttonGroup.querySelector('.request-button[data-type="take"]');
     const sellButton = buttonGroup.querySelector('.request-button[data-type="sell"]');
-    takeButton.disabled = currentUserPlayerId !== turnPlayerId;
-    sellButton.disabled = currentUserPlayerId !== turnPlayerId;
+    takeButton.disabled = currentUserPlayerId !== turnPlayerId || !isRoundInProgress;
+    sellButton.disabled = currentUserPlayerId !== turnPlayerId || !isRoundInProgress;
 }
 
 
@@ -243,13 +241,18 @@ export function applyTurn(turnPlayerId) {
 
 
 export function render(game) {
-    renderBank(game.state.round_state.bank);
-    renderPlayerArea('1', game.state.currentUserPlayerId, game.state.round_state.playerAreas['1'],game.state.max_player_area_cards);
-    renderPlayerArea('2', game.state.currentUserPlayerId, game.state.round_state.playerAreas['2'], game.state.max_player_area_cards);
-    renderMarket(game.state.round_state.market);
-    renderDeck(game.state.round_state.deckSize);
-    renderActionBar('1', game.state.currentUserPlayerId, game.state.player_1_name, game.state.round_state.playerAreas['1'].tokens, game.state.player_1_seals, game.state.round_number, game.state.round_state.deckSize, game.state.round_state.turnPlayerId);
-    renderActionBar('2', game.state.currentUserPlayerId, game.state.player_2_name, game.state.round_state.playerAreas['2'].tokens, game.state.player_2_seals, game.state.round_number, game.state.round_state.deckSize, game.state.round_state.turnPlayerId);
+    const roundState = game.state.round_state;
+    const isRoundInProgress = roundState.status === 0;
+    const deckSize = roundState.deckSize ?? roundState.deck.length; // At the end of a round, the full deck is given but only the length will be used
+    const canClickMarketCards = game.state.currentUserPlayerId !== 0 && isRoundInProgress;
+
+    renderBank(roundState.bank);
+    renderPlayerArea('1', game.state.currentUserPlayerId, roundState.playerAreas['1'], game.state.max_player_area_cards, isRoundInProgress);
+    renderPlayerArea('2', game.state.currentUserPlayerId, roundState.playerAreas['2'], game.state.max_player_area_cards, isRoundInProgress);
+    renderMarket(roundState.market, canClickMarketCards);
+    renderDeck(deckSize);
+    renderActionBar('1', game.state.currentUserPlayerId, game.state.player_1_name, roundState.playerAreas['1'], game.state.player_1_seals, game.state.round_number, deckSize, game.state.config.bestOf, roundState.turnPlayerId, isRoundInProgress);
+    renderActionBar('2', game.state.currentUserPlayerId, game.state.player_2_name, roundState.playerAreas['2'], game.state.player_2_seals, game.state.round_number, deckSize, game.state.config.bestOf, roundState.turnPlayerId, isRoundInProgress);
     applyPerspective(game.state.currentUserPlayerId);
-    applyTurn(game.state.round_state.turnPlayerId);
+    applyTurn(roundState.turnPlayerId);
 }

@@ -2230,3 +2230,306 @@ Stack trace:
 [22-Dec-2026 22:15:25 UTC] PHP Warning:  Trying to access array offset on null in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php on line 54
 [22-Dec-2026 23:07:21 UTC] PHP Deprecated:  Jaipur\Core\Components\Card::from(): Passing null to parameter #1 ($value) of type string|int is deprecated in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 169
 [22-Dec-2026 23:07:21 UTC] PHP Deprecated:  Jaipur\Core\Components\Card::from(): Passing null to parameter #1 ($value) of type string|int is deprecated in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 169
+[23-Dec-2026 12:22:45 UTC] PHP Fatal error:  Cannot use the private(set) modifier on a method in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 29
+[23-Dec-2026 12:22:46 UTC] PHP Fatal error:  Cannot use the private(set) modifier on a method in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 29
+[23-Dec-2026 12:22:47 UTC] PHP Fatal error:  Cannot use the private(set) modifier on a method in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 29
+[23-Dec-2026 12:22:48 UTC] PHP Fatal error:  Cannot use the private(set) modifier on a method in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 29
+[23-Dec-2026 12:22:49 UTC] PHP Fatal error:  Cannot use the private(set) modifier on a method in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 29
+[23-Dec-2026 12:22:50 UTC] PHP Fatal error:  Cannot use the private(set) modifier on a method in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 29
+[23-Dec-2026 12:22:51 UTC] PHP Parse error:  syntax error, unexpected identifier "lastSaleBonusTokenValue", expecting variable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 27
+[23-Dec-2026 12:22:52 UTC] PHP Parse error:  syntax error, unexpected identifier "lastSaleBonusTokenValue", expecting variable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 27
+[23-Dec-2026 12:22:53 UTC] PHP Parse error:  syntax error, unexpected identifier "lastSaleBonusTokenValue", expecting variable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 27
+[23-Dec-2026 12:22:54 UTC] PHP Parse error:  syntax error, unexpected identifier "lastSaleBonusTokenValue", expecting variable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 27
+[23-Dec-2026 12:22:55 UTC] PHP Parse error:  syntax error, unexpected identifier "lastSaleBonusTokenValue", expecting variable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 27
+[23-Dec-2026 12:22:56 UTC] PHP Parse error:  syntax error, unexpected identifier "lastSaleBonusTokenValue", expecting variable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 27
+[23-Dec-2026 12:22:57 UTC] PHP Parse error:  syntax error, unexpected identifier "lastSaleBonusTokenValue", expecting variable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 27
+[23-Dec-2026 12:22:58 UTC] PHP Parse error:  syntax error, unexpected identifier "lastSaleBonusTokenValue", expecting variable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 27
+[23-Dec-2026 12:22:59 UTC] PHP Parse error:  syntax error, unexpected identifier "lastSaleBonusTokenValue", expecting variable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 27
+[23-Dec-2026 12:23:00 UTC] PHP Parse error:  syntax error, unexpected identifier "lastSaleBonusTokenValue", expecting variable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 27
+[23-Dec-2026 12:23:01 UTC] PHP Parse error:  syntax error, unexpected identifier "lastSaleBonusTokenValue", expecting variable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 27
+[23-Dec-2026 12:23:02 UTC] PHP Parse error:  syntax error, unexpected identifier "lastSaleBonusTokenValue", expecting variable in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Round.php on line 27
+[23-Dec-2026 12:26:29 UTC] PHP Parse error:  syntax error, unexpected token "return" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 243
+[23-Dec-2026 12:26:30 UTC] PHP Parse error:  syntax error, unexpected token "return" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 243
+[23-Dec-2026 12:26:31 UTC] PHP Parse error:  syntax error, unexpected token "return" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 243
+[23-Dec-2026 12:26:32 UTC] PHP Parse error:  syntax error, unexpected token "return" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 243
+[23-Dec-2026 12:26:33 UTC] PHP Parse error:  syntax error, unexpected token "return" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 243
+[23-Dec-2026 12:26:34 UTC] PHP Parse error:  syntax error, unexpected token "return" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 243
+[23-Dec-2026 15:05:07 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:08 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:09 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:10 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:11 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:12 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:13 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:14 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:15 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:16 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:17 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:18 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:19 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:20 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:21 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:22 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:23 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:24 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:25 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:26 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:27 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:28 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:29 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:30 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:31 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:32 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:33 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:34 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:35 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:36 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:37 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:38 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:39 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:40 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:41 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:42 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:43 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:44 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:45 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 15:05:46 UTC] PHP Parse error:  syntax error, unexpected token "," in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 99
+[23-Dec-2026 17:47:12 UTC] PHP Parse error:  syntax error, unexpected integer "1", expecting "]" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 394
+[23-Dec-2026 17:47:13 UTC] PHP Parse error:  syntax error, unexpected integer "1", expecting "]" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 394
+[23-Dec-2026 17:47:14 UTC] PHP Parse error:  syntax error, unexpected integer "1", expecting "]" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 394
+[23-Dec-2026 17:47:15 UTC] PHP Parse error:  syntax error, unexpected integer "1", expecting "]" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 394
+[23-Dec-2026 17:47:16 UTC] PHP Parse error:  syntax error, unexpected integer "1", expecting "]" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 394
+[23-Dec-2026 17:47:17 UTC] PHP Parse error:  syntax error, unexpected integer "1", expecting "]" in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 394
+[23-Dec-2026 18:16:02 UTC] PHP Fatal error:  Uncaught TypeError: Only arrays and Traversables can be unpacked, Jaipur\Services\GameError given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php:255
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(94): Jaipur\Services\GameService->sell('UST6', '63f516bdaca865e...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST6', '63f516bdaca865e...', Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST6')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 255
+[23-Dec-2026 18:20:38 UTC] PHP Fatal error:  Uncaught TypeError: Only arrays and Traversables can be unpacked, Jaipur\Services\GameError given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php:255
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(92): Jaipur\Services\GameService->sell('UST6', '63f516bdaca865e...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST6', '63f516bdaca865e...', Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST6')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 255
+[23-Dec-2026 18:20:42 UTC] PHP Fatal error:  Uncaught TypeError: Only arrays and Traversables can be unpacked, Jaipur\Services\GameError given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php:255
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(92): Jaipur\Services\GameService->sell('UST', '63f516bdaca865e...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST', '63f516bdaca865e...', Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 255
+[23-Dec-2026 18:21:52 UTC] PHP Fatal error:  Uncaught TypeError: Only arrays and Traversables can be unpacked, Jaipur\Services\GameError given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php:255
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(94): Jaipur\Services\GameService->sell('UST6', '63f516bdaca865e...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST6', '63f516bdaca865e...', Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST6')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 255
+[23-Dec-2026 18:35:28 UTC] PHP Fatal error:  Uncaught TypeError: Only arrays and Traversables can be unpacked, Jaipur\Services\GameError given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php:255
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(92): Jaipur\Services\GameService->sell('UST6', '63f516bdaca865e...', Array)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST6', '63f516bdaca865e...', Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST6')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php on line 255
+[23-Dec-2026 18:41:34 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::respond(): Argument #1 ($payload) must be of type array, Jaipur\Services\GameError given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 94 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:32
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(94): Jaipur\Controllers\GameController->respond(Jaipur\Services\GameError::InvalidInput, 200)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST6', '63f516bdaca865e...', Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST6')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 32
+[23-Dec-2026 18:41:38 UTC] PHP Fatal error:  Uncaught TypeError: Jaipur\Controllers\GameController::respond(): Argument #1 ($payload) must be of type array, Jaipur\Services\GameError given, called in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 94 and defined in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php:32
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(94): Jaipur\Controllers\GameController->respond(Jaipur\Services\GameError::InvalidInput, 200)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST6', '63f516bdaca865e...', Array)
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST6')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php on line 32
+[23-Dec-2026 21:31:10 UTC] PHP Fatal error:  Uncaught LogicException: Invalid round end conditions. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:132
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(210): Jaipur\Core\Gameplay\Game->endRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Services\GameService->{closure:Jaipur\Services\GameService::executeRoundAction():178}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(178): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(246): Jaipur\Services\GameService->executeRoundAction('UST6', '63f516bdaca865e...', Array, Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(92): Jaipur\Services\GameService->sell('UST6', '63f516bdaca865e...', Array)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST6', '63f516bdaca865e...', Array)
+#6 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST6')
+#7 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 132
+[23-Dec-2026 21:33:04 UTC] PHP Fatal error:  Uncaught LogicException: Invalid round end conditions. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:132
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(210): Jaipur\Core\Gameplay\Game->endRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Services\GameService->{closure:Jaipur\Services\GameService::executeRoundAction():178}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(178): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(246): Jaipur\Services\GameService->executeRoundAction('UST6', '63f516bdaca865e...', Array, Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(92): Jaipur\Services\GameService->sell('UST6', '63f516bdaca865e...', Array)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST6', '63f516bdaca865e...', Array)
+#6 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST6')
+#7 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 132
+[23-Dec-2026 21:36:22 UTC] PHP Fatal error:  Uncaught LogicException: Invalid round end conditions. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:132
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(210): Jaipur\Core\Gameplay\Game->endRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Services\GameService->{closure:Jaipur\Services\GameService::executeRoundAction():178}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(178): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(246): Jaipur\Services\GameService->executeRoundAction('UST6', '63f516bdaca865e...', Array, Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(92): Jaipur\Services\GameService->sell('UST6', '63f516bdaca865e...', Array)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST6', '63f516bdaca865e...', Array)
+#6 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST6')
+#7 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 132
+[23-Dec-2026 21:36:27 UTC] PHP Fatal error:  Uncaught LogicException: Invalid round end conditions. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:132
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(210): Jaipur\Core\Gameplay\Game->endRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Services\GameService->{closure:Jaipur\Services\GameService::executeRoundAction():178}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(178): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(246): Jaipur\Services\GameService->executeRoundAction('UST6', '63f516bdaca865e...', Array, Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(92): Jaipur\Services\GameService->sell('UST6', '63f516bdaca865e...', Array)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST6', '63f516bdaca865e...', Array)
+#6 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST6')
+#7 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 132
+[23-Dec-2026 21:38:04 UTC] PHP Fatal error:  Uncaught TypeError: Exception::__construct(): Argument #1 ($message) must be of type string, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:132
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(132): Exception->__construct(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(210): Jaipur\Core\Gameplay\Game->endRound()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Services\GameService->{closure:Jaipur\Services\GameService::executeRoundAction():178}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(178): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(246): Jaipur\Services\GameService->executeRoundAction('UST6', '63f516bdaca865e...', Array, Object(Closure))
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(92): Jaipur\Services\GameService->sell('UST6', '63f516bdaca865e...', Array)
+#6 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST6', '63f516bdaca865e...', Array)
+#7 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST6')
+#8 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 132
+[23-Dec-2026 21:38:07 UTC] PHP Fatal error:  Uncaught TypeError: Exception::__construct(): Argument #1 ($message) must be of type string, null given in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:132
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php(132): Exception->__construct(NULL)
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(210): Jaipur\Core\Gameplay\Game->endRound()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Services\GameService->{closure:Jaipur\Services\GameService::executeRoundAction():178}()
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(178): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(246): Jaipur\Services\GameService->executeRoundAction('UST6', '63f516bdaca865e...', Array, Object(Closure))
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(92): Jaipur\Services\GameService->sell('UST6', '63f516bdaca865e...', Array)
+#6 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST6', '63f516bdaca865e...', Array)
+#7 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST6')
+#8 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 132
+[23-Dec-2026 21:39:06 UTC] PHP Fatal error:  Uncaught LogicException: Invalid round end conditions. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:133
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(210): Jaipur\Core\Gameplay\Game->endRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Services\GameService->{closure:Jaipur\Services\GameService::executeRoundAction():178}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(178): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(246): Jaipur\Services\GameService->executeRoundAction('UST6', '63f516bdaca865e...', Array, Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(92): Jaipur\Services\GameService->sell('UST6', '63f516bdaca865e...', Array)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST6', '63f516bdaca865e...', Array)
+#6 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST6')
+#7 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 133
+[23-Dec-2026 21:39:13 UTC] PHP Fatal error:  Uncaught LogicException: Invalid round end conditions. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:133
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(210): Jaipur\Core\Gameplay\Game->endRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Services\GameService->{closure:Jaipur\Services\GameService::executeRoundAction():178}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(178): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(246): Jaipur\Services\GameService->executeRoundAction('UST6', '63f516bdaca865e...', Array, Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(92): Jaipur\Services\GameService->sell('UST6', '63f516bdaca865e...', Array)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST6', '63f516bdaca865e...', Array)
+#6 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST6')
+#7 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 133
+[23-Dec-2026 21:49:40 UTC] PHP Fatal error:  Uncaught LogicException: Invalid round end conditions. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:133
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(210): Jaipur\Core\Gameplay\Game->endRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Services\GameService->{closure:Jaipur\Services\GameService::executeRoundAction():178}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(178): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(246): Jaipur\Services\GameService->executeRoundAction('UST6', '63f516bdaca865e...', Array, Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(92): Jaipur\Services\GameService->sell('UST6', '63f516bdaca865e...', Array)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST6', '63f516bdaca865e...', Array)
+#6 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST6')
+#7 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 133
+[23-Dec-2026 21:50:08 UTC] PHP Fatal error:  Uncaught LogicException: Invalid round end conditions. in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php:133
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(210): Jaipur\Core\Gameplay\Game->endRound()
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Database\GameDao.php(28): Jaipur\Services\GameService->{closure:Jaipur\Services\GameService::executeRoundAction():178}()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(178): Jaipur\Database\GameDao->runInTransaction(Object(Closure))
+#3 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Services\GameService.php(246): Jaipur\Services\GameService->executeRoundAction('UST6', '63f516bdaca865e...', Array, Object(Closure))
+#4 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Controllers\GameController.php(92): Jaipur\Services\GameService->sell('UST6', '63f516bdaca865e...', Array)
+#5 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(58): Jaipur\Controllers\GameController->sell('UST6', '63f516bdaca865e...', Array)
+#6 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(106): {closure:C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php:58}('UST6')
+#7 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\src\Core\Gameplay\Game.php on line 133
+[24-Dec-2026 13:54:54 UTC] PHP Warning:  require(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\random_code.php): Failed to open stream: No such file or directory in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:54:54 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer/../../lib/random_code.php' (include_path='.;C:\php\pear') in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php:39
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php(43): {closure:ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader():35}('80b5a530a8c0d26...', 'C:\\Users\\Kostas...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\autoload.php(22): ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(10): require('C:\\Users\\Kostas...')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:54:55 UTC] PHP Warning:  require(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\random_code.php): Failed to open stream: No such file or directory in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:54:55 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer/../../lib/random_code.php' (include_path='.;C:\php\pear') in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php:39
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php(43): {closure:ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader():35}('80b5a530a8c0d26...', 'C:\\Users\\Kostas...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\autoload.php(22): ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(10): require('C:\\Users\\Kostas...')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:54:56 UTC] PHP Warning:  require(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\random_code.php): Failed to open stream: No such file or directory in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:54:56 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer/../../lib/random_code.php' (include_path='.;C:\php\pear') in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php:39
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php(43): {closure:ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader():35}('80b5a530a8c0d26...', 'C:\\Users\\Kostas...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\autoload.php(22): ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(10): require('C:\\Users\\Kostas...')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:54:57 UTC] PHP Warning:  require(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\random_code.php): Failed to open stream: No such file or directory in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:54:57 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer/../../lib/random_code.php' (include_path='.;C:\php\pear') in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php:39
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php(43): {closure:ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader():35}('80b5a530a8c0d26...', 'C:\\Users\\Kostas...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\autoload.php(22): ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(10): require('C:\\Users\\Kostas...')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:54:58 UTC] PHP Warning:  require(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\random_code.php): Failed to open stream: No such file or directory in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:54:58 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer/../../lib/random_code.php' (include_path='.;C:\php\pear') in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php:39
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php(43): {closure:ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader():35}('80b5a530a8c0d26...', 'C:\\Users\\Kostas...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\autoload.php(22): ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(10): require('C:\\Users\\Kostas...')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:54:59 UTC] PHP Warning:  require(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\random_code.php): Failed to open stream: No such file or directory in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:54:59 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer/../../lib/random_code.php' (include_path='.;C:\php\pear') in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php:39
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php(43): {closure:ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader():35}('80b5a530a8c0d26...', 'C:\\Users\\Kostas...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\autoload.php(22): ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(10): require('C:\\Users\\Kostas...')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:55:00 UTC] PHP Warning:  require(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\random_code.php): Failed to open stream: No such file or directory in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:55:00 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer/../../lib/random_code.php' (include_path='.;C:\php\pear') in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php:39
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php(43): {closure:ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader():35}('80b5a530a8c0d26...', 'C:\\Users\\Kostas...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\autoload.php(22): ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(10): require('C:\\Users\\Kostas...')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:55:01 UTC] PHP Warning:  require(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\random_code.php): Failed to open stream: No such file or directory in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:55:01 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer/../../lib/random_code.php' (include_path='.;C:\php\pear') in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php:39
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php(43): {closure:ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader():35}('80b5a530a8c0d26...', 'C:\\Users\\Kostas...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\autoload.php(22): ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(10): require('C:\\Users\\Kostas...')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:55:02 UTC] PHP Warning:  require(C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\lib\random_code.php): Failed to open stream: No such file or directory in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39
+[24-Dec-2026 13:55:02 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer/../../lib/random_code.php' (include_path='.;C:\php\pear') in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php:39
+Stack trace:
+#0 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php(43): {closure:ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader():35}('80b5a530a8c0d26...', 'C:\\Users\\Kostas...')
+#1 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\autoload.php(22): ComposerAutoloaderInit66ae4f0c18e41c6a247c4cc9e4c7744f::getLoader()
+#2 C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\public\index.php(10): require('C:\\Users\\Kostas...')
+#3 {main}
+  thrown in C:\Users\Kostas\Desktop\Coding\Projects\Jaipur\Code\vendor\composer\autoload_real.php on line 39

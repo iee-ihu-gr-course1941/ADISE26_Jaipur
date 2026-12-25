@@ -12,15 +12,31 @@ use Jaipur\Core\Gameplay\GameStatus;
 use Jaipur\Core\Gameplay\PlayerId;
 use Jaipur\Core\Gameplay\Round;
 use Jaipur\Core\Gameplay\RoundActionReturn;
+use Jaipur\Core\Gameplay\RoundStatus;
 use Jaipur\Database\GameDao;
 use mysqli_sql_exception;
 use TypeError;
 use ValueError;
-use function lib\generateRandomCode;
 
 // Handle the logic of game mechanics
 final readonly class GameService {
     public function __construct(private GameDao $dao) {}
+
+
+    private function generateRandomCode(): string {
+        // O and 0 removed
+        $candidateChars = [
+            'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X',
+            'Y', 'Z', '1', '2', '3', '4', '5', '6', '7', '8', '9'
+        ];
+
+        $code = '';
+        for ($i = 0; $i < 4; $i += 1) {
+            $code .= $candidateChars[random_int(0, count($candidateChars) - 1)];
+        }
+
+        return $code;
+    }
 
 
     // Find the player id from the given session id
@@ -65,11 +81,12 @@ final readonly class GameService {
     }
 
 
-    // Attach the current user player id and hide the round state data that they aren't allowed to view
+    // Attach the current user player id and hide the round state data that they aren't allowed to view. Sanitization is
+    // skipped if the round is over
     private function present(array $state, PlayerId $currentUserPlayerId): array {
         $state['currentUserPlayerId'] = $currentUserPlayerId->value;
 
-        if ($state['round_state'] !== null) {
+        if ($state['round_state'] !== null && $state['round_state']['status'] === RoundStatus::InProgress->value) {
             $state['round_state'] = $this->sanitize($state['round_state'], $currentUserPlayerId);
         }
 
@@ -91,7 +108,7 @@ final readonly class GameService {
 
         // Generate a random 4 character code. If it's not unique (MySQL exception code 1062), regenerate it
         while (true) {
-            $code = generateRandomCode();
+            $code = $this->generateRandomCode();
             try {
                 $this->dao->insert(['code' => $code, 'player_1_sid' => $sid, ...$state]);
                 break;
@@ -145,7 +162,7 @@ final readonly class GameService {
             return $state;
         }
 
-        return $this->present($state, PlayerId::Player2);
+        return ['state' => $this->present($state, PlayerId::Player2)];
     }
 
 
@@ -159,7 +176,7 @@ final readonly class GameService {
         $game = Game::load($fetchedState);
         $state = $game->export();
 
-        return $this->present($state, $this->resolvePlayerId($fetchedState, $sid));
+        return ['state' => $this->present($state, $this->resolvePlayerId($fetchedState, $sid))];
     }
 
 
@@ -186,7 +203,7 @@ final readonly class GameService {
 
             $game = Game::load($fetchedState);
 
-            if ($game->status() !== GameStatus::InProgress || $game->round === null) {
+            if ($game->status() !== GameStatus::InProgress || $game->round?->status !== RoundStatus::InProgress) {
                 return GameError::InvalidState;
             }
 
@@ -226,7 +243,7 @@ final readonly class GameService {
         }
 
         [$state, $playerId] = $result;
-        return $this->present($state, $playerId);
+        return ['state' => $this->present($state, $playerId)];
     }
 
     public function take(string $code, string $sid, array $targetCardIndices, array $exchangeCardIds): array|GameError {
@@ -239,12 +256,24 @@ final readonly class GameService {
     }
 
     public function sell(string $code, string $sid, array $saleCardIds): array|GameError {
-        return $this->executeRoundAction(
+        $earnedBonusTokenValue = null;
+
+        $state = $this->executeRoundAction(
             $code,
             $sid,
             $saleCardIds,
-            fn($round, array $saleCards, PlayerId $authenticatedPlayerId): RoundActionReturn => $round->executeSellAction($saleCards, $authenticatedPlayerId)
+            function (Round $round, array $saleCards, PlayerId $authenticatedPlayerId) use (&$earnedBonusTokenValue): RoundActionReturn {
+                $result = $round->executeSellAction($saleCards, $authenticatedPlayerId);
+                $earnedBonusTokenValue = $round->lastEarnedBonusTokenValue;
+                return $result;
+            }
         );
+
+        if ($state instanceof GameError) {
+            return $state;
+        }
+
+        return [...$state, 'earned_bonus_token_value' => $earnedBonusTokenValue];
     }
 
 
@@ -264,7 +293,7 @@ final readonly class GameService {
 
             $game = Game::load($fetchedState);
 
-            if ($game->player2 === null || $game->status() !== GameStatus::InProgress || $game->round !== null) {
+            if ($game->player2 === null || $game->status() !== GameStatus::InProgress || $game->round?->status === RoundStatus::InProgress) {
                 return GameError::InvalidState;
             }
 
@@ -288,7 +317,7 @@ final readonly class GameService {
         }
 
         [$state, $playerId] = $result;
-        return $this->present($state, $playerId);
+        return ['state' => $this->present($state, $playerId)];
     }
 
 
@@ -328,7 +357,7 @@ final readonly class GameService {
         }
 
         [$state, $playerId] = $result;
-        return $this->present($state, $playerId);
+        return ['state' => $this->present($state, $playerId)];
     }
 
 
@@ -383,6 +412,6 @@ final readonly class GameService {
             }
         }
 
-        return [1 => $score1, 2 => $score2];
+        return ['score' => [1 => $score1, 2 => $score2]];
     }
 }

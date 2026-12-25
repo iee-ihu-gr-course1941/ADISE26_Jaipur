@@ -1,19 +1,17 @@
-import { request } from './request.js';
-import { shake } from './animations.js';
+import { request } from '../network/request.js';
 
 export function triggerRequestButtonError(requestButton) {
     requestButton.disabled = true;
+    requestButton.classList.add('shake');
 
-    const errorSound = new Audio('sounds/error.wav');
+    const errorSound = new Audio('sounds/error.mp3');
     errorSound.volume = 0.5;
     errorSound.play().catch(() => {});
 
-    const duration = 1000;
-    shake(requestButton, duration);
-
-    setTimeout(function () {
+    setTimeout(() => {
         requestButton.disabled = false;
-    }, duration);
+        requestButton.classList.remove('shake');
+    }, 1000);
 }
 
 export async function handleRequestButtonClick(requestButton, url, options) {
@@ -22,8 +20,9 @@ export async function handleRequestButtonClick(requestButton, url, options) {
 
     if (response !== null) {
         requestButton.disabled = false;
-        return;
+        return response.json();
     }
 
     triggerRequestButtonError(requestButton);
+    return null;
 }

@@ -3,13 +3,11 @@
     "type": "project",
     "autoload": {
         "psr-4": {
-            "Jaipur\\": "src/",
-            "lib\\": "lib/"
+            "Jaipur\\": "src/"
         },
 
         "files": [
-            "src/Database/connect.php",
-            "lib/random_code.php"
+            "src/Database/connect.php"
         ]
     },
 

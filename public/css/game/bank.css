@@ -12,6 +12,7 @@
 
 .token-row {
     display: flex;
+    height: var(--token-size);
     min-height: 0;
     align-items: center;
 }
@@ -25,7 +26,8 @@
 
 .token-pile {
     display: flex;
-    min-width: 0;
+    min-height: var(--token-size);
+    width: calc(var(--token-size) * 1.15);
     align-items: center;
 }
 

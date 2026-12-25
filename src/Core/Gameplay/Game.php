@@ -117,7 +117,7 @@ final class Game {
 
 
     public function startRound(): void {
-        if ($this->player2 === null || $this->status() !== GameStatus::InProgress || $this->round !== null) {
+        if ($this->player2 === null || $this->status() !== GameStatus::InProgress || $this->round?->status === RoundStatus::InProgress) {
             throw new LogicException('Invalid round start conditions.');
         }
 
@@ -128,7 +128,8 @@ final class Game {
 
 
     public function endRound(): void {
-        if ($this->player2 === null || $this->status() !== GameStatus::InProgress || $this->round === null || $this->round->status === RoundStatus::InProgress) {
+        if ($this->player2 === null || $this->status() !== GameStatus::InProgress || $this->round?->status === RoundStatus::InProgress) {
+            var_export($this->status());
             throw new LogicException('Invalid round end conditions.');
         }
 
@@ -156,7 +157,5 @@ final class Game {
         if ($this->status() !== GameStatus::InProgress) {
             $this->roundStartingPlayerId = null;
         }
-
-        $this->round = null;
     }
 }
