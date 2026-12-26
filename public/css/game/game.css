@@ -32,3 +32,26 @@ main {
 .special-row {
     position: relative;
 }
+
+.game-controls {
+    display: flex;
+    position: absolute;
+    gap: 2vmin;
+    padding: 1vmin 0 0 1vmin;
+}
+
+.game-controls .button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.875vmin;
+    font-size: min(1.5vmin, 1.25vw);
+}
+
+.game-controls .button[data-type="home"] {
+    z-index: 200;
+}
+
+.game-controls .button[data-type="forfeit"][hidden]  {
+    display: none;
+}

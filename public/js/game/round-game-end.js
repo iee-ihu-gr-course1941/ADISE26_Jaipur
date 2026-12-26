@@ -3,7 +3,7 @@ import { createElement } from '../lib/create-element.js'
 let lastStatus = null;
 
 export function showRoundEnd(game) {
-    if (game.state.status !== 0) {
+    if (game.state.status !== 0 || game.state.forfeit_player_id !== null) {
         showGameEnd(game);
         return;
     }
@@ -89,12 +89,13 @@ function showGameEnd(game) {
 
     let winnerName;
     const status = game.state.status;
+    const forfeit_player_id = game.state.forfeit_player_id;
 
-    if (status === 1) {
+    if (status === 1 || forfeit_player_id === 2) {
         winnerName = game.state.player_1_name;
     }
 
-    else if (status === 2) {
+    else if (status === 2 || forfeit_player_id === 1) {
         winnerName = game.state.player_2_name;
     }
 

@@ -23,6 +23,10 @@ if (!is_string($path)) {
 // routes. All paths must use regex for compatibility, the path parts that will be utilized are in capturing groups. Function
 // arguments are validated in the corresponding controller
 $routes = [
+    '#^/jaipur/\z#' => [
+        'GET' => fn() => readfile('../views/main-menu.html')
+    ],
+
     '#^/jaipur/api/games\z#' => [
         'POST' => fn() => new GameController()->create(
             session_id(),

@@ -82,11 +82,11 @@ final readonly class GameService {
 
 
     // Attach the current user player id and hide the round state data that they aren't allowed to view. Sanitization is
-    // skipped if the round is over
+    // skipped if the round/game is over
     private function present(array $state, PlayerId $currentUserPlayerId): array {
         $state['currentUserPlayerId'] = $currentUserPlayerId->value;
 
-        if ($state['round_state'] !== null && $state['round_state']['status'] === RoundStatus::InProgress->value) {
+        if ($state['round_state'] !== null && $state['round_state']['status'] === RoundStatus::InProgress->value && $state['forfeit_player_id'] === null) {
             $state['round_state'] = $this->sanitize($state['round_state'], $currentUserPlayerId);
         }
 

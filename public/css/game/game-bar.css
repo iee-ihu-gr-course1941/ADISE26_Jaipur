@@ -37,7 +37,7 @@ in any window size (needs to be updated if the content changes). I don't know of
     gap: 3vmin;
 }
 
-.action-info-group:has(.button-group[hidden]) {
+.action-info-group:has(.action-group[hidden]) {
     justify-content: space-evenly;
 
     .info-group {
@@ -54,7 +54,7 @@ in any window size (needs to be updated if the content changes). I don't know of
 }
 
 .player-name {
-    flex: 1;
+    flex: 0.7;
     min-width: 0;
     font-size: 3.5vmin;
     color: #3B2A1A;
@@ -123,7 +123,7 @@ in any window size (needs to be updated if the content changes). I don't know of
     gap: 1vmin;
 }
 
-.button-group {
+.action-group {
     display: flex;
     flex: 1;
     min-width: 0;
@@ -131,7 +131,13 @@ in any window size (needs to be updated if the content changes). I don't know of
     gap: 3vmin;
 }
 
-.button-group[hidden]  {
+.action-group .button {
+    padding: 2vmin;
+    font-size: 3vmin;
+    text-box: trim-both cap alphabetic;
+}
+
+.action-group[hidden]  {
     display: none;
 }
 

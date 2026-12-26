@@ -6,13 +6,13 @@
     <base href="/jaipur/">
     <title>Jaipur</title>
     <link rel="icon" type="image/png" href="images/tokens/seal.png">
+    <link rel="stylesheet" type="text/css" href="css/ui/base.css">
+    <link rel="stylesheet" type="text/css" href="css/ui/button.css">
+    <link rel="stylesheet" type="text/css" href="css/ui/messsage-popup.css">
     <link rel="stylesheet" type="text/css" href="css/game/game.css">
     <link rel="stylesheet" type="text/css" href="css/game/bank.css">
     <link rel="stylesheet" type="text/css" href="css/game/field.css">
     <link rel="stylesheet" type="text/css" href="css/game/game-bar.css">
-    <link rel="stylesheet" type="text/css" href="css/ui/base.css">
-    <link rel="stylesheet" type="text/css" href="css/ui/request-button.css">
-    <link rel="stylesheet" type="text/css" href="css/ui/animated-texts.css">
 </head>
 <body>
 
@@ -95,9 +95,9 @@
                 <dd>1</dd>
             </dl>
 
-            <div class="button-group">
-                <button type="button" class="request-button" data-type="take">Take</button>
-                <button type="button" class="request-button" data-type="sell">Sell</button>
+            <div class="action-group">
+                <button type="button" class="button" data-type="take">Take</button>
+                <button type="button" class="button" data-type="sell">Sell</button>
             </div>
 
             <dl class="info-group" data-type="deckSize">
@@ -138,6 +138,20 @@
                 <span class="seal-count"></span>
             </div>
         </div>
+    </div>
+
+    <div class="game-controls">
+        <button type="button" class="button" data-type="home">
+            <svg viewBox="0 0 24 24" width="1.5em" height="1.5em" fill="currentColor">
+                <path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/>
+            </svg>
+        </button>
+
+        <button type="button" class="button" data-type="forfeit" hidden>
+            <svg viewBox="0 0 24 24" width="1.5em" height="1.5em" fill="currentColor">
+                <path d="M3 3h7.25L15 6.75h6V17h-6.75l-4-3H6v7H3z"/>
+            </svg>
+        </button>
     </div>
 </main>
 

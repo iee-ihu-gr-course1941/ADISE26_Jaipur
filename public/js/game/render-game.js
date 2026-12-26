@@ -172,7 +172,7 @@ export function renderActionBar(playerId, currentUserPlayerId, playerNameString,
     let tempPlayerScore = 0;
     const bonusTokenCounts = [0, 0, 0];
     for (const playerToken of playerAreaData.tokens) {
-        if (playerToken.value === null) {
+        if (playerToken.value) {
             bonusTokenCounts[BONUS_TOKENS.indexOf(COMPONENT_NAMES[playerToken.type])] += 1;
         }
 
@@ -197,14 +197,14 @@ export function renderActionBar(playerId, currentUserPlayerId, playerNameString,
     actionBar.querySelector('.info-group[data-type="roundNumber"] dd').textContent = roundNumber;
     actionBar.querySelector('.info-group[data-type="deckSize"] dd').textContent = deckSize;
 
-    const buttonGroup = actionBar.querySelector('.button-group');
+    const buttonGroup = actionBar.querySelector('.action-group');
 
     if (currentUserPlayerId === 0) {
         buttonGroup.hidden = true;
     }
 
-    const takeButton = buttonGroup.querySelector('.request-button[data-type="take"]');
-    const sellButton = buttonGroup.querySelector('.request-button[data-type="sell"]');
+    const takeButton = buttonGroup.querySelector('.button[data-type="take"]');
+    const sellButton = buttonGroup.querySelector('.button[data-type="sell"]');
     takeButton.disabled = currentUserPlayerId !== turnPlayerId || !isRoundInProgress;
     sellButton.disabled = currentUserPlayerId !== turnPlayerId || !isRoundInProgress;
 }
@@ -242,9 +242,17 @@ export function applyTurn(turnPlayerId) {
 
 export function render(game) {
     const roundState = game.state.round_state;
-    const isRoundInProgress = roundState.status === 0;
+    const isRoundInProgress = roundState.status === 0 && !game.state.forfeit_player_id;
     const deckSize = roundState.deckSize ?? roundState.deck.length; // At the end of a round, the full deck is given but only the length will be used
     const canClickMarketCards = game.state.currentUserPlayerId !== 0 && isRoundInProgress;
+
+    const title = `${game.state.player_1_name} vs ${game.state.player_2_name}`;
+    const isCurrentUserTurn = game.state.currentUserPlayerId === roundState.turnPlayerId;
+    document.title = isCurrentUserTurn ? `◉\u00A0\u00A0${title}` : title;
+
+    const isGameOver = game.state.status !== 0 || game.state.forfeit_player_id;
+    const isSpectator = game.state.currentUserPlayerId === 0;
+    document.querySelector('.button[data-type="forfeit"]').hidden = isGameOver || isSpectator;
 
     renderBank(roundState.bank);
     renderPlayerArea('1', game.state.currentUserPlayerId, roundState.playerAreas['1'], game.state.max_player_area_cards, isRoundInProgress);

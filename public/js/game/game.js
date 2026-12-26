@@ -1,10 +1,13 @@
 import { shortPolling } from '../network/short-polling.js';
-import { triggerRequestButtonError, handleRequestButtonClick } from '../ui/request-button.js';
+import { triggerButtonRequestError, handleButtonRequest } from '../ui/button-request.js';
+import { openConfirmationDialog } from '../ui/confirmation-dialog.js';
 
 const gameCode = window.location.pathname.match(new RegExp('^/jaipur/games/([A-Za-z0-9]+)/play$'))[1];
 
-const takeButton = document.querySelector('.request-button[data-type="take"]');
-const sellButton = document.querySelector('.request-button[data-type="sell"]');
+const takeButton = document.querySelector('.button[data-type="take"]');
+const sellButton = document.querySelector('.button[data-type="sell"]');
+const homeButton = document.querySelector('.button[data-type="home"]');
+const forfeitButton = document.querySelector('.button[data-type="forfeit"]');
 
 takeButton.addEventListener('click', async () => {
     const marketCardIndexes = [];
@@ -21,7 +24,7 @@ takeButton.addEventListener('click', async () => {
         }
     }
 
-    void handleRequestButtonClick(takeButton, `/jaipur/api/games/${gameCode}/take`, {
+    void handleButtonRequest(takeButton, `/jaipur/api/games/${gameCode}/take`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ marketCardIndexes, playerAreaCardIds })
@@ -33,7 +36,7 @@ sellButton.addEventListener('click', async () => {
 
     /* Can't sell when market cards are selected */
     if (clickedMarketCards.length !== 0) {
-        triggerRequestButtonError(sellButton);
+        triggerButtonRequestError(sellButton);
         return;
     }
 
@@ -43,7 +46,7 @@ sellButton.addEventListener('click', async () => {
         playerAreaCardIds.push(Number(clickedPlayerAreaCard.dataset.cardId));
     }
 
-    const game = await handleRequestButtonClick(sellButton, `/jaipur/api/games/${gameCode}/sell`, {
+    const game = await handleButtonRequest(sellButton, `/jaipur/api/games/${gameCode}/sell`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ playerAreaCardIds })
@@ -62,6 +65,23 @@ sellButton.addEventListener('click', async () => {
         specialRow.append(earnedRupeesDisappearingMessage);
         earnedRupeesDisappearingMessage.addEventListener('animationend', () => earnedRupeesDisappearingMessage.remove());
     }
+});
+
+homeButton.addEventListener('click', async () => {
+    if (await openConfirmationDialog('Head back to the home screen?', 'Confirm')) {
+        window.location.href = './';
+    }
+});
+
+forfeitButton.addEventListener('click', async () => {
+    if (!await openConfirmationDialog('<span class="danger-text">Forfeit</span> this game and end the match?', 'Forfeit')) {
+        return;
+    }
+
+    await handleButtonRequest(forfeitButton, `/jaipur/api/games/${gameCode}/forfeit`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }
+    });
 });
 
 void shortPolling(gameCode);

@@ -112,7 +112,6 @@ final class Game {
 
         $this->forfeitPlayerId = $forfeitPlayerId;
         $this->roundStartingPlayerId = null;
-        $this->round = null;
     }
 
 
