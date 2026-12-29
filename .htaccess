@@ -1,0 +1,5 @@
+# Route all incoming web requests to the public subdirectory
+RewriteEngine On
+RewriteBase /~konsvrou/ADISE26_Jaipur/
+RewriteRule ^public/ - [L]
+RewriteRule ^(.*)$ public/$1 [L]

@@ -172,12 +172,12 @@ export function renderActionBar(playerId, currentUserPlayerId, playerNameString,
     let tempPlayerScore = 0;
     const bonusTokenCounts = [0, 0, 0];
     for (const playerToken of playerAreaData.tokens) {
-        if (playerToken.value) {
-            bonusTokenCounts[BONUS_TOKENS.indexOf(COMPONENT_NAMES[playerToken.type])] += 1;
+        if (playerToken.value != null) {
+            tempPlayerScore += playerToken.value;
         }
 
         else {
-            tempPlayerScore += playerToken.value;
+            bonusTokenCounts[BONUS_TOKENS.indexOf(COMPONENT_NAMES[playerToken.type])] += 1;
         }
     }
 

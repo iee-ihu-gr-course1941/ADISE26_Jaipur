@@ -61,7 +61,7 @@ sellButton.addEventListener('click', async () => {
         const specialRow = document.querySelector('.special-row');
         const earnedRupeesDisappearingMessage = document.createElement('div');
         earnedRupeesDisappearingMessage.className = 'disappearing-message';
-        earnedRupeesDisappearingMessage.textContent = `+${earnedBonusTokenValue} rupees`;
+        earnedRupeesDisappearingMessage.textContent = `+${earnedBonusTokenValue} ${earnedBonusTokenValue === 1 ? 'rupee' : 'rupees'}`;
         specialRow.append(earnedRupeesDisappearingMessage);
         earnedRupeesDisappearingMessage.addEventListener('animationend', () => earnedRupeesDisappearingMessage.remove());
     }
