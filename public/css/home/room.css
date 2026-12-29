@@ -1,0 +1,109 @@
+main {
+    height: 100%;
+    color: white;
+}
+
+
+#waiting {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    height: 100%;
+}
+
+#game-code {
+    position: relative;
+    padding: 0.5em;
+    padding-inline-start: calc(0.5em + 0.8em); /* To offset the letter spacing */
+    background: #572E5C;
+    border-radius: 0.5em;
+    outline: 0.0875em solid white;
+    font-size: min(6.25vmin, 4.25vw);
+    letter-spacing: 0.8em;
+    cursor: pointer;
+}
+
+#game-code.copied::after {
+    content: 'Copied!';
+    position: absolute;
+    bottom: calc(100% + 1em);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.5em;
+    background: white;
+    color: #572E5C;
+    border-radius: 0.5em;
+    font-size: 0.4em;
+    letter-spacing: normal;
+}
+
+#waiting p {
+    font-size: min(5.5vmin, 3vw);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.45; }
+}
+
+
+#match-overview {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    height: 100%;
+    width: fit-content;
+    margin-inline: auto;
+}
+
+/* A grid is used to make the player names of equal width and to match the scoreboard's width to the other elements' width */
+#scoreboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1em;
+    font-size: min(4.5vmin, 4vw);
+}
+
+.player-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-box: normal;
+}
+
+#player-2-name {
+    text-align: end;
+}
+
+#score {
+    display: flex;
+    gap: 0.4em;
+    padding-inline: 0.75em;
+    border-inline: 0.08em solid rgb(255 255 255 / 0.4);
+    font-size: min(6.25vmin, 5.5vw);
+}
+
+#config {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25em;
+    gap: 1.5em;
+    background: #572E5C;
+    border-radius: 1em;
+    outline: 0.1em solid white;
+    font-size: min(3.25vmin, 3vw);
+}
+
+#config > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 3em;
+}
+
+.button {
+    flex: none;
+    padding: 0.5em;
+    font-size: min(3.5vmin, 3.25vw);
+}

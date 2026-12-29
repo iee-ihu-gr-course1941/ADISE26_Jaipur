@@ -81,11 +81,11 @@ final class Game {
 
     public function export(): array {
         $exportedConfig = [
-            'wildDeck' => $this->config->wildDeck,
             'gameScale' => $this->config->gameScale->value,
-            'tokenPricing' => $this->config->tokenPricing->value,
             'marketSize' => $this->config->marketSize->value,
             'handLimit' => $this->config->handLimit->value,
+            'tokenPricing' => $this->config->tokenPricing->value,
+            'wildDeck' => $this->config->wildDeck,
             'bestOf' => $this->config->bestOf->value
         ];
 

@@ -27,19 +27,16 @@ $routes = [
         'GET' => fn() => readfile('../views/main-menu.html')
     ],
 
+    '#^/jaipur/lobby\z#' => [
+        'GET' => fn() => readfile('../views/lobby.html')
+    ],
+
     '#^/jaipur/api/games\z#' => [
-        'POST' => fn() => new GameController()->create(
-            session_id(),
-            'Player 1',
-            [
-                'wildDeck' => false,
-                'gameScale' => 0,
-                'tokenPricing' => 0,
-                'marketSize' => 5,
-                'handLimit' => 7,
-                'bestOf' => 3
-            ]
-        )
+        'POST' => fn() => new GameController()->create(session_id(), $body['player_1_name'], $body['config'])
+    ],
+
+    '#^/jaipur/games/([A-Za-z0-9]+)\z#' => [
+        'GET' => fn() => readfile('../views/room.html')
     ],
 
     '#^/jaipur/games/([A-Za-z0-9]+)/play\z#' => [
@@ -47,7 +44,7 @@ $routes = [
     ],
 
     '#^/jaipur/api/games/([A-Za-z0-9]+)/join\z#' => [
-        'POST' => fn(string $code) => new GameController()->join($code, session_id(), 'Player 2')
+        'POST' => fn(string $code) => new GameController()->join($code, session_id(), $body['player_2_name'])
     ],
 
     '#^/jaipur/api/games/([A-Za-z0-9]+)\z#' => [
@@ -71,7 +68,7 @@ $routes = [
     ],
 
     '#^/jaipur/api/games/([A-Za-z0-9]+)/scores\z#' => [
-        'GET' => fn(string $code) => new GameController()->score($code)
+        'GET' => fn(string $code) => new GameController()->scores($code)
     ]
 ];
 

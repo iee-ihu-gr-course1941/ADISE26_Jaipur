@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/jaipur/">
+    <title>Jaipur</title>
+    <link rel="icon" type="image/png" href="images/tokens/seal.png">
+    <link rel="stylesheet" href="css/ui/base.css">
+    <link rel="stylesheet" href="css/ui/button.css">
+    <link rel="stylesheet" href="css/home/room.css">
+</head>
+<body>
+
+<main>
+    <div id="waiting" class="view" hidden>
+        <output id="game-code"></output>
+        <p>Waiting for an opponent to enter the game code...</p>
+    </div>
+
+    <div id="match-overview" class="view" hidden>
+        <div id="scoreboard">
+            <span id="player-1-name" class="player-name"></span>
+
+            <div id="score">
+                <strong id="player-1-score"></strong>
+                <span>-</span>
+                <strong id="player-2-score"></strong>
+            </div>
+
+            <span id="player-2-name" class="player-name"></span>
+        </div>
+
+        <dl id="config"></dl>
+
+        <button type="button" class="button" id="play">Play</button>
+    </div>
+</main>
+
+<script type="module" src="js/home/room.js"></script>
+</body>
+</html>

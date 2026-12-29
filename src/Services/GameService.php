@@ -361,7 +361,7 @@ final readonly class GameService {
     }
 
 
-    public function score(string $code): array|GameError {
+    public function scores(string $code): array|GameError {
         $fetchedState = $this->dao->read($code, false);
 
         if ($fetchedState === null) {

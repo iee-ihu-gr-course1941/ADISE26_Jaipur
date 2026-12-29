@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/jaipur/">
+    <title>Lobby | Jaipur</title>
+    <link rel="icon" type="image/png" href="images/tokens/seal.png">
+    <link rel="stylesheet" href="css/ui/base.css">
+    <link rel="stylesheet" href="css/ui/button.css">
+    <link rel="stylesheet" href="css/home/lobby.css">
+</head>
+<body>
+<main>
+    <nav>
+        <button type="button" data-show="create" class="active">Create</button>
+        <button type="button" data-show="join">Join</button>
+    </nav>
+
+    <form id="create" class="view">
+        <input type="text" name="player1Name" placeholder="Name" aria-label="Name" maxlength="10" pattern=".*\S.*" autocomplete="off" required>
+
+        <div class="fieldsets">
+            <fieldset>
+                <legend data-tip="Adjusts deck and token count">Game Scale:</legend>
+                <label><input type="radio" name="gameScale" value="1">Reduced</label>
+                <label><input type="radio" name="gameScale" value="0" checked>Standard</label>
+                <label><input type="radio" name="gameScale" value="2">Extended</label>
+            </fieldset>
+
+            <fieldset>
+                <legend data-tip="3 / 4 / 5 / 6 / 7 market cards">Market Size:</legend>
+                <label><input type="radio" name="marketSize" value="3">Tiny</label>
+                <label><input type="radio" name="marketSize" value="4">Reduced</label>
+                <label><input type="radio" name="marketSize" value="5" checked>Standard</label>
+                <label><input type="radio" name="marketSize" value="6">Extended</label>
+                <label><input type="radio" name="marketSize" value="7">Vast</label>
+            </fieldset>
+
+            <fieldset>
+                <legend data-tip="Maximum of 5 / 7 / 9 cards allowed in your hand">Hand Limit:</legend>
+                <label><input type="radio" name="handLimit" value="5">Reduced</label>
+                <label><input type="radio" name="handLimit" value="7" checked>Standard</label>
+                <label><input type="radio" name="handLimit" value="9">Extended</label>
+            </fieldset>
+
+            <fieldset>
+                <legend data-tip="How goods token values change as they are claimed">Token Pricing:</legend>
+                <label><input type="radio" name="tokenPricing" value="1">Reverse</label>
+                <label><input type="radio" name="tokenPricing" value="0" checked>Standard</label>
+                <label><input type="radio" name="tokenPricing" value="2">Fixed</label>
+            </fieldset>
+
+            <fieldset>
+                <legend data-tip="Random count of each card type">Wild Deck:</legend>
+                <label><input type="radio" name="wildDeck" value="false" checked>Off</label>
+                <label><input type="radio" name="wildDeck" value="true">On</label>
+            </fieldset>
+
+            <fieldset>
+                <legend data-tip="Match length: First to take the majority of the rounds wins">Best Of:</legend>
+                <label><input type="radio" name="bestOf" value="1">1</label>
+                <label><input type="radio" name="bestOf" value="3" checked>3</label>
+                <label><input type="radio" name="bestOf" value="5">5</label>
+            </fieldset>
+        </div>
+
+        <button type="submit" class="button">Create</button>
+    </form>
+
+    <form id="join" class="view" hidden>
+        <input type="text" name="player2Name" placeholder="Your name" aria-label="Your name" maxlength="10" pattern=".*\S.*" autocomplete="off" required>
+        <input type="text" name="gameCode" placeholder="Game code" aria-label="Game code" maxlength="4" pattern="[A-Z0-9]{4}" autocomplete="off" autocapitalize="characters" oninput="this.value = this.value.toUpperCase();" required>
+
+        <button type="submit" class="button">Join</button>
+    </form>
+</main>
+
+<script src="js/ui/loader.js" defer></script>
+<script type="module" src="js/home/lobby.js"></script>
+</body>
+</html>

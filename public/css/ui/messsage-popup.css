@@ -36,7 +36,6 @@
     margin: 0 2rem;
     font-size: min(12vmin, 8vw);
     color: white;
-    text-box: trim-both cap alphabetic;
 }
 
 .game-end-overlay .overlay-title {
@@ -113,6 +112,6 @@
 }
 
 .dialog-actions .button {
-    padding: 2vmin;
+    padding: 2.5vmin;
     font-size: 3vmin;
 }

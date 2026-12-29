@@ -103,7 +103,7 @@ final readonly class GameController {
     }
 
 
-    public function score(string $code): void {
-        $this->respond($this->service->score($code), 200);
+    public function scores(string $code): void {
+        $this->respond($this->service->scores($code), 200);
     }
 }

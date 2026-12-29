@@ -51,7 +51,3 @@ main {
 .game-controls .button[data-type="home"] {
     z-index: 200;
 }
-
-.game-controls .button[data-type="forfeit"][hidden]  {
-    display: none;
-}

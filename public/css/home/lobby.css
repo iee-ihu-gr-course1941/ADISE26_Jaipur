@@ -1,0 +1,128 @@
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    height: 100%;
+    width: fit-content;
+    margin-inline: auto;
+    color: white;
+}
+
+nav {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+nav button {
+    padding: 0;
+    border: 0;
+    background: none;
+    opacity: 0.5;
+    font: inherit;
+    font-size: min(4.5vmin, 4vw);
+    color: white;
+    cursor: pointer;
+}
+
+nav button.active {
+    opacity: 1;
+}
+
+form {
+    display: contents;
+}
+
+form > .button {
+    flex: none;
+}
+
+input[type="text"] {
+    width: 10em;
+    align-self: center;
+    background: none;
+    border: 0;
+    border-bottom: 0.125em solid lightgrey;
+    text-align: center;
+    font: inherit;
+    font-size: min(3.75vmin, 3vw);
+    color: white;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+input::placeholder {
+    color: lightgrey;
+}
+
+input[type="text"]:focus {
+    outline: none;
+}
+
+.fieldsets {
+    display: flex;
+    flex-direction: column;
+    gap: 3.75vmin;
+}
+
+fieldset {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    gap: 1em;
+    margin: 0;
+    border: 0;
+    font-size: min(2.75vmin, 2vw);
+}
+
+legend {
+    float: left;
+    position: relative;
+    width: 10em;
+}
+
+legend::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 0.5em);
+    left: 0;
+    z-index: 10;
+    padding: 0.5em;
+    background: #231225;
+    border-radius: 0.5em;
+    outline: 0.1em solid white;
+    font-size: 0.8em;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+legend:hover::after {
+    opacity: 1;
+}
+
+label {
+    padding: 0.6em;
+    border-radius: 1em;
+    cursor: pointer;
+}
+
+label:has(:checked) {
+    background: #572E5C;
+    box-shadow: 0 0 0 0.1em white;
+}
+
+/* The numbers need to be treated separately in order to get centered inside the selection */
+label:has([name="bestOf"]) {
+    line-height: 1;
+    text-box: normal;
+}
+
+input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.button {
+    padding: 0.6em;
+    font-size: min(3.25vmin, 2.5vw);
+}

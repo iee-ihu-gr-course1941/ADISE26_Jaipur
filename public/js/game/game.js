@@ -27,7 +27,7 @@ takeButton.addEventListener('click', async () => {
     void handleButtonRequest(takeButton, `/jaipur/api/games/${gameCode}/take`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ marketCardIndexes, playerAreaCardIds })
+        body: JSON.stringify({ marketCardIndexes: marketCardIndexes, playerAreaCardIds: playerAreaCardIds })
     });
 });
 
@@ -49,7 +49,7 @@ sellButton.addEventListener('click', async () => {
     const game = await handleButtonRequest(sellButton, `/jaipur/api/games/${gameCode}/sell`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ playerAreaCardIds })
+        body: JSON.stringify({ playerAreaCardIds: playerAreaCardIds })
     });
 
     if (!game) {
@@ -69,7 +69,7 @@ sellButton.addEventListener('click', async () => {
 
 homeButton.addEventListener('click', async () => {
     if (await openConfirmationDialog('Head back to the home screen?', 'Confirm')) {
-        window.location.href = './';
+        window.location.assign('./');
     }
 });
 
@@ -80,7 +80,7 @@ forfeitButton.addEventListener('click', async () => {
 
     await handleButtonRequest(forfeitButton, `/jaipur/api/games/${gameCode}/forfeit`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }
+        headers: { 'Accept': 'application/json' }
     });
 });
 

@@ -32,9 +32,12 @@ in any window size (needs to be updated if the content changes). I don't know of
 .player-data, .action-info-group {
     display: flex;
     flex: 1;
-    min-width: 0;
     align-items: center;
     gap: 3vmin;
+}
+
+.player-data {
+    min-width: 0;
 }
 
 .action-info-group:has(.action-group[hidden]) {
@@ -60,7 +63,8 @@ in any window size (needs to be updated if the content changes). I don't know of
     color: #3B2A1A;
     text-shadow: 0 0.175vmin 0 #FFF0C880;
     white-space: nowrap;
-    overflow: hidden;
+    overflow-x: clip;
+    overflow-y: visible;
     text-overflow: ellipsis;
     unicode-bidi: plaintext; /* Punctuation breaks in the rtl direction without this */
 }
@@ -74,7 +78,6 @@ in any window size (needs to be updated if the content changes). I don't know of
     flex-direction: column;
     flex: 1;
     min-height: 11.25vmin; /* 5vmin rupee row + 1.25vmin gap + 5vmin bonus-token row */
-    min-width: 0;
     justify-content: center;
     align-items: center;
     align-self: stretch;
@@ -96,7 +99,6 @@ in any window size (needs to be updated if the content changes). I don't know of
     display: flex;
     flex-direction: column;
     flex: 0.25;
-    min-width: 0;
     justify-content: space-around;
     align-items: center;
     align-self: stretch;
@@ -118,7 +120,6 @@ in any window size (needs to be updated if the content changes). I don't know of
 
 .token-group {
     display: flex;
-    min-width: 0;
     align-items: center;
     gap: 1vmin;
 }
@@ -126,7 +127,6 @@ in any window size (needs to be updated if the content changes). I don't know of
 .action-group {
     display: flex;
     flex: 1;
-    min-width: 0;
     padding-bottom: 1vmin;
     gap: 3vmin;
 }
@@ -134,16 +134,10 @@ in any window size (needs to be updated if the content changes). I don't know of
 .action-group .button {
     padding: 2vmin;
     font-size: 3vmin;
-    text-box: trim-both cap alphabetic;
-}
-
-.action-group[hidden]  {
-    display: none;
 }
 
 .info-group {
     display: flex;
-    min-width: 0;
     align-items: baseline;
     gap: 1vmin;
     font-size: 2.75vmin;
@@ -158,14 +152,9 @@ in any window size (needs to be updated if the content changes). I don't know of
 }
 
 .rupee-group span, .player-bonus-tokens span, .seal-group span {
-    font-size: 3vmin;
+    font-size: 2.75vmin;
     color: #3B2A1A;
     text-shadow: 0 0.175vmin 0 #FFF0C880;
-    text-box: trim-both cap alphabetic;
-}
-
-.info-group dt, .info-group dd {
-    text-box: trim-both cap alphabetic;
 }
 
 .info-group dt::after {
