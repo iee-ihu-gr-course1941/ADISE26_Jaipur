@@ -4,6 +4,35 @@ import { openConfirmationDialog } from '../ui/confirmation-dialog.js';
 
 const gameCode = window.location.pathname.match(new RegExp('^/jaipur/games/([A-Za-z0-9]+)/play$'))[1];
 
+/*
+Redirect the user to the main menu if the game code in the url doesn't exist or if the game hasn't started yet, otherwise
+start short polling. A plain fetch is used instead of request.js because the status code is needed
+*/
+async function startGame() {
+    const gameResponse = await fetch(`/jaipur/api/games/${gameCode}`, {
+        headers: { 'Accept': 'application/json' }
+    }).catch(() => null);
+
+    if (gameResponse?.status === 404) {
+        window.location.replace('/jaipur/');
+        return;
+    }
+
+    if (gameResponse?.ok) {
+        const game = await gameResponse.json();
+
+        if (!game.state.round_state) {
+            window.location.replace('/jaipur/');
+            return;
+        }
+    }
+
+    void shortPolling(gameCode);
+}
+
+void startGame();
+
+
 const takeButton = document.querySelector('.button[data-type="take"]');
 const sellButton = document.querySelector('.button[data-type="sell"]');
 const homeButton = document.querySelector('.button[data-type="home"]');
@@ -83,5 +112,3 @@ forfeitButton.addEventListener('click', async () => {
         headers: { 'Accept': 'application/json' }
     });
 });
-
-void shortPolling(gameCode);

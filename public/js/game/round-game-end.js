@@ -1,4 +1,5 @@
 import { createElement } from '../lib/create-element.js'
+import { request } from '../network/request.js';
 
 let lastStatus = null;
 
@@ -72,7 +73,7 @@ export function showRoundEnd(game) {
 
         // The host starts the new round
         if (game.state.currentUserPlayerId === 1) {
-            void fetch(`/jaipur/api/games/${gameCode}/new-round`, {
+            void request(`/jaipur/api/games/${gameCode}/new-round`, {
                 method: 'POST',
                 headers: { 'Accept': 'application/json' }
             });
