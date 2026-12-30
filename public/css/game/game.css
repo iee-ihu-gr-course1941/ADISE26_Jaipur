@@ -8,7 +8,7 @@ main {
     display: flex;
     flex: 1;
     min-height: 0;
-    gap: 12vmin;
+    gap: 12svmin;
 }
 
 #game-bar {
@@ -36,16 +36,16 @@ main {
 .game-controls {
     display: flex;
     position: absolute;
-    gap: 2vmin;
-    padding: 1vmin 0 0 1vmin;
+    gap: 2svmin;
+    padding: 1svmin 0 0 1svmin;
 }
 
 .game-controls .button {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 0.875vmin;
-    font-size: min(1.5vmin, 1.25vw);
+    padding: 0.875svmin;
+    font-size: min(1.5svmin, 1.25vw);
 }
 
 .game-controls .button[data-type="home"] {

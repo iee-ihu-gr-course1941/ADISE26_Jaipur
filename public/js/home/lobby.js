@@ -1,6 +1,6 @@
 import { handleButtonRequest } from '../ui/button-request.js';
 
-/* Switch between the create and join views */
+// Switch between the create and join views
 function switchView(viewId) {
     document.querySelectorAll('nav button').forEach((button) => {
         button.classList.toggle('active', button.dataset.show === viewId);
@@ -14,10 +14,8 @@ function switchView(viewId) {
 document.querySelectorAll('[data-show]').forEach((button) => button.onclick = () => switchView(button.dataset.show));
 
 
-/*
-When the form button is clicked, get the form data and make a create/join HTTP request with it, then move to the game's
-room
-*/
+// When the form button is clicked, get the form data and make a create/join HTTP request with it, then move to the game's
+// room
 document.querySelector('#create').addEventListener('submit', async (event) => {
     event.preventDefault();
     const { player1Name, ...config } = Object.fromEntries(new FormData(event.target));
@@ -37,11 +35,16 @@ document.querySelector('#create').addEventListener('submit', async (event) => {
     }
 });
 
-document.querySelector('#join').addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const { player2Name, gameCode } = Object.fromEntries(new FormData(event.target));
+const joinForm = document.querySelector('#join');
+const joinError = document.querySelector('#join-error');
+joinForm.addEventListener('input', () => joinError.textContent = ''); // Clear the error message when the user edits a field
 
-    const joinButton = document.querySelector('#join button');
+joinForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    joinError.textContent = '';
+    const { player2Name, gameCode } = Object.fromEntries(new FormData(joinForm));
+
+    const joinButton = joinForm.querySelector('button');
     const game = await handleButtonRequest(joinButton, `/jaipur/api/games/${gameCode}/join`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -50,5 +53,9 @@ document.querySelector('#join').addEventListener('submit', async (event) => {
 
     if (game) {
         window.location.assign(`games/${gameCode}`);
+    }
+
+    else {
+        joinError.textContent = "Couldn't join. Check your game code.";
     }
 });

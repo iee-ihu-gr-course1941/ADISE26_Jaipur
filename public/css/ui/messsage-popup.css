@@ -3,7 +3,7 @@
     bottom: 115%;
     left: 85%;
     z-index: 10;
-    font-size: min(2.5vmin, 1.75vw);
+    font-size: min(2.5svmin, 1.75vw);
     color: #FFAA1D;
     white-space: nowrap;
     opacity: 0;
@@ -34,21 +34,21 @@
     border-radius: 0.4em;
     padding: 0.4em;
     margin: 0 2rem;
-    font-size: min(12vmin, 8vw);
+    font-size: min(12svmin, 8vw);
     color: white;
 }
 
 .game-end-overlay .overlay-title {
     padding: 0.75em;
     text-align: center;
-    font-size: min(7vmin, 5vw);
+    font-size: min(7svmin, 5vw);
 }
 
 .overlay-score {
     display: flex;
     align-items: center;
     gap: 0.5em;
-    font-size: min(8vmin, 6vw);
+    font-size: min(8svmin, 6vw);
     color: white;
 }
 
@@ -89,7 +89,7 @@
     background: #023020;
     border: 0.2em solid #D4AF5A;
     border-radius: 0.6em;
-    font-size: min(4vmin, 3vw);
+    font-size: min(4svmin, 3vw);
     color: white;
 }
 
@@ -112,6 +112,6 @@
 }
 
 .dialog-actions .button {
-    padding: 2vmin;
-    font-size: 3vmin;
+    padding: 2svmin;
+    font-size: 3svmin;
 }

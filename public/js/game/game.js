@@ -4,10 +4,8 @@ import { openConfirmationDialog } from '../ui/confirmation-dialog.js';
 
 const gameCode = window.location.pathname.match(new RegExp('^/jaipur/games/([A-Za-z0-9]+)/play$'))[1];
 
-/*
-Redirect the user to the main menu if the game code in the url doesn't exist or if the game hasn't started yet, otherwise
-start short polling. A plain fetch is used instead of request.js because the status code is needed
-*/
+// Redirect the user to the main menu if the game code in the url doesn't exist or if the game hasn't started yet, otherwise
+// start short polling. A plain fetch is used instead of request.js because the status code is needed
 async function startGame() {
     const gameResponse = await fetch(`/jaipur/api/games/${gameCode}`, {
         headers: { 'Accept': 'application/json' }
@@ -63,7 +61,7 @@ takeButton.addEventListener('click', async () => {
 sellButton.addEventListener('click', async () => {
     const clickedMarketCards = document.querySelectorAll('#market .clicked-card');
 
-    /* Can't sell when market cards are selected */
+    // Can't sell when market cards are selected
     if (clickedMarketCards.length !== 0) {
         triggerButtonRequestError(sellButton);
         return;

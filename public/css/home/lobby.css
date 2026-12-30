@@ -6,6 +6,7 @@ main {
     width: fit-content;
     margin-inline: auto;
     color: white;
+    text-shadow: 0 0.08em 0.12em rgba(0, 0, 0, 0.6);
 }
 
 nav {
@@ -19,8 +20,9 @@ nav button {
     background: none;
     opacity: 0.5;
     font: inherit;
-    font-size: min(4.5vmin, 4vw);
+    font-size: min(4.5svmin, 4vw);
     color: white;
+    text-shadow: inherit;
     cursor: pointer;
 }
 
@@ -44,8 +46,9 @@ input[type="text"] {
     border-bottom: 0.125em solid lightgrey;
     text-align: center;
     font: inherit;
-    font-size: min(3.75vmin, 3vw);
+    font-size: min(3.75svmin, 3vw);
     color: white;
+    text-shadow: inherit;
     user-select: text;
     -webkit-user-select: text;
 }
@@ -61,7 +64,7 @@ input[type="text"]:focus {
 .fieldsets {
     display: flex;
     flex-direction: column;
-    gap: 3.75vmin;
+    gap: 3.75svmin;
 }
 
 fieldset {
@@ -71,33 +74,12 @@ fieldset {
     gap: 1em;
     margin: 0;
     border: 0;
-    font-size: min(2.75vmin, 2vw);
+    font-size: min(2.75svmin, 2vw);
 }
 
 legend {
     float: left;
-    position: relative;
     width: 10em;
-}
-
-legend::after {
-    content: attr(data-tip);
-    position: absolute;
-    bottom: calc(100% + 0.5em);
-    left: 0;
-    z-index: 10;
-    padding: 0.5em;
-    background: #231225;
-    border-radius: 0.5em;
-    outline: 0.1em solid white;
-    font-size: 0.8em;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.15s;
-}
-
-legend:hover::after {
-    opacity: 1;
 }
 
 label {
@@ -124,5 +106,23 @@ input[type="radio"] {
 
 .button {
     padding: 0.6em;
-    font-size: min(3.25vmin, 2.5vw);
+    font-size: min(3.25svmin, 2.5vw);
+}
+
+.game-code-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.error {
+    position: absolute;
+    top: calc(100% + 1em);
+    left: 50%;
+    translate: -50%;
+    white-space: nowrap;
+    padding-top: 1.5em;
+    margin: 0;
+    font-size: min(2.5svmin, 2vw);
+    color: #FF9494;
 }

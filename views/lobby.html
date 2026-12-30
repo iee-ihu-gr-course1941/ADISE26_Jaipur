@@ -11,6 +11,13 @@
     <link rel="stylesheet" href="css/home/lobby.css">
 </head>
 <body>
+
+<a class="back-arrow" href="./">
+    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M2 12 11 4v5.5h11v5H11V20Z"/>
+    </svg>
+</a>
+
 <main>
     <nav>
         <button type="button" data-show="create" class="active">Create</button>
@@ -70,7 +77,11 @@
 
     <form id="join" class="view" hidden>
         <input type="text" name="player2Name" placeholder="Your name" aria-label="Your name" maxlength="10" pattern=".*\S.*" autocomplete="off" required>
-        <input type="text" name="gameCode" placeholder="Game code" aria-label="Game code" maxlength="4" pattern="[A-Z0-9]{4}" autocomplete="off" autocapitalize="characters" oninput="this.value = this.value.toUpperCase();" required>
+
+        <div class="game-code-group">
+            <input type="text" name="gameCode" placeholder="Game code" aria-label="Game code" maxlength="4" pattern="[A-Z0-9]{4}" autocomplete="off" autocapitalize="characters" oninput="this.value = this.value.toUpperCase();" required>
+            <p id="join-error" class="error" role="alert"></p>
+        </div>
 
         <button type="submit" class="button">Join</button>
     </form>

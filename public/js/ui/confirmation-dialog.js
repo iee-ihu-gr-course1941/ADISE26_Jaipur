@@ -16,7 +16,7 @@ document.body.append(dialog);
 const dialogTitle = dialog.querySelector('#dialog-title');
 const confirmButton = dialog.querySelector('.button[value="confirm"]');
 
-/* Return true if the user confirmed, or false if they canceled or clicked escape */
+// Return true if the user confirmed, or false if they canceled or clicked escape
 export function openConfirmationDialog(dialogTitleText, confirmButtonText) {
     dialogTitle.innerHTML = dialogTitleText;
     confirmButton.textContent = confirmButtonText;

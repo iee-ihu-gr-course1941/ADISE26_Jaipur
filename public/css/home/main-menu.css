@@ -8,15 +8,15 @@ main {
 
 #options-button-group {
     display: flex;
-    gap: 8vmin;
+    gap: 8svmin;
 }
 
 #options-button-group .button {
     height: 1.75em;
     width: 8em;
-    font-size: min(5.25vmin, 4.5vw);
+    font-size: min(5.25svmin, 4.5vw);
 }
 
 #title {
-    font-size: min(20vmin, 18vw);
+    font-size: min(20svmin, 18vw);
 }

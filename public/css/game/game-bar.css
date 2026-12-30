@@ -1,7 +1,7 @@
 #game-bar {
     justify-content: space-between;
-    padding-inline: 2vmin;
-    gap: 3vmin;
+    padding-inline: 2svmin;
+    gap: 3svmin;
     container-type: inline-size;
 
     background-color: #E5C88F;
@@ -14,26 +14,26 @@
     background-position: center;
     background-repeat: no-repeat;
 
-    border-top: 0.75vmin solid #D4AF5A;
+    border-top: 0.75svmin solid #D4AF5A;
     box-shadow:
-            inset 0 0.375vmin 0 #FFF4CC73,
-            inset 0 1.5vmin 1.5vmin rgba(0, 0, 0, 0.4),
-            0 -0.375vmin 1.5vmin rgba(0, 0, 0, 0.6);
+            inset 0 0.375svmin 0 #FFF4CC73,
+            inset 0 1.5svmin 1.5svmin rgba(0, 0, 0, 0.4),
+            0 -0.375svmin 1.5svmin rgba(0, 0, 0, 0.6);
 }
 
 /*
-Have to do this because the sum of everything in the game bar exceeds 100vmin. A value of 220vmin doesn't cause layout issues
+Have to do this because the sum of everything in the game bar exceeds 100svmin. A value of 220svmin doesn't cause layout issues
 in any window size (needs to be updated if the content changes). I don't know of anything better to do
 */
 #game-bar > * {
-    zoom: min(1, tan(atan2(100cqw, 220vmin)));
+    zoom: min(1, tan(atan2(100cqw, 220svmin)));
 }
 
 .player-data, .action-info-group {
     display: flex;
     flex: 1;
     align-items: center;
-    gap: 3vmin;
+    gap: 3svmin;
 }
 
 .player-data {
@@ -44,7 +44,7 @@ in any window size (needs to be updated if the content changes). I don't know of
     justify-content: space-evenly;
 
     .info-group {
-        font-size: 3.25vmin;
+        font-size: 3.25svmin;
     }
 }
 
@@ -59,9 +59,9 @@ in any window size (needs to be updated if the content changes). I don't know of
 .player-name {
     flex: 0.7;
     min-width: 0;
-    font-size: 3.5vmin;
+    font-size: 3.5svmin;
     color: #3B2A1A;
-    text-shadow: 0 0.175vmin 0 #FFF0C880;
+    text-shadow: 0 0.175svmin 0 #FFF0C880;
     white-space: nowrap;
     overflow-x: clip;
     overflow-y: visible;
@@ -77,13 +77,13 @@ in any window size (needs to be updated if the content changes). I don't know of
     display: flex;
     flex-direction: column;
     flex: 1;
-    min-height: 11.25vmin; /* 5vmin rupee row + 1.25vmin gap + 5vmin bonus-token row */
+    min-height: 11.25svmin; /* 5svmin rupee row + 1.25svmin gap + 5svmin bonus-token row */
     justify-content: center;
     align-items: center;
     align-self: stretch;
-    padding-inline: 3vmin;
-    margin-block: 1.25vmin;
-    border-inline: 0.175vmin solid rgba(0, 0, 0, 0.2);
+    padding-inline: 3svmin;
+    margin-block: 1.25svmin;
+    border-inline: 0.175svmin solid rgba(0, 0, 0, 0.2);
 }
 
 /* Apply only if the player bonus token row is visible */
@@ -92,7 +92,7 @@ in any window size (needs to be updated if the content changes). I don't know of
     grid-template-columns: max-content;
     justify-items: start;
     align-content: center;
-    gap: 1.25vmin;
+    gap: 1.25svmin;
 }
 
 .seal-group {
@@ -102,59 +102,59 @@ in any window size (needs to be updated if the content changes). I don't know of
     justify-content: space-around;
     align-items: center;
     align-self: stretch;
-    padding-inline-end: 3vmin;
-    margin-block: 1.25vmin;
-    border-inline-end: 0.175vmin solid rgba(0, 0, 0, 0.2);
+    padding-inline-end: 3svmin;
+    margin-block: 1.25svmin;
+    border-inline-end: 0.175svmin solid rgba(0, 0, 0, 0.2);
 }
 
 .rupee-group {
     display: flex;
     align-items: center;
-    gap: 1vmin;
+    gap: 1svmin;
 }
 
 .player-bonus-tokens {
     display: flex;
-    gap: 2vmin;
+    gap: 2svmin;
 }
 
 .token-group {
     display: flex;
     align-items: center;
-    gap: 1vmin;
+    gap: 1svmin;
 }
 
 .action-group {
     display: flex;
     flex: 1;
-    padding-bottom: 1vmin;
-    gap: 3vmin;
+    padding-bottom: 1svmin;
+    gap: 3svmin;
 }
 
 .action-group .button {
-    padding: 2vmin;
-    font-size: 3vmin;
+    padding: 2svmin;
+    font-size: 3svmin;
 }
 
 .info-group {
     display: flex;
     align-items: baseline;
-    gap: 1vmin;
-    font-size: 2.75vmin;
+    gap: 1svmin;
+    font-size: 2.75svmin;
     color: #3B2A1A;
-    text-shadow: 0 0.175vmin 0 #FFF0C880;
+    text-shadow: 0 0.175svmin 0 #FFF0C880;
 }
 
 .rupee-group img, .player-bonus-tokens img, .seal-group img {
-    height: 5vmin;
+    height: 5svmin;
     width: auto;
     object-fit: contain;
 }
 
 .rupee-group span, .player-bonus-tokens span, .seal-group span {
-    font-size: 2.75vmin;
+    font-size: 2.75svmin;
     color: #3B2A1A;
-    text-shadow: 0 0.175vmin 0 #FFF0C880;
+    text-shadow: 0 0.175svmin 0 #FFF0C880;
 }
 
 .info-group dt::after {

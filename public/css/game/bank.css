@@ -1,7 +1,7 @@
 #bank {
     justify-content: center;
-    padding: 4vmin;
-    gap: 2vmin;
+    padding: 4svmin;
+    gap: 2svmin;
 
     --token-overlap-ratio: 0.6;
     --bonus-token-overlap-ratio: 0.975;
@@ -20,8 +20,8 @@
 .special-row {
     display: flex;
     min-height: 0;
-    padding-block: 1vmin;
-    gap: 1vmin;
+    padding-block: 1svmin;
+    gap: 1svmin;
 }
 
 .token-pile {

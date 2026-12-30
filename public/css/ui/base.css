@@ -88,3 +88,48 @@ input, textarea {
     paint-order: stroke fill;
     filter: drop-shadow(0 0.03em 0.02em #2D144180);
 }
+
+.back-arrow {
+    position: fixed;
+    top: 2svmin;
+    left: 2svmin;
+    z-index: 10;
+    display: flex;
+    color: #C03235;
+}
+
+.back-arrow svg {
+    width: min(7svmin, 6vw);
+    stroke: white;
+    stroke-width: 1.5;
+    paint-order: stroke fill;
+}
+
+.back-arrow:hover {
+    color: #DA5553;
+}
+
+[data-tip] {
+    position: relative;
+}
+
+[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 0.75em);
+    left: 0;
+    z-index: 10;
+    padding: 0.5em;
+    background: #231225;
+    border-radius: 0.5em;
+    outline: 0.1em solid white;
+    font-size: 0.8em;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+[data-tip]:hover::after {
+    opacity: 1;
+}

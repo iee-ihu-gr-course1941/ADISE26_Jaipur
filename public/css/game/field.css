@@ -1,6 +1,6 @@
 #field {
     justify-content: space-between;
-    padding: 4vmin 4vmin 5vmin 4vmin;
+    padding: 4svmin 4svmin 5svmin 4svmin;
     container-type: size;
 
     /* Set in game.js. In the wild deck variant, because the camel card copies are random, technically this number can be
@@ -8,7 +8,7 @@
     */
     --max-player-area-cards: initial;
 
-    --gap: 2vmin;
+    --gap: 2svmin;
     --card-overlap-ratio: 0.45;
     --deck-card-overlap-ratio: 0.995;
     --highlight-size-ratio: 0.03;
@@ -41,7 +41,7 @@
 }
 
 #market {
-    gap: 3vmin;
+    gap: 3svmin;
 }
 
 .hand img, .herd img, #market img, #deck img {
@@ -50,7 +50,7 @@
 }
 
 #deck img {
-    box-shadow: -0.175vmin 0 0.375vmin rgba(0, 0, 0, 0.1);
+    box-shadow: -0.175svmin 0 0.375svmin rgba(0, 0, 0, 0.1);
 }
 
 .hand img:not(:first-of-type), .herd img:not(:first-of-type) {
