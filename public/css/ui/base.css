@@ -59,6 +59,10 @@ input, textarea {
     text-box: normal;
 }
 
+a, img {
+    -webkit-user-drag: none;
+}
+
 #continue-screen {
     display: none;
 }
