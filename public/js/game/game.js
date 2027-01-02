@@ -1,6 +1,7 @@
 import { shortPolling } from '../network/short-polling.js';
 import { triggerButtonRequestError, handleButtonRequest } from '../ui/button-request.js';
 import { openConfirmationDialog } from '../ui/confirmation-dialog.js';
+import { showErrorMessage } from '../ui/error-message.js';
 
 const gameCode = window.location.pathname.match(new RegExp('^/jaipur/games/([A-Za-z0-9]+)/play$'))[1];
 
@@ -51,6 +52,10 @@ takeButton.addEventListener('click', async () => {
         }
     }
 
+    if (marketCardIndexes.length === 0) {
+        showErrorMessage('No market cards selected');
+    }
+
     void handleButtonRequest(takeButton, `/jaipur/api/games/${gameCode}/take`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -63,6 +68,7 @@ sellButton.addEventListener('click', async () => {
 
     // Can't sell when market cards are selected
     if (clickedMarketCards.length !== 0) {
+        showErrorMessage('Deselect the market cards before selling');
         triggerButtonRequestError(sellButton);
         return;
     }
@@ -71,6 +77,10 @@ sellButton.addEventListener('click', async () => {
     const clickedPlayerAreaCards = document.querySelectorAll('.hand .clicked-card, .herd .clicked-card');
     for (const clickedPlayerAreaCard of clickedPlayerAreaCards ) {
         playerAreaCardIds.push(Number(clickedPlayerAreaCard.dataset.cardId));
+    }
+
+    if (playerAreaCardIds.length === 0) {
+        showErrorMessage('No player cards selected');
     }
 
     const game = await handleButtonRequest(sellButton, `/jaipur/api/games/${gameCode}/sell`, {

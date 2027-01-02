@@ -21,21 +21,47 @@
     align-items: center;
     background: rgb(0 0 0 / 0.5);
     opacity: 0;
-    animation: fade 7.5s forwards;
-}
-
-.game-end-overlay {
     animation: fade-in 1s forwards;
 }
 
-.overlay-title {
+/* Used to center the round end overlay inside the board */
+.overlay.round-end-overlay {
+    position: absolute;
+}
+
+/* The game end overlay stays below the game controls */
+.overlay.game-end-overlay {
+    z-index: 200;
+}
+
+.overlay-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6svmin;
+}
+
+.game-end-overlay .overlay-heading {
+    align-items: center;
+}
+
+.overlay-title, .overlay-subtitle {
     background: #7A1212;
     border: 0.1em solid #FFAA1D;
     border-radius: 0.4em;
-    padding: 0.4em;
     margin: 0 2rem;
-    font-size: min(12svmin, 8vw);
+    text-align: center;
     color: white;
+}
+
+.overlay-title {
+    padding: 0.4em;
+    font-size: min(12svmin, 8vw);
+}
+
+.overlay-subtitle {
+    padding: 0.6em;
+    font-size: min(5.5svmin, 3.5vw);
 }
 
 .game-end-overlay .overlay-title {
@@ -74,6 +100,26 @@
 
 @keyframes fade-in {
     to { opacity: 1; }
+}
+
+
+.error-message {
+    position: fixed;
+    top: 3svmin;
+    left: 50%;
+    translate: -50% 0;
+    z-index: 400;
+    width: max-content;
+    max-width: 65vw;
+    padding: 0.875em;
+    background: #7A1212;
+    border: 0.15em solid #FFAA1D;
+    border-radius: 0.4em;
+    text-align: center;
+    font-size: min(3.25svmin, 2.5vw);
+    color: white;
+    opacity: 0;
+    animation: fade 6s forwards;
 }
 
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Jaipur\Controllers;
 
+use Jaipur\Core\Gameplay\RoundActionReturn;
 use Jaipur\Database\GameDao;
 use Jaipur\Services\GameError;
 use Jaipur\Services\GameService;
@@ -23,16 +24,20 @@ final readonly class GameController {
             GameError::InvalidInput => 400,
             GameError::NotAllowed => 403,
             GameError::DoesNotExist => 404,
-            GameError::InvalidState => 409,
-            GameError::IllegalMove => 422
+            GameError::InvalidState => 409
         });
     }
 
 
-    private function respond(array|GameError $payload, int $statusCode): void {
+    private function respond(array|GameError|RoundActionReturn $payload, int $statusCode): void {
         if ($payload instanceof GameError) {
             $this->assignHttpStatusCode($payload);
             return;
+        }
+
+        if ($payload instanceof RoundActionReturn) {
+            $statusCode = 422;
+            $payload = ['error' => $payload->message()];
         }
 
         http_response_code($statusCode);

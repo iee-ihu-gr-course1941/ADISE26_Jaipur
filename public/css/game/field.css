@@ -12,6 +12,7 @@
     --card-overlap-ratio: 0.45;
     --deck-card-overlap-ratio: 0.995;
     --highlight-size-ratio: 0.03;
+    --card-aspect-ratio: calc(369 / 516);
 
     /*
     All card images are resized to match those in the row with the most elements (accounting for the given card overlap
@@ -35,6 +36,10 @@
     gap: var(--gap);
 }
 
+.player-area {
+    min-height: calc(var(--card-size) / var(--card-aspect-ratio));
+}
+
 .hand, .herd, #market, #deck {
     display: flex;
     min-width: 0;
@@ -47,6 +52,7 @@
 .hand img, .herd img, #market img, #deck img {
     width: var(--card-size);
     height: auto;
+    aspect-ratio: var(--card-aspect-ratio);
 }
 
 #deck img {

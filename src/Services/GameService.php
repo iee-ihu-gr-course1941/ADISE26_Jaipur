@@ -136,8 +136,13 @@ final readonly class GameService {
                 return GameError::DoesNotExist;
             }
 
-            // The host cannot join their own lobby and a full lobby cannot be joined
-            if (hash_equals($fetchedState['player_1_sid'], $sid) || $fetchedState['player_2_sid'] !== null) {
+            // The host cannot join their own lobby
+            if (hash_equals($fetchedState['player_1_sid'], $sid)) {
+                return GameError::NotAllowed;
+            }
+
+            // A full lobby cannot be joined
+            if ($fetchedState['player_2_sid'] !== null) {
                 return GameError::InvalidState;
             }
 
@@ -181,7 +186,7 @@ final readonly class GameService {
 
 
     // Both take() and sell() are executed here
-    private function executeRoundAction(string $code, string $sid, array $cardIds, callable $action): array|GameError {
+    private function executeRoundAction(string $code, string $sid, array $cardIds, callable $action): array|GameError|RoundActionReturn {
         try {
             $cards = array_map(Card::from(...), $cardIds);
         }
@@ -190,7 +195,7 @@ final readonly class GameService {
             return GameError::InvalidInput;
         }
 
-        $result = $this->dao->runInTransaction(function () use ($code, $sid, $cards, $action): array|GameError {
+        $result = $this->dao->runInTransaction(function () use ($code, $sid, $cards, $action): array|GameError|RoundActionReturn {
             $fetchedState = $this->dao->read($code, true);
             if ($fetchedState === null) {
                 return GameError::DoesNotExist;
@@ -218,7 +223,7 @@ final readonly class GameService {
             }
 
             if ($roundActionReturn !== RoundActionReturn::Success && $roundActionReturn !== RoundActionReturn::SuccessRoundOver) {
-                return GameError::IllegalMove;
+                return $roundActionReturn;
             }
 
             if ($roundActionReturn === RoundActionReturn::SuccessRoundOver) {
@@ -238,7 +243,7 @@ final readonly class GameService {
             return [$state, $playerId];
         });
 
-        if ($result instanceof GameError) {
+        if (!is_array($result)) {
             return $result;
         }
 
@@ -246,7 +251,7 @@ final readonly class GameService {
         return ['state' => $this->present($state, $playerId)];
     }
 
-    public function take(string $code, string $sid, array $targetCardIndices, array $exchangeCardIds): array|GameError {
+    public function take(string $code, string $sid, array $targetCardIndices, array $exchangeCardIds): array|GameError|RoundActionReturn {
         return $this->executeRoundAction(
             $code,
             $sid,
@@ -255,7 +260,7 @@ final readonly class GameService {
         );
     }
 
-    public function sell(string $code, string $sid, array $saleCardIds): array|GameError {
+    public function sell(string $code, string $sid, array $saleCardIds): array|GameError|RoundActionReturn {
         $earnedBonusTokenValue = null;
 
         $state = $this->executeRoundAction(
@@ -269,7 +274,7 @@ final readonly class GameService {
             }
         );
 
-        if ($state instanceof GameError) {
+        if (!is_array($state)) {
             return $state;
         }
 
@@ -285,9 +290,8 @@ final readonly class GameService {
                 return GameError::DoesNotExist;
             }
 
-            // Only the host can start a new round
             $playerId = $this->resolvePlayerId($fetchedState, $sid);
-            if ($playerId !== PlayerId::Player1) {
+            if ($playerId === PlayerId::Spectator) {
                 return GameError::NotAllowed;
             }
 

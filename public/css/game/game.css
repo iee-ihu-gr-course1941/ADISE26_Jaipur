@@ -8,6 +8,7 @@ main {
     display: flex;
     flex: 1;
     min-height: 0;
+    position: relative;
     gap: 12svmin;
 }
 
@@ -35,6 +36,7 @@ main {
 
 .game-controls {
     display: flex;
+    align-items: center;
     position: absolute;
     gap: 2svmin;
     padding: 1svmin 0 0 1svmin;
@@ -48,6 +50,25 @@ main {
     font-size: min(1.5svmin, 1.25vw);
 }
 
-.game-controls .button[data-type="home"] {
-    z-index: 200;
+.game-controls .button {
+    z-index: 300;
+}
+
+#last-move {
+    order: 1; /* Always the last sibling */
+    width: fit-content;
+    max-width: 35svmin;
+    padding: 0.625em;
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background: rgb(0 0 0 / 0.6);
+    border-radius: 0.5em;
+    color: #FFFDD0;
+    font-size: 2.25svmin;
+}
+
+#last-move:hover {
+    max-width: none;
 }

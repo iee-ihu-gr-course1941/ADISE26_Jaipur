@@ -25,6 +25,11 @@ final class Round {
     public private(set) PlayerId $turnPlayerId;
     public private(set) RoundStatus $status = RoundStatus::InProgress;
     public private(set) ?int $lastEarnedBonusTokenValue = null;
+    public private(set) ?string $tiebreakerType = null;
+
+    // For example: 2 spices and 1 diamond exchanged for 3 player area cards = ['Take', [1, 1, 5]], 3 leathers sold = ['Sell',
+    // [0, 0, 0]]
+    public private(set) ?array $lastMove = null;
 
     public function __construct(private readonly bool $wildDeck, private readonly GameScale $gameScale, private readonly TokenPricing $tokenPricing, private readonly MarketSize $marketSize, private readonly HandLimit $handLimit) {
         $this->deck = new Deck($this->wildDeck, $this->gameScale, $this->marketSize);
@@ -55,6 +60,8 @@ final class Round {
         $this->playerAreas[PlayerId::Player2->value]->load($stateData['playerAreas'][PlayerId::Player2->value]);
         $this->turnPlayerId = PlayerId::from($stateData['turnPlayerId']);
         $this->status = RoundStatus::from($stateData['status']);
+        $this->tiebreakerType = $stateData['tiebreakerType'];
+        $this->lastMove = $stateData['lastMove'];
     }
 
 
@@ -87,7 +94,9 @@ final class Round {
                 ],
             ],
             'turnPlayerId' => $this->turnPlayerId->value,
-            'status' => $this->status->value
+            'status' => $this->status->value,
+            'tiebreakerType' => $this->tiebreakerType,
+            'lastMove' => $this->lastMove
         ];
     }
 
@@ -154,6 +163,15 @@ final class Round {
             count(array_filter($playerArea2->tokens, fn($token) => $token->type->isBonus())),
             count(array_filter($playerArea2->tokens, fn($token) => $token->type->isGood()))
         ];
+
+        // Set when rupees are tied and a tiebreaker decides the round
+        if ($player1Scores[0] === $player2Scores[0]) {
+            $this->tiebreakerType = match (true) {
+                $player1Scores[1] !== $player2Scores[1] => 'Bonus Tokens',
+                $player1Scores[2] !== $player2Scores[2] => 'Goods Tokens',
+                default => null, // Draw
+            };
+        }
 
         return match ($player1Scores <=> $player2Scores) {
             1 => RoundStatus::Player1Win,
@@ -257,6 +275,11 @@ final class Round {
             return $roundActionReturn;
         }
 
+        $this->lastMove = [
+            'action' => 'Take',
+            'cardIds' => array_map(fn(int $targetCardIndex) => $this->market->cards[$targetCardIndex]->value, $targetCardIndices)
+        ];
+
         $playerArea = $this->playerAreas[$this->turnPlayerId->value];
 
         // Take all the camel cards
@@ -336,6 +359,11 @@ final class Round {
         if ($roundActionReturn !== null) {
             return $roundActionReturn;
         }
+
+        $this->lastMove = [
+            'action' => 'Sell',
+            'cardIds' => array_column($saleCards, 'value')
+        ];
 
         $playerArea = $this->playerAreas[$this->turnPlayerId->value];
 

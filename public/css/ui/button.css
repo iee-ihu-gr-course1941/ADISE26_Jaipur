@@ -46,3 +46,14 @@
 .shake {
     animation: shake 1s cubic-bezier(.36, .07, .19, .97);
 }
+
+
+.button.floating-mute-button {
+    position: fixed;
+    right: 3svmin;
+    bottom: 3svmin;
+    z-index: 10;
+    display: flex;
+    padding: 1svmin;
+    font-size: min(3svmin, 2.75vw);
+}

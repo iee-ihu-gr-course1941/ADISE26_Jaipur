@@ -210,6 +210,38 @@ export function renderActionBar(playerId, currentUserPlayerId, playerNameString,
 }
 
 
+function renderLastMove(lastMove) {
+    const lastMoveElement = document.getElementById('last-move');
+
+    if (!lastMove) {
+        lastMoveElement.textContent = 'Last move: None';
+        return;
+    }
+
+    // How many times each card id appears in lastMoveCardIds
+    const counts = {};
+    for (const lastMoveCardId of lastMove.cardIds) {
+        if (counts[lastMoveCardId]) {
+            counts[lastMoveCardId] += 1;
+        }
+
+        else {
+            counts[lastMoveCardId] = 1;
+        }
+    }
+
+    // Turn {0: 2, 1: 1, ...} to '2x Leather, 1x Spice, ...'
+    const parts = [];
+    for (const [cardId, count] of Object.entries(counts)) {
+        const componentName = COMPONENT_NAMES[cardId];
+        const capitalizedComponentName = componentName[0].toUpperCase() + componentName.slice(1);
+        parts.push(`${count}x ${capitalizedComponentName}`);
+    }
+
+    lastMoveElement.textContent = `Last move: ${lastMove.action} (${parts.join(', ')})`;
+}
+
+
 // Render the current user's player area and info at the bottom of the field and at the left of the action bar respectively.
 // If the current user is a spectator, player id = 1 is rendered as first. The underlying HTML stays the same
 export function applyPerspective(currentUserPlayerId) {
@@ -261,6 +293,7 @@ export function render(game) {
     renderDeck(deckSize);
     renderActionBar('1', game.state.currentUserPlayerId, game.state.player_1_name, roundState.playerAreas['1'], game.state.player_1_seals, game.state.round_number, deckSize, game.state.config.bestOf, roundState.turnPlayerId, isRoundInProgress);
     renderActionBar('2', game.state.currentUserPlayerId, game.state.player_2_name, roundState.playerAreas['2'], game.state.player_2_seals, game.state.round_number, deckSize, game.state.config.bestOf, roundState.turnPlayerId, isRoundInProgress);
+    renderLastMove(roundState.lastMove);
     applyPerspective(game.state.currentUserPlayerId);
     applyTurn(roundState.turnPlayerId);
 }

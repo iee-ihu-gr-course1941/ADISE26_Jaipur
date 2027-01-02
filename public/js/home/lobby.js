@@ -35,6 +35,12 @@ document.querySelector('#create').addEventListener('submit', async (event) => {
     }
 });
 
+const JOIN_ERRORS = {
+    403: 'You cannot join your own game!',
+    404: 'Game code not found!',
+    409: 'Game is already full!'
+};
+
 const joinForm = document.querySelector('#join');
 const joinError = document.querySelector('#join-error');
 joinForm.addEventListener('input', () => joinError.textContent = ''); // Clear the error message when the user edits a field
@@ -45,10 +51,14 @@ joinForm.addEventListener('submit', async (event) => {
     const { player2Name, gameCode } = Object.fromEntries(new FormData(joinForm));
 
     const joinButton = joinForm.querySelector('button');
+    let errorText = "Couldn't join, please try again!";
+
     const game = await handleButtonRequest(joinButton, `/jaipur/api/games/${gameCode}/join`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ player_2_name: player2Name })
+    }, (errorResponse) => {
+        errorText = JOIN_ERRORS[errorResponse.status] ?? errorText;
     });
 
     if (game) {
@@ -56,6 +66,6 @@ joinForm.addEventListener('submit', async (event) => {
     }
 
     else {
-        joinError.textContent = "Couldn't join. Check your game code.";
+        joinError.textContent = errorText;
     }
 });

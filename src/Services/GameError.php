@@ -9,5 +9,4 @@ enum GameError {
     case NotAllowed;
     case DoesNotExist;
     case InvalidState;
-    case IllegalMove;
 }
